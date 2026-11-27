@@ -990,6 +990,7 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 #pgBanner, #pgFrame, #pgRibbon { display: none; }
 :root[data-env="playground"] #pgBanner { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 2147483000; padding: calc(8px + var(--safe-t)) 16px 8px; text-align: center; background: #F5B301; color: #14110A; border-bottom: 3px solid #14110A; font: 600 13px/1.35 var(--font-body, system-ui, sans-serif); user-select: none; -webkit-user-select: none; }
 :root[data-env="playground"] #pgBanner b { font-family: var(--font-head, inherit); font-weight: 800; letter-spacing: .6px; }
+:root[data-env="playground"] #pgBanner .pgIc { width: 20px; height: 20px; vertical-align: -5px; margin-right: 8px; }
 :root[data-env="playground"] #pgFrame { display: block; position: fixed; inset: 0; z-index: 2147482900; pointer-events: none; box-shadow: inset 0 0 0 5px #F5B301, inset 0 0 0 7px #14110A; }
 :root[data-env="playground"] #pgRibbon { display: block; position: fixed; right: -52px; bottom: 34px; width: 210px; z-index: 2147482950; padding: 6px 0; text-align: center; transform: rotate(-45deg); background: #F5B301; color: #14110A; border-top: 2px solid #14110A; border-bottom: 2px solid #14110A; font: 800 11px/1 var(--font-head, system-ui, sans-serif); letter-spacing: 2.4px; pointer-events: none; user-select: none; }
 :root[data-env="playground"] #app, :root[data-env="playground"] .login, :root[data-env="playground"] .scrim, :root[data-env="playground"] .drawer, :root[data-env="playground"] .lk-anim, :root[data-env="playground"] #updGate { top: var(--pg-h, 46px); }
@@ -1515,7 +1516,7 @@ function pgEnsure() {
   const b = document.body; if (!b) return;
   const ids = ['pgBanner', 'pgFrame', 'pgRibbon'];
   if (!isPG()) { ids.forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); return; }
-  if (!document.getElementById('pgBanner')) { const d = document.createElement('div'); d.id = 'pgBanner'; d.setAttribute('role', 'alert'); d.innerHTML = '<b>BOARD PLAYGROUND. TEST DATA ONLY.</b> Nothing here is real, it can be reset at any time, and it is not for real work.'; b.appendChild(d); }
+  if (!document.getElementById('pgBanner')) { const d = document.createElement('div'); d.id = 'pgBanner'; d.setAttribute('role', 'alert'); d.innerHTML = '<img class="pgIc" src="board-favicon.png" alt=""><b>BOARD PLAYGROUND. TEST DATA ONLY.</b> Nothing here is real, it can be reset at any time, and it is not for real work.'; b.appendChild(d); }
   if (!document.getElementById('pgFrame')) { const d = document.createElement('div'); d.id = 'pgFrame'; d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
   if (!document.getElementById('pgRibbon')) { const d = document.createElement('div'); d.id = 'pgRibbon'; d.setAttribute('aria-hidden', 'true'); d.textContent = 'PLAYGROUND'; b.appendChild(d); }
   const h = document.getElementById('pgBanner').offsetHeight;
