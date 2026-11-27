@@ -1122,11 +1122,11 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.7.1';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.0.0';
-const NEED_VER = '1.7.0';   /* the backend must be at least this version */
+const NEED_VER = '1.7.1';   /* the backend must be at least this version */
 const MIN_SCHEMA = 18;   /* the backend must report at least this, or BOARD warns that changes may not save */
 const LOVE = 'Built with love by Mr Flollop for the Sunday Treat team \u{1F9E1}';
 const SLOGAN = 'If it’s not on the board, it doesn’t exist.';
@@ -2133,6 +2133,9 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['1.7.1', [
+    ['Project canvases now open much faster, and resting the cursor on a project name starts loading its canvas before you click.', ['Oli']]
+  ]],
   ['1.7.0', [
     ['ti-layout-list', 'Project canvas', "Click a project's name to open its canvas: tendering, client services, creative, production and post in one place. The side-panel icon still opens the details.", ['Oli']],
     ['ti-barcode', 'Project codes build themselves', 'A new project gets its code as soon as it has a client and a name. Codes are unique and locked once set.', ['Oli']]
@@ -3631,21 +3634,48 @@ function cvCount(sec) {
   return [rows.filter(r => String(r.value || '').trim() !== '').length, rows.length];
 }
 function cvStatus(txt, err) { const e = $('#cvSync'); if (!e) return; e.textContent = txt || ''; e.classList.toggle('err', !!err); }
+const cvCache = {}, cvFly = {}, CV_FRESH = 600000;
+/* 1.7.0: one fetch per canvas at a time. Hovering a title warms the cache, so the click that follows opens at once. */
+function cvFetch(id) {
+  if (cvFly[id]) return cvFly[id];
+  const pr = api('canvas_get', { id }).then(d => {
+    if (d.rows) d.rows.forEach(r => { r._base = r.value; r._pend = 0; });
+    cvCache[id] = { data: d, at: Date.now() };
+    return d;
+  });
+  cvFly[id] = pr; const done = () => { if (cvFly[id] === pr) delete cvFly[id]; }; pr.then(done, done);
+  return pr;
+}
+let cvHoverT = 0;
+document.addEventListener('mouseover', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-canvas]') : null; if (!t || !t.dataset.id) return;
+  if (!S.canvasOk || !canEditBase() || isViewer() || document.hidden || Object.keys(cvFly).length) return;
+  const id = t.dataset.id, hit = cvCache[id];
+  if (hit && Date.now() - hit.at < 60000) return;
+  clearTimeout(cvHoverT);
+  cvHoverT = setTimeout(() => { if (t.isConnected && t.matches(':hover') && !Object.keys(cvFly).length) cvFetch(id).catch(() => {}); }, 150);
+});
 async function openCanvas(id) {
   const p = projectById(id); if (!p) return;
   if (!S.canvasOk) { toast('Project canvases are not switched on for this BOARD yet.', 'err'); openDrawer(id); return; }
   const c = S.canvas; c.id = id; c.data = null; c.q = ''; c.adding = null; c.noteOpen = {}; c.loadErr = ''; c.detOpen = false;
   if (!c.rail || !CV_SECS.some(s => s[0] === c.rail)) c.rail = cvDefaultRail(p);
   openModal(`<div class="skeleton" style="height:300px;margin:20px">Opening the canvas</div>`, 'cv');
+  const hit = cvCache[id];
+  if (hit && hit.data && Date.now() - hit.at < CV_FRESH) {
+    /* seen recently: show it straight away, then check for changes in the background */
+    const d = hit.data; if (d.rows) d.rows.forEach(r => { r._base = r.value; r._pend = 0; });
+    c.data = d; cvDraw(true); cvPollStart(); cvStatus('Checking for changes');
+    cvFetch(id).then(n => { if (S.canvas.id === id) cvStatus(''); cvApply(id, n); }).catch(() => { if (S.canvas.id === id) cvStatus(''); });
+  } else await cvLoad(true);
+  /* the budget read is slow, so it waits until the canvas is on screen */
   if (seesMoney() && !S.bud.loaded && !S.bud.loading) budLoad().then(() => cvShelf());
-  await cvLoad(true);
 }
 async function cvLoad(first) {
   const c = S.canvas, id = c.id;
   try {
-    const d = await api('canvas_get', { id });
+    const d = await cvFetch(id);
     if (c.id !== id || !$('#modal.cv')) return;
-    if (d.rows) d.rows.forEach(r => { r._base = r.value; r._pend = 0; });
     c.data = d; c.loadErr = '';
     const p = cvProject(); if (p) p.canvas = d.exists ? '1' : '';
     cvDraw(first);
@@ -3656,18 +3686,23 @@ async function cvLoad(first) {
     c.loadErr = e.message; if (first) { closeModal(); toast(e.message, 'err'); }
   }
 }
+/* swap in fresher data from the server, but never while someone is typing or a save is on its way */
+function cvApply(id, d) {
+  const c = S.canvas, root = $('#cvRoot');
+  if (c.id !== id || !root || !d || !d.rows) return;
+  if (cvRows().some(r => r._pend) || root.contains(document.activeElement)) return;
+  const sig = rows => JSON.stringify(rows.map(r => [r.key, r.value, r.status, r.note, r.na]));
+  const same = sig(d.rows) === sig(cvRows());
+  c.data = d;
+  if (!same) { const sc = $('.cv-pane'), y = sc ? sc.scrollTop : 0; cvDetails(); cvPane(); cvRail(); const s2 = $('.cv-pane'); if (s2) s2.scrollTop = y; }
+  if (d.stale && canEdit()) write('canvas_sync', { id }).catch(() => {});
+}
 function cvPollStart() {
   const c = S.canvas; if (c.poll) return;
   c.poll = setInterval(async () => {
     const root = $('#cvRoot'); if (!root) { clearInterval(c.poll); c.poll = null; return; }
     if (document.hidden || !c.data || !c.data.exists || cvRows().some(r => r._pend) || root.contains(document.activeElement)) return;
-    try {
-      const d = await api('canvas_get', { id: c.id });
-      if (!$('#cvRoot') || cvRows().some(r => r._pend) || $('#cvRoot').contains(document.activeElement) || !d.rows) return;
-      d.rows.forEach(r => { r._base = r.value; r._pend = 0; });
-      const same = JSON.stringify(d.rows.map(r => [r.key, r.value, r.status, r.note, r.na])) === JSON.stringify(cvRows().map(r => [r.key, r.value, r.status, r.note, r.na]));
-      c.data = d; if (!same) { const sc = $('.cv-pane'), y = sc ? sc.scrollTop : 0; cvPane(); cvRail(); const s2 = $('.cv-pane'); if (s2) s2.scrollTop = y; }
-    } catch (e) {}
+    try { const id = c.id, d = await cvFetch(id); cvApply(id, d); } catch (e) {}
   }, 30000);
 }
 function cvDraw() {
