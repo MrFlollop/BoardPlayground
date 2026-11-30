@@ -1105,6 +1105,88 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
   .cv-lab { padding-top: 0; }
   .cv-det-edit { grid-template-columns: minmax(0, 1fr); }
   .cv-act .icon-btn { opacity: 1; }
+
+/* ---------- 1.7.2: project canvas redesign. Colours follow the department colours; the page is light only. ---------- */
+.modal.cv.cv-full { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; top: 50%; }
+:root[data-env="playground"] .modal.cv.cv-full { height: calc(100vh - var(--pg-h, 46px)); max-height: calc(100vh - var(--pg-h, 46px)); }
+.cv-sec-tendering { --sc: #FF50BE; --sd: #C4208F; --st: #8A1665; --sb: #FFE8F7; }
+.cv-sec-client { --sc: #1F9D5C; --sd: #167A47; --st: #11663B; --sb: #E3F5EA; }
+.cv-sec-creative { --sc: #2F8FE0; --sd: #1F6FBF; --st: #17508A; --sb: #E3F1FC; }
+.cv-sec-production { --sc: #CC8400; --sd: #8A5A00; --st: #7A4F00; --sb: #FFF1D6; }
+.cv-sec-post { --sc: #7B4FD0; --sd: #6B3FBF; --st: #4E2A94; --sb: #EDE6FA; }
+.cv-head2 { display: flex; align-items: stretch; gap: 0; padding: 14px 18px 10px; flex: none; flex-wrap: wrap; row-gap: 10px; }
+.cv-eyebrow { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #C4208F; padding-right: 16px; align-self: flex-start; margin-top: 6px; white-space: nowrap; }
+.cv-hc { display: flex; flex-direction: column; gap: 3px; padding: 0 16px; border-left: 0.5px solid var(--color-border-tertiary); min-width: 0; }
+.cv-hc .k { font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--color-text-secondary); }
+.cv-hc .v { font-family: var(--font-head); font-weight: 600; font-size: 18px; line-height: 1.25; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cv-hc .v.code { color: #C4208F; }
+.cv-hc .v.sm { font-size: 15px; }
+.cv-hc .v small { font-family: var(--font-body, inherit); font-size: 11px; font-weight: 600; color: var(--color-text-secondary); }
+.cv-copy { width: 28px; height: 28px; border: 1px solid #FFB6E4; border-radius: var(--r-md); background: #FFE8F7; color: #C4208F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+.cv-copy:hover { background: #FFD3EE; }
+.cv-tools2 { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-left: 12px; }
+.cv-tools2 .row1 { display: flex; align-items: center; gap: 4px; }
+.cv-shelf { position: relative; }
+.cv-q.add { border-style: dashed; border-color: #FF50BE; color: #C4208F; background: #fff; cursor: pointer; }
+.cv-q.add:hover { background: #FFE8F7; }
+.cv-q .ext { font-size: 12px; opacity: .6; margin-left: 2px; }
+.cv-pop { position: absolute; top: 40px; right: 18px; width: 310px; z-index: 5; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary, var(--color-border-tertiary)); border-radius: var(--r-lg); box-shadow: 0 12px 34px rgba(20,20,30,.18); padding: 14px; display: flex; flex-direction: column; gap: 8px; animation: cv-pop .18s ease both; }
+.cv-pop h5 { margin: 0; font-family: var(--font-head); font-size: 14px; text-transform: none; letter-spacing: 0; }
+.cv-pop p { margin: 0; font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+.cv-pop .acts { display: flex; justify-content: flex-end; gap: 6px; }
+.cv-leads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 0 18px 12px; flex: none; position: relative; }
+.cv-lead { border: 0.5px solid var(--color-border-tertiary); border-top: 3px solid var(--sc); border-radius: var(--r-md); background: var(--sb); padding: 7px 10px; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer; min-width: 0; font: inherit; color: inherit; }
+.cv-lead.on { box-shadow: 0 0 0 2px var(--sc); background: #fff; }
+.cv-lead .ini { width: 26px; height: 26px; border-radius: 50%; background: var(--sc); color: #fff; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.cv-lead .ini.none { background: transparent; border: 1px dashed var(--sd); color: var(--sd); }
+.cv-lead .tx { display: flex; flex-direction: column; min-width: 0; }
+.cv-lead .tx b { font-size: 9.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--st); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-lead .tx span { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-lead .tx span.none { color: var(--color-text-secondary); font-weight: 600; }
+.cv-leadedit { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-md); padding: 10px; background: var(--color-background-secondary); }
+.cv-leadedit .lbl { font-size: 10px; } .cv-leadedit .inp { min-height: 30px; font-size: 12px; }
+.cv-lead-edit-btn { position: absolute; right: 22px; top: -22px; }
+.cv-rb { position: relative; }
+.cv-rb .sq { width: 10px; height: 10px; border-radius: 3px; background: var(--sc); flex: none; }
+.cv-rb.on { background: var(--sb); color: var(--st); box-shadow: 0 0 0 1.5px var(--sc); }
+.cv-rb.on .n { color: var(--st); }
+.cv-ph2 { display: flex; align-items: center; gap: 12px; margin: -2px 0 8px; padding: 8px 12px; border-radius: var(--r-md); background: var(--sb); border-left: 4px solid var(--sc); }
+.cv-ph2 h4 { margin: 0; font-family: var(--font-head); font-size: 15px; color: var(--st); }
+.cv-ph2 .cnt { font-size: 11px; font-weight: 600; color: var(--st); opacity: .85; }
+.cv-ph2 .bar { width: 90px; height: 5px; border-radius: 5px; background: rgba(0,0,0,.08); overflow: hidden; }
+.cv-ph2 .bar i { display: block; height: 100%; background: var(--sc); border-radius: 5px; transition: width .4s ease; }
+.cv-ph2 .btn { margin-left: auto; }
+.cv-pane .cv-grp .lbl { color: var(--st); }
+.cv-sk { display: flex; flex-direction: column; gap: 12px; padding: 18px; flex: 1; }
+.cv-sk .bar, .cv-sk .blk { border-radius: var(--r-md); background: linear-gradient(100deg, var(--color-background-tertiary) 20%, var(--color-background-secondary) 40%, var(--color-background-tertiary) 60%) 0 0 / 300% 100%; animation: cv-shimmer 1.3s linear infinite; }
+.cv-sk .bar { height: 22px; } .cv-sk .blk { height: 54px; }
+.cv-sk .cols { display: grid; grid-template-columns: 200px 1fr; gap: 14px; flex: 1; }
+.cv-sk .railsk { display: flex; flex-direction: column; gap: 8px; }
+.cv-sk .railsk i { height: 34px; border-radius: var(--r-md); background: var(--color-background-tertiary); animation: cv-pulse 1.4s ease-in-out infinite; }
+.cv-empty .cv-build i.ti { font-size: 16px; color: var(--st); }
+.cv-sk .railsk i:nth-child(1) { background: #FFE8F7; } .cv-sk .railsk i:nth-child(2) { background: #E3F5EA; animation-delay: .12s; } .cv-sk .railsk i:nth-child(3) { background: #E3F1FC; animation-delay: .24s; } .cv-sk .railsk i:nth-child(4) { background: #FFF1D6; animation-delay: .36s; } .cv-sk .railsk i:nth-child(5) { background: #EDE6FA; animation-delay: .48s; }
+.cv-build { display: flex; flex-direction: column; gap: 8px; align-items: stretch; width: min(420px, 100%); margin: 6px auto 0; }
+.cv-build .it { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--r-md); background: var(--sb); border-left: 4px solid var(--sc); font-weight: 700; font-size: 13px; color: var(--st); opacity: 0; transform: translateY(8px) scale(.97); animation: cv-in .35s ease forwards; }
+.cv-build .it .tick { margin-left: auto; opacity: 0; animation: cv-in .25s ease forwards; }
+.cv-build .prog { height: 5px; border-radius: 5px; background: var(--color-background-tertiary); overflow: hidden; }
+.cv-build .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FF50BE, #7B4FD0); animation: cv-prog 2.4s ease-in-out forwards; }
+.cv-new-in .cv-lead, .cv-new-in .cv-rb { animation: cv-in .4s ease both; }
+.cv-new-in .cv-lead:nth-child(2), .cv-new-in .cv-rb:nth-of-type(2) { animation-delay: .06s; } .cv-new-in .cv-lead:nth-child(3), .cv-new-in .cv-rb:nth-of-type(3) { animation-delay: .12s; } .cv-new-in .cv-lead:nth-child(4), .cv-new-in .cv-rb:nth-of-type(4) { animation-delay: .18s; } .cv-new-in .cv-lead:nth-child(5), .cv-new-in .cv-rb:nth-of-type(5) { animation-delay: .24s; }
+.cv-spin { display: inline-block; animation: cv-spin .8s linear infinite; }
+@keyframes cv-shimmer { to { background-position: -150% 0; } }
+@keyframes cv-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes cv-in { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes cv-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes cv-prog { to { width: 100%; } }
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cv-sk .bar, .cv-sk .blk, .cv-sk .railsk i, .cv-build .it, .cv-build .it .tick, .cv-build .prog i, .cv-new-in .cv-lead, .cv-new-in .cv-rb, .cv-pop, .cv-spin { animation: none !important; opacity: 1; transform: none; } .cv-build .prog i { width: 100%; } }
+@media (max-width: 860px) {
+  .cv-leads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-leadedit { grid-template-columns: minmax(0, 1fr); }
+  .cv-hc { border-left: 0; padding: 0 12px 0 0; }
+  .cv-tools2 { margin-left: 0; align-items: flex-start; width: 100%; }
+  .cv-pop { left: 12px; right: 12px; width: auto; }
+}
 }
 
 </style>
@@ -1122,11 +1204,11 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '1.7.1';
+const APP_VERSION = '1.7.2';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.0.0';
-const NEED_VER = '1.7.1';   /* the backend must be at least this version */
+const NEED_VER = '1.7.2';   /* the backend must be at least this version */
 const MIN_SCHEMA = 18;   /* the backend must report at least this, or BOARD warns that changes may not save */
 const LOVE = 'Built with love by Mr Flollop for the Sunday Treat team \u{1F9E1}';
 const SLOGAN = 'If it’s not on the board, it doesn’t exist.';
@@ -1796,14 +1878,14 @@ async function migrateLocalPods() {
 
 /* ---------------- shell (light only) ---------------- */
 const NAV = [
-  { id: 'mine', label: 'My projects', icon: 'ti-user-circle' },
-  { id: 'pipeline', label: 'Project board', icon: 'ti-layout-list' },
-  { id: 'closeout', label: 'Out processing', icon: 'ti-checklist', team: 1 },
-  { id: 'finance', label: 'Finance', icon: 'ti-coin-pound', team: 1 },
-  { id: 'archive', label: 'Archive', icon: 'ti-archive', team: 1 },
+  { id: 'mine', label: 'My projects', icon: 'ti-user-circle', group: 'Projects' },
+  { id: 'pipeline', label: 'Project board', icon: 'ti-layout-list', group: 'Projects' },
+  { id: 'closeout', label: 'Out processing', icon: 'ti-checklist', team: 1, group: 'Projects' },
+  { id: 'archive', label: 'Archive', icon: 'ti-archive', team: 1, group: 'Projects' },
   { id: 'timeline', label: 'Edit capacity', icon: 'ti-calendar-stats', group: 'Tools' },
   { id: 'pods', label: 'Pod capacity', icon: 'ti-users-group', group: 'Tools', team: 1, beta: 1 },
   { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers (viewers) never see it, and the backend refuses them too. */
+  { id: 'finance', label: 'Finance', icon: 'ti-coin-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
   { id: 'settings', label: 'Settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
@@ -2133,6 +2215,12 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['1.7.2', [
+    ['ti-layout-list', 'A new look for the project canvas', 'Each section has its own colour, the leads sit in one strip at the top, and there is a full screen button. The project code has a copy button, and an empty quick link lets you add it on the spot.', ['Oli']],
+    ['The side panel is now called Project settings, so it is clear it is different from the Project canvas.', ['Oli']],
+    ['Budget and profit margin show on the canvas, read from the project line. Change them in Project settings.', ['Oli']],
+    ['The sidebar groups My projects, Project board, Out processing and Archive under Projects, and Finance now sits under Tools.', ['Oli']]
+  ]],
   ['1.7.1', [
     ['Project canvases now open much faster, and resting the cursor on a project name starts loading its canvas before you click.', ['Oli']]
   ]],
@@ -3658,9 +3746,10 @@ document.addEventListener('mouseover', e => {
 async function openCanvas(id) {
   const p = projectById(id); if (!p) return;
   if (!S.canvasOk) { toast('Project canvases are not switched on for this BOARD yet.', 'err'); openDrawer(id); return; }
-  const c = S.canvas; c.id = id; c.data = null; c.q = ''; c.adding = null; c.noteOpen = {}; c.loadErr = ''; c.detOpen = false;
+  const c = S.canvas; c.id = id; c.data = null; c.q = ''; c.adding = null; c.noteOpen = {}; c.loadErr = ''; c.detOpen = false; c.linkPop = null;
   if (!c.rail || !CV_SECS.some(s => s[0] === c.rail)) c.rail = cvDefaultRail(p);
-  openModal(`<div class="skeleton" style="height:300px;margin:20px">Opening the canvas</div>`, 'cv');
+  openModal(`<div class="cv-head2"><div class="cv-eyebrow"><i class="ti ti-layout-list"></i>Project canvas</div><div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p.name)}</span></div><div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p.client)}</span></div></div>
+    <div class="cv-sk" aria-label="Opening the canvas"><div class="bar" style="width:46%"></div><div class="blk" style="height:46px"></div><div class="cols"><div class="railsk"><i></i><i></i><i></i><i></i><i></i></div><div style="display:flex;flex-direction:column;gap:10px"><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div></div></div></div>`, 'cv' + (c.full ? ' cv-full' : ''));
   const hit = cvCache[id];
   if (hit && hit.data && Date.now() - hit.at < CV_FRESH) {
     /* seen recently: show it straight away, then check for changes in the background */
@@ -3705,14 +3794,24 @@ function cvPollStart() {
     try { const id = c.id, d = await cvFetch(id); cvApply(id, d); } catch (e) {}
   }, 30000);
 }
-function cvDraw() {
-  const c = S.canvas, d = c.data, p = cvProject(), m = $('#modal.cv'); if (!m || !d) return;
-  const stage = p ? p.stage + (p.status && p.status !== p.stage ? ' / ' + p.status : '') : '';
-  const head = `<div class="cv-head"><div><h3>${esc(p ? p.name : '')}</h3><div class="cv-sub"><span>${esc(p ? p.client : '')}</span>${d.code ? `<span class="cv-code">${esc(d.code)}</span>` : ''}<span>${esc(stage)}</span></div></div>
-    <div class="cv-tools"><span class="cv-sync" id="cvSync"></span>
-      <button class="icon-btn" data-act="cv-drawer" title="Open the project details side panel"><i class="ti ti-layout-sidebar-right"></i></button>
+function cvHead(d, p, tools) {
+  const bud = p ? numOf(p.budget) : null, pm = p ? marginOf(p) : null, full = !!S.canvas.full;
+  const money = seesMoney() && p ? `<div class="cv-hc" title="From the project line. Change it in Project settings."><span class="k">Budget</span><span class="v sm">${bud != null ? gbp.format(bud) : '<small>Not set</small>'}</span></div>
+    <div class="cv-hc" title="From the project line. Change it in Project settings."><span class="k">Profit margin</span><span class="v sm">${pm != null ? esc(String(pm)) + '%' : '<small>Not set</small>'}</span></div>` : '';
+  return `<div class="cv-head2"><div class="cv-eyebrow"><i class="ti ti-layout-list"></i>Project canvas</div>
+    <div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p ? p.name : '')}</span></div>
+    <div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p ? p.client : '')}</span></div>
+    ${d.code ? `<div class="cv-hc"><span class="k">Project code</span><span class="v code">${esc(d.code)}<button class="cv-copy" data-act="cv-copy" title="Copy the project code"><i class="ti ti-copy"></i></button></span></div>` : ''}${money}
+    <div class="cv-tools2"><div class="row1"><span class="cv-sync" id="cvSync"></span>
+      <button class="icon-btn" data-act="cv-full" title="Full screen"><i class="ti ${full ? 'ti-arrows-minimize' : 'ti-arrows-maximize'}"></i></button>
+      <button class="icon-btn" data-act="cv-drawer" title="Open Project settings (the side panel)"><i class="ti ti-layout-sidebar-right"></i></button>
       ${d.url ? `<a class="icon-btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" title="Open this canvas in Google Sheets"><i class="ti ti-table"></i></a>` : ''}
-      <button class="icon-btn" data-act="closemodal" title="Close"><i class="ti ti-x"></i></button></div></div>`;
+      <button class="icon-btn" data-act="closemodal" title="Close"><i class="ti ti-x"></i></button></div></div></div>`;
+}
+function cvDraw(first) {
+  const c = S.canvas, d = c.data, p = cvProject(), m = $('#modal.cv'); if (!m || !d) return;
+  m.classList.toggle('cv-full', !!c.full);
+  const head = cvHead(d, p);
   if (!d.exists) { m.innerHTML = head + cvEmptyHTML(d, p); return; }
   m.innerHTML = `<div id="cvRoot" style="display:contents">${head}<div class="cv-shelf" id="cvShelf"></div><div id="cvDet"></div>
     <div class="cv-body"><div class="cv-rail" id="cvRail"></div><div class="cv-pane" id="cvPane"></div></div></div>`;
@@ -3735,45 +3834,71 @@ function cvBudgetRow(p) {
   const hits = S.bud.rows.filter(r => norm(r.code) === k);
   return hits.find(r => r.year === S.bud.year) || hits[0] || null;
 }
+const CV_QADD = { budget: 'p_budget_sheet' };   /* an empty Budget link is added on the budget sheet row of the canvas */
 function cvShelf() {
   const box = $('#cvShelf'); if (!box) return;
-  const p = cvProject(), ro = !canEdit();
-  box.innerHTML = '<span class="lbl">Quick links</span>' + CV_QUICK.map(([k, label, ic]) => {
+  const c = S.canvas, p = cvProject(), ro = !canEdit(), pop = c.linkPop;
+  const quick = CV_QUICK.concat([['d_slack_canvas', 'Slack', 'ti-brand-slack']]);
+  const ext = '<i class="ti ti-arrow-up-right ext"></i>';
+  const addPill = (k, label, ic) => ro ? `<span class="cv-q off" title="No link yet"><i class="ti ${ic}"></i>${label}</span>`
+    : `<button type="button" class="cv-q add" data-act="cv-qadd" data-k="${esc(CV_QADD[k] || k)}" data-l="${esc(label)}" title="Add the ${esc(label)} link"><i class="ti ti-plus"></i>${label}</button>`;
+  box.innerHTML = '<span class="lbl">Quick links</span>' + quick.map(([k, label, ic]) => {
     if (k === 'budget') {
       const br = cvBudgetRow(p), u = cvUrl((cvRow('p_budget_sheet') || {}).value);
       if (br) return `<button class="cv-q on" data-act="cv-budget" title="Open the read only budget"><i class="ti ${ic}"></i>${label}</button>`;
-      if (u) return `<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}</a>`;
-      return `<span class="cv-q off" title="No budget tab was found for this project code"><i class="ti ${ic}"></i>${label}</span>`;
+      if (u) return `<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}${ext}</a>`;
+      return cvRow('p_budget_sheet') && !cvRow('p_budget_sheet').na ? addPill(k, label, ic) : `<span class="cv-q off" title="No budget tab was found for this project code"><i class="ti ${ic}"></i>${label}</span>`;
     }
     const r = cvRow(k), u = cvUrl(r && r.value);
-    return u ? `<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}</a>`
-      : `<span class="cv-q off" title="${ro ? 'No link yet' : 'Add this link in the canvas below'}"><i class="ti ${ic}"></i>${label}</span>`;
-  }).join('');
+    if (u) return `<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}${ext}</a>`;
+    return r && !r.na ? addPill(k, label, ic) : `<span class="cv-q off" title="Not needed on this project"><i class="ti ${ic}"></i>${label}</span>`;
+  }).join('') + `<button class="btn btn-plain btn-sm" style="margin-left:auto" data-act="cv-det"><i class="ti ti-pencil"></i>Edit details</button>` +
+  (pop ? `<div class="cv-pop" role="dialog" aria-label="Add a ${esc(pop.l)} link"><h5>Add a ${esc(pop.l)} link</h5><p>Paste the link. BOARD saves it on this project's canvas, so everyone sees it here.</p>
+    <input class="inp" id="cvLinkIn" placeholder="Paste the ${esc(pop.l)} link" autocomplete="off"><div class="acts"><button class="btn btn-plain btn-sm" data-act="cv-qx">Cancel</button><button class="btn btn-primary btn-sm" data-act="cv-qsave">Save link</button></div></div>` : '');
 }
+ACT['cv-qadd'] = el => { S.canvas.linkPop = { k: el.dataset.k, l: el.dataset.l }; cvShelf(); const i = $('#cvLinkIn'); if (i) i.focus(); };
+ACT['cv-qx'] = () => { S.canvas.linkPop = null; cvShelf(); };
+ACT['cv-qsave'] = () => {
+  const pop = S.canvas.linkPop, i = $('#cvLinkIn'); if (!pop || !i) return;
+  const v = i.value.trim();
+  if (!/^https?:\/\/\S+$/i.test(v)) { toast('Paste a full link that starts with https://', 'err'); i.focus(); return; }
+  S.canvas.linkPop = null; cvSave(pop.k, { value: v }); cvRowRefresh(pop.k); cvShelf();
+};
+document.addEventListener('keydown', e => {
+  if (!e.target || e.target.id !== 'cvLinkIn') return;
+  if (e.key === 'Enter') { e.preventDefault(); ACT['cv-qsave'](); } else if (e.key === 'Escape') { e.stopPropagation(); ACT['cv-qx'](); }
+}, true);
+ACT['cv-copy'] = () => { const d = S.canvas.data; if (d && d.code) copyText(d.code, 'Copied ' + d.code); };
+ACT['cv-full'] = () => {
+  const c = S.canvas, m = $('#modal.cv'); c.full = !c.full; if (m) m.classList.toggle('cv-full', c.full);
+  const i = $('[data-act="cv-full"] i'); if (i) i.className = 'ti ' + (c.full ? 'ti-arrows-minimize' : 'ti-arrows-maximize');
+};
 ACT['cv-budget'] = () => {
   const br = cvBudgetRow(cvProject()); if (!br) return;
   S.canvasBack = S.canvas.id; ACT.budopen({ dataset: { y: br.year, g: br.gid }, _cv: true });
 };
 ACT.cvback = () => { const id = S.canvasBack; S.canvasBack = null; if (id) openCanvas(id); else closeModal(); };
-/* the project details block copies the board line on purpose. Four of those fields are typed here. */
+/* 1.7.2: the leads strip. Each lead is read from the canvas details block, which copies the project line. Two of the details are typed here. */
+const CV_LEAD = { tendering: 'd_new_business_lead', client: 'd_account_lead', creative: 'd_creative_lead', production: 'd_producer', post: 'd_editor' };
 function cvDetails() {
   const box = $('#cvDet'); if (!box) return;
-  const c = S.canvas, ro = !canEdit(), det = cvRows().filter(r => r.section === 'details'), g = k => (cvRow(k) || {}).value || '';
-  const auto = det.filter(r => r.kind === 'auto' && r.key !== 'd_project_code' && r.key !== 'd_client' && r.key !== 'd_project_name' && r.key !== 'd_current_stage');
-  const slack = cvUrl(g('d_slack_canvas'));
-  box.innerHTML = `<div class="cv-det"><div class="cv-det-top">${auto.map(r => `<span><b>${esc(r.label.replace(' Lead', ''))}</b>${esc(r.value) || '<span class="muted">none</span>'}</span>`).join('')}
-    ${g('d_new_business_lead') ? `<span><b>New business</b>${esc(g('d_new_business_lead'))}</span>` : ''}${g('d_slack_channel') ? `<span><b>Slack</b>${esc(g('d_slack_channel'))}</span>` : ''}${slack ? `<a href="${esc(slack)}" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-slack"></i>Slack canvas</a>` : ''}
-    <button class="btn btn-plain btn-sm" style="margin-left:auto" data-act="cv-det"><i class="ti ${c.detOpen ? 'ti-chevron-up' : 'ti-pencil'}"></i>${c.detOpen ? 'Done' : 'Edit'}</button></div>
-    ${c.detOpen ? `<div class="cv-det-edit">${['d_new_business_lead', 'd_slack_channel', 'd_slack_canvas'].map(k => { const r = cvRow(k); return r ? `<div class="field"><span class="lbl">${esc(r.label)}</span><input class="inp" data-chg="cv-val" data-k="${k}" value="${esc(r.value)}" ${ro ? 'disabled' : ''} placeholder="${k === 'd_slack_canvas' ? 'Paste a link' : ''}"></div>` : ''; }).join('')}</div>` : ''}</div>`;
+  const c = S.canvas, ro = !canEdit(), g = k => (cvRow(k) || {}).value || '', active = c.q ? '' : c.rail;
+  const cards = CV_SECS.map(([k, label, role]) => {
+    const v = g(CV_LEAD[k]), first = String(v).split(',')[0].trim(), ini = first.split(/\s+/).filter(Boolean).map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase();
+    return `<button type="button" class="cv-lead cv-sec-${k} ${active === k ? 'on' : ''}" data-act="cv-rail" data-s="${k}" title="${esc(role)}: ${esc(v || 'not set')}"><span class="ini ${v ? '' : 'none'}">${v ? esc(ini) : '?'}</span><span class="tx"><b>${esc(label)}</b><span class="${v ? '' : 'none'}">${v ? esc(v) : 'Not set'}</span></span></button>`;
+  }).join('');
+  const edit = c.detOpen ? `<div class="cv-leadedit">${['d_new_business_lead', 'd_slack_channel'].map(k => { const r = cvRow(k); return r ? `<div class="field"><span class="lbl">${esc(r.label)}</span><input class="inp" data-chg="cv-val" data-k="${k}" value="${esc(r.value)}" ${ro ? 'disabled' : ''}></div>` : ''; }).join('')}
+    <span class="muted" style="font-size:11.5px;grid-column:1/-1">The other leads, the budget and the profit margin come from the project line. Change them in Project settings.</span></div>` : '';
+  box.innerHTML = `<div class="cv-leads">${cards}${edit}</div>`;
 }
 ACT['cv-det'] = () => { S.canvas.detOpen = !S.canvas.detOpen; cvDetails(); };
 function cvRail() {
   const box = $('#cvRail'); if (!box) return; const c = S.canvas;
   box.innerHTML = `<div class="cv-find"><i class="ti ti-search"></i><input class="inp" id="cvQ" data-inp="cv-q" placeholder="Search this canvas" value="${esc(c.q)}"></div>` +
-    CV_SECS.map(([k, label]) => { const [f, t] = cvCount(k); return `<button class="cv-rb ${!c.q && c.rail === k ? 'on' : ''} ${t && f === t ? 'done' : ''}" data-act="cv-rail" data-s="${k}"><span>${label}</span><span class="n">${f}/${t}</span></button>`; }).join('');
+    CV_SECS.map(([k, label]) => { const [f, t] = cvCount(k); return `<button class="cv-rb cv-sec-${k} ${!c.q && c.rail === k ? 'on' : ''} ${t && f === t ? 'done' : ''}" data-act="cv-rail" data-s="${k}"><span class="sq"></span><span>${label}</span><span class="n">${f}/${t}</span></button>`; }).join('');
 }
-ACT['cv-rail'] = el => { S.canvas.rail = el.dataset.s; S.canvas.q = ''; S.canvas.adding = null; cvRail(); cvPane(); const p = $('#cvPane'); if (p) p.scrollTop = 0; };
-INP['cv-q'] = el => { S.canvas.q = el.value; cvPane(); const b = $$('.cv-rb'); b.forEach(x => x.classList.toggle('on', !S.canvas.q && x.dataset.s === S.canvas.rail)); };
+ACT['cv-rail'] = el => { S.canvas.rail = el.dataset.s; S.canvas.q = ''; S.canvas.adding = null; cvRail(); cvPane(); cvDetails(); const p = $('#cvPane'); if (p) p.scrollTop = 0; };
+INP['cv-q'] = el => { S.canvas.q = el.value; cvPane(); const b = $$('.cv-rb, .cv-lead'); b.forEach(x => x.classList.toggle('on', !S.canvas.q && x.dataset.s === S.canvas.rail)); };
 function cvRowHTML(r, ro) {
   const k = esc(r.key), d = ro ? 'disabled' : '', u = cvUrl(r.value);
   let ctl;
@@ -3811,6 +3936,7 @@ function cvPane() {
   const c = S.canvas, ro = !canEdit(), q = norm(c.q);
   if (q) {
     const hits = cvRows().filter(r => !r.na && r.section !== 'details' && r.kind !== 'auto' && norm([r.label, r.value, r.note, r.hint].join(' ')).includes(q));
+    box.className = 'cv-pane';
     box.innerHTML = `<div class="cv-ph"><h4>Search results</h4><span class="own">${hits.length} field${hits.length === 1 ? '' : 's'}</span></div><div class="cv-sr">` + (hits.length ? CV_SECS.map(([k, label]) => { const h = hits.filter(r => r.section === k); return h.length ? `<h5>${label}</h5>` + h.map(r => cvRowHTML(r, ro)).join('') : ''; }).join('') : '<div class="muted" style="padding:20px 0">Nothing matches.</div>') + '</div>';
     cvGrowAll(); return;
   }
@@ -3831,7 +3957,8 @@ function cvPane() {
     const loose = rows.filter(r => !r.group);
     if (loose.length) body += `<div class="cv-grp"><span class="lbl">Other</span></div>` + loose.map(r => cvRowHTML(r, ro)).join('');
   } else body = rows.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
-  box.innerHTML = `<div class="cv-ph"><h4>${esc(sec[1])}</h4><span class="own">${esc(sec[2])} ${f}/${t}</span>${ro ? '' : `<button class="btn btn-plain btn-sm" data-act="cv-addopen" data-s="${k}" data-g=""><i class="ti ti-plus"></i>Add row</button>`}</div>${body}${cvNaHTML(na, ro)}`;
+  box.className = 'cv-pane cv-sec-' + k;
+  box.innerHTML = `<div class="cv-ph2"><h4>${esc(sec[1])}</h4><span class="cnt">${f} of ${t}</span><span class="bar"><i style="width:${t ? Math.round(f / t * 100) : 0}%"></i></span>${ro ? '' : `<button class="btn btn-plain btn-sm" data-act="cv-addopen" data-s="${k}" data-g=""><i class="ti ti-plus"></i>Add row</button>`}</div>${body}${cvNaHTML(na, ro)}`;
   cvGrowAll();
   const ai = $('#cvAddIn'); if (ai) ai.focus();
 }
@@ -3893,12 +4020,18 @@ ACT['cv-add'] = async () => {
   } catch (e) {}
 };
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'cvAddIn') { e.preventDefault(); ACT['cv-add'](); } else if (e.key === 'Escape' && e.target && e.target.id === 'cvAddIn') { e.stopPropagation(); ACT['cv-addx'](); } }, true);
+const cvBuildHTML = () => `<i class="ti ti-layout-list"></i><h4>Building the canvas</h4><p>Setting up a section for each part of the project.</p><div class="cv-build" aria-live="polite">${CV_SECS.map(([k, l], i) => `<div class="it cv-sec-${k}" style="animation-delay:${(.15 + i * .35).toFixed(2)}s"><span>${l}</span><i class="ti ti-check tick" style="animation-delay:${(.45 + i * .35).toFixed(2)}s"></i></div>`).join('')}<div class="prog"><i></i></div></div>`;
 ACT['cv-create'] = async el => {
   if (!canEdit()) { blockedEditToast(); return; }
-  el.disabled = true; el.innerHTML = '<i class="ti ti-loader-2"></i>Building the canvas';
-  try { await write('canvas_create', { id: S.canvas.id }); const p = cvProject(); if (p) p.canvas = '1'; await cvLoad(false); bgRefresh(); toast('Canvas created'); }
-  catch (e) { el.disabled = false; el.innerHTML = '<i class="ti ti-plus"></i>Create canvas'; }
+  const box = el.closest('.cv-empty'), keep = box ? box.innerHTML : '', t0 = Date.now();
+  if (box) box.innerHTML = cvBuildHTML(); else { el.disabled = true; el.innerHTML = '<i class="ti ti-loader-2 cv-spin"></i>Building the canvas'; }
+  try {
+    await write('canvas_create', { id: S.canvas.id }); const p = cvProject(); if (p) p.canvas = '1';
+    const wait = 2300 - (Date.now() - t0); if (wait > 0 && box) await new Promise(r => setTimeout(r, wait));   /* let the sections finish popping in */
+    await cvLoad(false); const r = $('#cvRoot'); if (r) r.classList.add('cv-new-in'); bgRefresh(); toast('Canvas created');
+  } catch (e) { if (box && box.isConnected) box.innerHTML = keep; else { el.disabled = false; el.innerHTML = '<i class="ti ti-plus"></i>Create canvas'; } }
 };
+/* 1.7.2: the side panel is called Project settings so it is not mixed up with the Project canvas */
 ACT['cv-drawer'] = () => { const id = S.canvas.id; closeModal(); openDrawer(id); };
 
 /* Pod capacity is in beta: say so, and ask for feedback */
@@ -4304,7 +4437,7 @@ function drawerHTML(p, arch) {
   const m = marginOf(p), invV = invOf(p), prox = isProxy(p), canProxy = !arch && !pub && !ro;
   return `
   ${locked ? `<div class="drawer-lock"><i class="ti ti-lock"></i><span>View only here. Edit it on the Project board.</span><span class="sp"></span>${canEditBase() ? `<button class="btn btn-ghost btn-sm" data-act="editonboard" data-id="${p.id}">Edit on Project board</button>` : ''}</div>` : (archLocked ? `<div class="drawer-lock"><i class="ti ti-lock"></i><span>This project is in the Archive and is locked, so nothing changes by accident.</span><span class="sp"></span>${canEditBase() ? `<button class="btn btn-ghost btn-sm" data-act="arunlock" data-id="${p.id}"><i class="ti ti-lock-open"></i>Unlock to edit</button>` : ''}</div>` : (sl ? `<div class="drawer-lock"><i class="ti ti-lock"></i><span>BOARD is locked for an update until ${hhmm(li.until)}. View only for now.</span></div>` : ''))}
-  <div class="drawer-head"><div><div class="lbl">${arch ? 'Archived project' : (isDraft ? 'New project' : 'Project')}</div></div><span class="sp"></span><span class="muted" style="font-size:11px;font-weight:600" id="dsync"></span>
+  <div class="drawer-head"><div><div class="lbl">${arch ? 'Archived project settings' : (isDraft ? 'New project' : 'Project settings')}</div></div><span class="sp"></span><span class="muted" style="font-size:11px;font-weight:600" id="dsync"></span>
     <button class="icon-btn" data-act="closedrawer" title="Close"><i class="ti ti-x"></i></button></div>
   <div class="drawer-body" id="drawerBody">
     <input class="inp name-inp" data-inp="pf" data-f="name" value="${esc(p.name)}" ${dis} placeholder="Project name">
