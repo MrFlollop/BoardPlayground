@@ -1631,7 +1631,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '1.9.3';
+const APP_VERSION = '1.9.4';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2316,10 +2316,10 @@ const NAV = [
   { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers have no login, so they never see it. */
   { id: 'finance', label: 'Invoicing', icon: 'ti-receipt-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
-  { id: 'canvases', label: 'Project canvases', icon: 'ti-layout-grid', group: 'Tools' },
+  { id: 'canvases', label: 'Canvas archive', icon: 'ti-layout-grid', group: 'Tools' },
   { id: 'settings', label: 'Admin settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
-const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Project canvases', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
+const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Canvas archive', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
 const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span></span>`;   /* 1.9.0: out of beta, so the BETA label under the name is gone. Pod capacity and Budgets keep their own beta tags. */
 const brandRow = light => `<span class="brand-row">${logoHTML(light)}${brandName()}</span>`;
 const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney());
@@ -2656,6 +2656,10 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['1.9.4', [
+    ['ti-layout-grid', 'Canvas archive', 'The Project canvases tool is now Canvas archive: every canvas in one straight A-to-Z list, with no stage groups splitting it up.', ['Oli']],
+    ['ti-layout-list', 'The project canvas, in three parts', 'The opening now spends three pages on it instead of one: what a canvas looks like, what is inside it, and how you open one.', ['Oli']]
+  ]],
   ['1.9.3', [
     ['The opening button is now a plain square marked Start, and the sound line underneath it is gone.', ['Oli']],
     ['My settings keeps one Festive modes switch. What shows and when now lives in Admin settings, System, for any admin to see.', ['Oli']],
@@ -4833,14 +4837,14 @@ function viewCodes() {
 function codesBody() { return S.codes.tab === 'clients' ? clientsBody() : generateBody(); }
 BODY.codes = codesBody;
 
-/* ================= Project canvases (Tools, 1.9.3) =================
+/* ================= Canvas archive (Tools; built as Project canvases in 1.9.3, renamed and flattened to an A-to-Z list in 1.9.4) =================
    A quick way to jump straight to any live project's canvas, searchable by name, client or code. */
 S.cvl = { q: '' };
 const CANVAS_COLS = [
   { k: 'name', l: 'Project', w: 300, min: 140, sticky: 1 }, { k: 'client', l: 'Client', w: 180 }, { k: 'code', l: 'Code', w: 120 }, { k: 'canvas', l: 'Canvas', w: 160 }
 ];
 function viewCanvases() {
-  return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-layout-grid"></i> Project canvases</div>
+  return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-layout-grid"></i> Canvas archive</div>
     <div class="search" style="margin-left:8px"><i class="ti ti-search"></i><input class="inp" placeholder="Search by project, client or code" value="${esc(S.cvl.q)}" data-inp="cvl-q"></div>
     <span class="muted" id="cvlCount"></span></div>
     <div id="vb">${canvasesBody()}</div>`;
@@ -4848,11 +4852,12 @@ function viewCanvases() {
 BODY.canvases = canvasesBody;
 function canvasesBody() {
   const q = norm(S.cvl.q);
-  const list = S.projects.filter(p => !q || norm(p.name + ' ' + p.client + ' ' + (p.code || '')).includes(q));
-  const groups = S.cfg.stages.map(stage => { const items = list.filter(p => p.stage === stage).sort((a, b) => a.name.localeCompare(b.name)); return { key: stage, title: stage, colour: stageColour(stage), items }; }).filter(g => g.items.length);
+  const list = S.projects.filter(p => !q || norm(p.name + ' ' + p.client + ' ' + (p.code || '')).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
   const cnt = $('#cvlCount'); if (cnt) cnt.textContent = `${list.length} project${list.length === 1 ? '' : 's'}`;
-  if (!groups.length) return `<div class="empty"><i class="ti ti-layout-grid"></i>No projects match that search.</div>`;
-  return tableHTML('cvl', withFirst(CANVAS_COLS), groups, (p, g, cols) => `<tr class="prow rowlink" data-act="open" data-canvas="1" data-id="${p.id}">${cols.map(c => td(c, g, ({
+  if (!list.length) return `<div class="empty"><i class="ti ti-layout-grid"></i>No projects match that search.</div>`;
+  const groups = [{ key: 'all', title: 'All canvases', colour: '#5F6672', items: list }];
+  return `<div class="note-bar">${list.length} project canvas${list.length === 1 ? '' : 'es'}, A to Z</div>` +
+    tableHTML('cvl', withFirst(CANVAS_COLS), groups, (p, g, cols) => `<tr class="prow rowlink" data-act="open" data-canvas="1" data-id="${p.id}">${cols.map(c => td(c, g, ({
     name: `<span class="cell-txt nm-txt" data-act="open" data-canvas="1" data-id="${p.id}" style="cursor:pointer">${esc(p.name)}</span>`,
     client: `<span class="cell-txt">${esc(p.client)}</span>`,
     code: `<span class="cell-txt">${esc(p.code || '')}</span>`,
@@ -6575,7 +6580,7 @@ function lnFeatures() {
   return out.reverse();
 }
 let lnI = 0;
-const LN_N = 5;
+const LN_N = 7;
 const firstName = n => String(n || '').trim().split(/\s+/)[0];
 const personByFirst = n => S.people.find(p => p.active !== false && firstName(p.name).toLowerCase() === String(n).toLowerCase()) || null;
 const avsFor = names => String(names).split(/\s*(?:,|\band\b)\s*/).map(n => personByFirst(n)).filter(Boolean).map(p => av(p.id, 'av-sm')).join('');
@@ -6607,7 +6612,31 @@ function lnPage(i) {
           <div class="lncv-row wait"><b>Client sign-off</b><span class="lncv-bar"><i style="width:20%"></i></span><span class="lncv-n">Waiting</span></div>
         </div>
       </div>
-      <div class="ln-p" style="--d:1.05s">Click any project's name, in My projects, the Project board, Out processing or the new Project canvases tool under Tools, and its canvas opens on the spot. The brief, the crew, the budget and every deliverable, all ticked off as you go.</div></div>`;
+      <div class="ln-p" style="--d:1.05s">Every live project gets one: the single place for its brief, crew, budget and every deliverable.</div></div>`;
+  }
+  if (i === 4) {
+    const items = [
+      ['ti-users-group', 'Four sections', 'Client services, Creative, Production and Post, each with its own lead.'],
+      ['ti-list-check', 'Grouped by phase', 'Every line sits under Planning, Crew, On the day or Wrap.'],
+      ['ti-report-money', 'Quick links', 'Budget, Estimate, Gantt, Deck, Call sheet and Frame.io, one click away.'],
+      ['ti-message-circle', 'Notes on every line', 'Context and conversation stay with the work, not in Slack.'],
+      ['ti-checklist', 'Progress, section by section', 'Each section fills in as lines get answered, so you can see what is left at a glance.'],
+      ['ti-bolt', 'Saves as you go', 'Every answer saves itself the moment you make it. No save button, nothing to lose.']
+    ];
+    return `<div class="ln-stage"><div class="ln-kick" style="--d:.1s">The headline feature</div><div class="ln-h" style="--d:.2s">Everything lives in one page.</div>
+      <div class="ln-cred" style="--d:.35s">${items.map(([ic, t, s], k) => `<div class="ln-c" style="--d:${(.4 + k * .07).toFixed(2)}s"><i class="ti ${ic}"></i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('')}</div>
+      <div class="ln-p" style="--d:.9s">No more hunting across Slack, sheets and email for the one answer you need.</div></div>`;
+  }
+  if (i === 5) {
+    const steps = [
+      ['ti-pointer', 'Open it from anywhere', 'Click any project\u2019s name, in My projects, the Project board, Out processing or Canvas archive, and its canvas opens on the spot.'],
+      ['ti-rocket', 'Opens before you click', 'Resting the cursor on a project\u2019s name for a moment starts loading its canvas, so the one you click opens straight away.'],
+      ['ti-arrows-maximize', 'Go full screen', 'The expand icon, top right, gives the canvas the whole screen when you need the room.'],
+      ['ti-circle-check', 'Tick things off', 'Answer each line Yes, No or Outstanding. Anything left blank shows as missing, so nothing slips through.']
+    ];
+    return `<div class="ln-stage"><div class="ln-kick" style="--d:.1s">The headline feature</div><div class="ln-h" style="--d:.2s">However you get there, one click opens it.</div>
+      <div class="ln-cred" style="--d:.35s">${steps.map(([ic, t, s], k) => `<div class="ln-c" style="--d:${(.4 + k * .07).toFixed(2)}s"><i class="ti ${ic}"></i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('')}</div>
+      <div class="ln-p" style="--d:.85s">No separate app, no new login. It is already part of everything you use today.</div></div>`;
   }
   const fs = lnFeatures();
   return `<div class="ln-stage ln-wide"><div class="ln-kick" style="--d:.1s">Since 1.0</div><div class="ln-h" style="--d:.2s">Everything that's new.</div>
