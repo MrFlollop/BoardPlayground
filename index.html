@@ -1268,12 +1268,6 @@ input.toggle:disabled { opacity: .45; cursor: not-allowed; }
 html[data-rfx] #festFx, html[data-rfx] .fest-slap, html[data-rfx] .fest-trail, html[data-rfx] #arrival, html[data-rfx] .confetti { display: none !important; }
 html[data-rfx] #festCorner *, html[data-rfx] .ld *, html[data-rfx] .cv-tk *, html[data-rfx] .tr-win * { animation: none !important; }
 html[data-rfx] .ld .ldc, html[data-rfx] .ld .ldc path, html[data-rfx] .ld-ring .fg, html[data-rfx] .tki .tkc, html[data-rfx] .tki .tkc path, html[data-rfx] .tkb { transition: none !important; }
-.rfx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 14px; border-top: 0.5px solid var(--color-border-tertiary); margin-top: 6px; }
-@media (max-width: 700px) { .rfx-cols { grid-template-columns: 1fr; } }
-.rfx-h { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
-.rfx-h.rm { color: var(--color-text-danger); } .rfx-h.st { color: var(--color-text-success); }
-.rfx-ul { margin: 0; padding: 0 0 0 16px; font-size: 12.5px; line-height: 1.5; color: var(--color-text-secondary); }
-.rfx-ul li { margin-bottom: 6px; } .rfx-ul b { color: var(--color-text-primary); font-weight: 700; }
 /* the sign-in loading screen */
 .skeleton.ld { gap: 18px; }
 .ld-ring { width: 56px; height: 56px; }
@@ -1522,16 +1516,11 @@ html[data-rfx] #festCorner *, html[data-rfx] #festLights *, html[data-rfx] #fest
 @keyframes ln-up { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 .ln-kick { font-size: 12px; font-weight: 800; letter-spacing: 3.2px; text-transform: uppercase; color: rgba(255,255,255,.65); }
 .ln-logo img { height: 64px; display: block; }
-.ln-begin { position: relative; width: 168px; height: 168px; border-radius: 50%; border: 0; cursor: pointer; color: #fff; margin: 20px 0 6px;
+.ln-begin { position: relative; width: 84px; height: 84px; border-radius: var(--r-lg); border: 0; cursor: pointer; color: #fff; margin: 20px 0 6px;
   background: #FF50BE;
-  font: 800 17px/1.15 'Poppins', sans-serif; letter-spacing: .2px; transition: transform .2s cubic-bezier(.2,.9,.25,1.4); }
+  font: 800 15px/1.15 'Poppins', sans-serif; letter-spacing: .2px; transition: transform .2s cubic-bezier(.2,.9,.25,1.4); }
 :root[data-env="playground"] .ln-begin { background: #8B5CF6; }
 .ln-begin:hover { transform: scale(1.05); } .ln-begin:active { transform: scale(.96); }
-.ln-begin i.ti { display: block; font-size: 34px; margin-bottom: 6px; }
-.ln-begin::before, .ln-begin::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); animation: ln-ring 2.4s ease-out infinite; }
-.ln-begin::after { animation-delay: 1.2s; }
-@keyframes ln-ring { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
-.ln-hint { font-size: 12.5px; color: rgba(255,255,255,.55); }
 .ln-big { font-family: 'Poppins', sans-serif; font-weight: 900; line-height: .9; letter-spacing: -4px; font-size: clamp(84px, 17vw, 210px); display: flex; align-items: baseline; gap: .12em; }
 .ln-big .w { color: #fff; }
 .ln-big .v { color: #FF50BE; }
@@ -1589,6 +1578,24 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
 :root[data-env="playground"] .ln-f i.ti { color: #C4B5FD; }
 .ln-f b { font-size: 12.5px; font-weight: 700; line-height: 1.25; flex: 1; }
 .ln-f span { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; color: rgba(255,255,255,.55); }
+.lncv { width: min(620px, 100%); background: rgba(255,255,255,.07); border-radius: 20px; padding: 22px 24px; text-align: left; display: flex; flex-direction: column; gap: 14px; }
+.lncv-hd { display: flex; align-items: center; gap: 10px; }
+.lncv-ic { width: 34px; height: 34px; border-radius: 10px; background: #FF50BE; display: grid; place-items: center; flex: none; }
+:root[data-env="playground"] .lncv-ic { background: #8B5CF6; }
+.lncv-ic i { font-size: 17px; color: #fff; }
+.lncv-tt { flex: 1; }
+.lncv-tt b { display: block; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 800; }
+.lncv-tt span { font-size: 11.5px; color: rgba(255,255,255,.55); }
+.lncv-code { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; color: rgba(255,255,255,.55); background: rgba(255,255,255,.1); border-radius: 999px; padding: 3px 10px; }
+.lncv-rail { display: flex; gap: 8px; }
+.lncv-av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #0B0714; }
+.lncv-rows { display: flex; flex-direction: column; gap: 9px; }
+.lncv-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.lncv-row b { width: 120px; flex: none; font-weight: 700; }
+.lncv-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; display: block; }
+.lncv-bar i { display: block; height: 100%; border-radius: 999px; background: #34D399; }
+.lncv-row.wait .lncv-bar i { background: #FBBF24; }
+.lncv-n { font-size: 10.5px; font-weight: 800; color: rgba(255,255,255,.55); width: 46px; text-align: right; flex: none; }
 
 /* ---------------- 1.9.1: dark mode for project canvases ----------------
    The canvas sections were drawn with pale pastel fills and dark text, which in dark mode left white boxes with the names washed out.
@@ -1624,7 +1631,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '1.9.2';
+const APP_VERSION = '1.9.3';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2309,9 +2316,10 @@ const NAV = [
   { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers have no login, so they never see it. */
   { id: 'finance', label: 'Invoicing', icon: 'ti-receipt-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
+  { id: 'canvases', label: 'Project canvases', icon: 'ti-layout-grid', group: 'Tools' },
   { id: 'settings', label: 'Admin settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
-const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
+const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Project canvases', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
 const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span></span>`;   /* 1.9.0: out of beta, so the BETA label under the name is gone. Pod capacity and Budgets keep their own beta tags. */
 const brandRow = light => `<span class="brand-row">${logoHTML(light)}${brandName()}</span>`;
 const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney());
@@ -2446,11 +2454,11 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-const FIXED = { codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archive: 1, settings: 1, board: 1, finance: 1, pods: 1, budgets: 1 };
+const FIXED = { codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archive: 1, settings: 1, board: 1, finance: 1, pods: 1, budgets: 1, canvases: 1 };
 function renderView() {
   const c = $('#content'); if (!c) return;
   const old = $('#vb'), sx = old ? old.scrollLeft : c.scrollLeft, sy = old ? old.scrollTop : c.scrollTop, same = S._lastView === S.view; S._lastView = S.view;
-  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
+  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, canvases: viewCanvases, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
   c.className = 'content' + (FIXED[S.view] ? ' fixed' : '');
   c.innerHTML = fn ? fn() : '';
   musicSync();
@@ -2648,6 +2656,13 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['1.9.3', [
+    ['The opening button is now a plain square marked Start, and the sound line underneath it is gone.', ['Oli']],
+    ['My settings keeps one Festive modes switch. What shows and when now lives in Admin settings, System, for any admin to see.', ['Oli']],
+    ['Reduce effects is gone as a setting. BOARD still follows your device\u2019s Reduce motion setting automatically.', ['Oli']],
+    ['ti-layout-grid', 'Project canvases, under Tools', 'A new page lists every live project, searchable by name, client or code, so you can jump straight to its canvas.', ['Oli']],
+    ['ti-layout-list', 'The project canvas, introduced properly', 'The opening now gives BOARD\u2019s biggest feature its own spotlight: what a canvas looks like, and how you open one.', ['Oli']]
+  ]],
   ['1.9.2', [
     ['Festive tidy-up: the countdown sits on one line at the top, Halloween and Bonfire Night go dark (switch back any time), calmer lights, slower Santa, proper fireworks and a bigger bonfire.', ['Oli']],
     ['The opening now shows everything new since 1.0 instead of a tour.', ['Oli']]
@@ -4817,6 +4832,34 @@ function viewCodes() {
 }
 function codesBody() { return S.codes.tab === 'clients' ? clientsBody() : generateBody(); }
 BODY.codes = codesBody;
+
+/* ================= Project canvases (Tools, 1.9.3) =================
+   A quick way to jump straight to any live project's canvas, searchable by name, client or code. */
+S.cvl = { q: '' };
+const CANVAS_COLS = [
+  { k: 'name', l: 'Project', w: 300, min: 140, sticky: 1 }, { k: 'client', l: 'Client', w: 180 }, { k: 'code', l: 'Code', w: 120 }, { k: 'canvas', l: 'Canvas', w: 160 }
+];
+function viewCanvases() {
+  return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-layout-grid"></i> Project canvases</div>
+    <div class="search" style="margin-left:8px"><i class="ti ti-search"></i><input class="inp" placeholder="Search by project, client or code" value="${esc(S.cvl.q)}" data-inp="cvl-q"></div>
+    <span class="muted" id="cvlCount"></span></div>
+    <div id="vb">${canvasesBody()}</div>`;
+}
+BODY.canvases = canvasesBody;
+function canvasesBody() {
+  const q = norm(S.cvl.q);
+  const list = S.projects.filter(p => !q || norm(p.name + ' ' + p.client + ' ' + (p.code || '')).includes(q));
+  const groups = S.cfg.stages.map(stage => { const items = list.filter(p => p.stage === stage).sort((a, b) => a.name.localeCompare(b.name)); return { key: stage, title: stage, colour: stageColour(stage), items }; }).filter(g => g.items.length);
+  const cnt = $('#cvlCount'); if (cnt) cnt.textContent = `${list.length} project${list.length === 1 ? '' : 's'}`;
+  if (!groups.length) return `<div class="empty"><i class="ti ti-layout-grid"></i>No projects match that search.</div>`;
+  return tableHTML('cvl', withFirst(CANVAS_COLS), groups, (p, g, cols) => `<tr class="prow rowlink" data-act="open" data-canvas="1" data-id="${p.id}">${cols.map(c => td(c, g, ({
+    name: `<span class="cell-txt nm-txt" data-act="open" data-canvas="1" data-id="${p.id}" style="cursor:pointer">${esc(p.name)}</span>`,
+    client: `<span class="cell-txt">${esc(p.client)}</span>`,
+    code: `<span class="cell-txt">${esc(p.code || '')}</span>`,
+    canvas: p.canvas ? '<span class="cell-txt">Has a canvas</span>' : '<span class="muted">Not started yet</span>'
+  })[c.k])).join('')}</tr>`) + `<div class="page-end"></div>`;
+}
+INP['cvl-q'] = el => { S.cvl.q = el.value; rerenderBody(); };
 function generateBody() {
   const c = S.codes, mode = c.mode, cb = S.codeBack, db = S.draft && S.draftBack;
   const list = (S.clients || []).map(x => `<option value="${esc(x.name)}">${esc(x.code)}</option>`).join('');
@@ -5582,6 +5625,7 @@ function setSystem() {
       <div class="row wrap"><button class="btn ${li ? 'btn-ghost' : 'btn-primary'}" data-act="updlock"><i class="ti ${li ? 'ti-lock-open' : 'ti-lock'}"></i>${li ? 'Unlock now' : `Lock BOARD for ${LOCK_MIN} minutes`}</button>${li ? `<span class="muted">Locked${li.by ? ' by ' + esc(li.by) : ''} until ${hhmm(li.until)} (<span id="lockT1">${mmss(li.until - nowMs())}</span> left)</span>` : ''}</div></div>` : '';
   return `<div style="max-width:720px;display:flex;flex-direction:column;gap:16px">
     ${lockPanel}
+    ${festScheduleCard()}
     ${festLockPanel()}
     ${signOutAllPanel()}
     <div class="panel pad"><div class="lbl" style="margin-bottom:10px">Build</div><div class="kv">
@@ -6357,46 +6401,11 @@ ACT.festhide = () => {};   /* 1.9.1: the chip no longer has a close button. Fest
 setInterval(() => { if (S.me && festDay !== todayKey()) applyFest(); }, 600000);
 
 
-/* ================= Reduce effects (1.9.0) =================
-   One switch for every bit of movement that is only there for show. It follows the device's Reduce motion setting until the person chooses, and their choice wins.
-   The choice is saved per person in this browser (prefs.rfx), and mirrored in board_rfx so the sign-in screen can see it before anyone has signed in. */
-const rfxDevice = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
-const rfxChoice = () => { const p = S.me && S.me.id ? prefs().rfx : store.get('board_rfx'); return p === '1' || p === '0' ? p : ''; };
-const rfxOn = () => { const c = rfxChoice(); return c === '1' ? true : c === '0' ? false : rfxDevice(); };
+/* ================= Reduce effects (1.9.0; no longer a setting as of 1.9.3) =================
+   BOARD follows the device's Reduce motion setting automatically. There is no separate switch for this in BOARD any more. */
+const rfxOn = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 function applyRfx() { document.documentElement.toggleAttribute('data-rfx', rfxOn()); try { applyFest(); } catch (e) {} }
 try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applyRfx); } catch (e) {}
-const RFX_REMOVES = [
-  ['Falling and flying festive pieces:', 'snow, bats, ghosts, embers, fireworks, petals, butterflies and Santa’s sleigh.'],
-  ['Movement in the corner scene and the lights:', 'they become still pictures. The jack-o’-lantern stops looking around, the deer stops grazing, the flames and the Christmas lights stop flickering and the sun stops glowing.'],
-  ['The opening celebration:', 'no hyperspace or streamers. The sound sting has its own switch on that screen.'],
-  ['Confetti bursts.', ''],
-  ['The new version arrival animation:', 'you get a plain fade into the release notes.'],
-  ['The first login animation:', 'a still welcome screen instead.'],
-  ['Canvas loading movement:', 'the tick marks do not draw themselves and the grey placeholders stop shimmering. Each section still shows its tick once it has loaded.']
-];
-const RFX_STAYS = [
-  ['The festive words in the top bar and the countdown bar', 'along the bottom.'],
-  ['Still festive pictures:', 'the corner scene, the Christmas lights, the summer sun and snow resting on the logo. Switch Festive modes off to remove those too.'],
-  ['Colours, themes and layout.', ''],
-  ['Progress feedback:', 'loading still shows plain progress, and saving still says Saving and Saved.'],
-  ['Quick interface changes', 'such as menus opening and switches sliding, which take under a fifth of a second.']
-];
-function rfxPanel() {
-  const c = rfxChoice(), dev = rfxDevice();
-  const state = c === '1' ? 'On, because you switched it on.' : c === '0' ? 'Off, because you switched it off' + (dev ? '. Your device is set to Reduce motion, and your choice here overrides it.' : '.') : dev ? 'On, because your device is set to Reduce motion.' : 'Off. Your device is not set to Reduce motion.';
-  const li = a => `<li><b>${esc(a[0])}</b>${a[1] ? ' ' + esc(a[1]) : ''}</li>`;
-  const seg = `<div class="seg">${[['auto', 'Follow my device', 'ti-device-desktop'], ['on', 'On', 'ti-check'], ['off', 'Off', 'ti-x']].map(([v, l, ic]) => `<button class="${(c === '1' ? 'on' : c === '0' ? 'off' : 'auto') === v ? 'on' : ''}" data-act="merfx" data-v="${v}"><i class="ti ${ic}"></i>${l}</button>`).join('')}</div>`;
-  return `<div class="panel pad"><div class="lbl" style="margin-bottom:6px">Reduce effects</div>
-    <div class="me-row"><div><div class="me-t">Reduce effects</div><div class="me-d">Takes the movement out of BOARD and keeps everything else. It switches on by itself if your device is set to Reduce motion, and your choice here overrides that. Saved in this browser only, like your other settings.</div><div class="me-d" style="margin-top:6px"><b>Right now:</b> ${esc(state)}</div></div><div class="me-c">${seg}</div></div>
-    <div class="rfx-cols"><div><div class="rfx-h rm">What it removes</div><ul class="rfx-ul">${RFX_REMOVES.map(li).join('')}</ul></div>
-    <div><div class="rfx-h st">What stays</div><ul class="rfx-ul">${RFX_STAYS.map(li).join('')}</ul></div></div></div>`;
-}
-ACT.merfx = el => {
-  const v = el.dataset.v;
-  if (v === 'auto') { prefSet('rfx', ''); store.del('board_rfx'); } else { prefSet('rfx', v === 'on' ? '1' : '0'); store.set('board_rfx', v === 'on' ? '1' : '0'); }
-  applyRfx(); if (S.view === 'me') renderView();
-  toast(rfxOn() ? 'Reduce effects is on' : 'Reduce effects is off');
-};
 
 /* ================= the sign-in loading screen (1.9.0) =================
    Each step gets a tick when it is done. Signed in is already true by the time this shows. The middle steps are paced by the page, and the last one waits for BOARD's real data.
@@ -6566,15 +6575,14 @@ function lnFeatures() {
   return out.reverse();
 }
 let lnI = 0;
-const LN_N = 4;
+const LN_N = 5;
 const firstName = n => String(n || '').trim().split(/\s+/)[0];
 const personByFirst = n => S.people.find(p => p.active !== false && firstName(p.name).toLowerCase() === String(n).toLowerCase()) || null;
 const avsFor = names => String(names).split(/\s*(?:,|\band\b)\s*/).map(n => personByFirst(n)).filter(Boolean).map(p => av(p.id, 'av-sm')).join('');
 function lnPage(i) {
   const first = firstName(S.me && S.me.name) || 'there';
   if (i === 0) return `<div class="ln-stage"><div class="ln-logo" style="--d:.1s">${logoHTML(true)}</div><div class="ln-kick" style="--d:.25s">Hello ${esc(first)}. Something has changed.</div>
-    <button class="ln-begin" data-act="lnbegin" style="--d:.45s"><i class="ti ti-player-play-filled"></i>Press to begin</button>
-    <div class="ln-hint" style="--d:.7s">${soundOn() ? 'Sound on. It is short, we promise.' : 'Sound is off. Use the speaker, top right, to switch it on.'}</div></div>`;
+    <button class="ln-begin" data-act="lnbegin" style="--d:.45s">Start</button></div>`;
   if (i === 1) return `<div class="ln-stage"><div class="ln-kick" style="--d:.15s">Sunday Treat presents</div>
     <div class="ln-big" style="--d:.3s"><span class="w">BOARD</span><span class="v">${esc(LAUNCH)}</span></div>
     <div class="ln-sub" style="--d:.7s">Out of beta. Built by all of us.</div>
@@ -6586,6 +6594,20 @@ function lnPage(i) {
     return `<div class="ln-stage"><div class="ln-kick" style="--d:.1s">The beta, in numbers</div><div class="ln-h" style="--d:.2s">It took a lot of versions to get here.</div>
       <div class="ln-stats">${stats.map(([n, l], k) => `<div class="ln-stat" style="--d:${(.35 + k * .15).toFixed(2)}s"><b data-count="${n}">0</b><span>${esc(l)}</span></div>`).join('')}</div>
       <div class="ln-p" style="--d:1s">Every one of those versions came from someone using BOARD and saying what it needed. Here is everything that has arrived since 1.0.</div></div>`;
+  }
+  if (i === 3) {
+    const rail = [['FH', '#FF8AD6'], ['OC', '#C4B5FD'], ['GM', '#FFD23F'], ['BM', '#8FE3C0']];
+    return `<div class="ln-stage"><div class="ln-kick" style="--d:.1s">The headline feature</div><div class="ln-h" style="--d:.2s">Meet the project canvas.</div>
+      <div class="lncv" style="--d:.4s">
+        <div class="lncv-hd"><div class="lncv-ic"><i class="ti ti-layout-list"></i></div><div class="lncv-tt"><b>Acme Studios &middot; Launch film</b><span>Pre-production</span></div><div class="lncv-code">ACMEL</div></div>
+        <div class="lncv-rail">${rail.map(([ini, c]) => `<div class="lncv-av" style="background:${c}">${ini}</div>`).join('')}</div>
+        <div class="lncv-rows">
+          <div class="lncv-row"><b>Brief</b><span class="lncv-bar"><i style="width:100%"></i></span><span class="lncv-n">4/4</span></div>
+          <div class="lncv-row"><b>Crew</b><span class="lncv-bar"><i style="width:60%"></i></span><span class="lncv-n">3/5</span></div>
+          <div class="lncv-row wait"><b>Client sign-off</b><span class="lncv-bar"><i style="width:20%"></i></span><span class="lncv-n">Waiting</span></div>
+        </div>
+      </div>
+      <div class="ln-p" style="--d:1.05s">Click any project's name, in My projects, the Project board, Out processing or the new Project canvases tool under Tools, and its canvas opens on the spot. The brief, the crew, the budget and every deliverable, all ticked off as you go.</div></div>`;
   }
   const fs = lnFeatures();
   return `<div class="ln-stage ln-wide"><div class="ln-kick" style="--d:.1s">Since 1.0</div><div class="ln-h" style="--d:.2s">Everything that's new.</div>
@@ -6647,18 +6669,12 @@ ACT.launch = () => { closePop(); launchOpen(); };
 
 /* ================= My settings ================= */
 function viewMe() {
-  const me = personById(S.me.id) || S.me, pr = prefs(), tp = themePref(), d = deptById(me.department), y = new Date().getFullYear(), sa = S.me.rank >= 3;
+  const me = personById(S.me.id) || S.me, pr = prefs(), tp = themePref(), d = deptById(me.department), sa = S.me.rank >= 3;
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l, ic]) => `<button class="${cur === v ? 'on' : ''}" data-act="${act}" data-v="${v}"><i class="ti ${ic}"></i>${l}</button>`).join('')}</div>`;
   const tog = (k, on, dis) => `<input type="checkbox" class="toggle" data-chg="mepref" data-k="${k}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>`;
   const row = (t, dsc, ctl) => `<div class="me-row"><div><div class="me-t">${t}</div><div class="me-d">${dsc}</div></div><div class="me-c">${ctl}</div></div>`;
-  const R = festRanges(y), fd = x => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const fd = x => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const real = festWindow(new Date()), locked = festLocked();
-  const today0 = dayOnly(new Date()), fNote = { halloween: '. The day itself and the 2 working days before. A dusky page, bats and ghosts', bonfire: '. The day itself and the 2 working days before', christmas: '. Lights and a countdown all month, snow from week 1, settled snow and the deer in week 2, Santa and the tree from week 3', newyear: '. Fireworks and champagne', pancake: '. Shrove Tuesday only. Just the pan in the corner', summer: '. The longest day is in the middle. A big sun behind everything', easter: '' };
-  const nextR = id => { let r = R[id]; if (r[1] < today0) r = festRanges(y + 1)[id]; return r; };
-  const fRows = ['easter', 'summer', 'halloween', 'bonfire', 'christmas', 'newyear', 'pancake'].map(id => ({ id, r: nextR(id) })).sort((a, b) => a.r[0] - b.r[0]).map(({ id, r }) => {
-    const on = !!real && real.id === id, yr = r[0].getFullYear() !== y ? ' ' + r[0].getFullYear() : '', one = r[0].getTime() === r[1].getTime();
-    return `<tr class="${on ? 'now' : ''}"><td>${FEST[id].icon} ${esc(FEST[id].name)}</td><td>${one ? fd(r[0]) : fd(r[0]) + ' to ' + fd(r[1])}${yr}${fNote[id] || ''}${on ? ' (on now)' : ''}</td></tr>`;
-  }).join('');
   let fDesc, fCtl;
   if (locked) { fDesc = 'The admin team has switched festive modes off for everyone, so BOARD stays plain until they switch them back on.'; fCtl = tog('fest', false, true); }
   else if (real) { fDesc = `BOARD is dressed for ${esc(FEST[real.id].name)} right now. Switch it off if you would rather not see it. It comes back on by itself when the next celebration starts, so nobody misses one.`; fCtl = tog('fest', !String(pr.festoff || '').split(',').includes(festKey(real))); }
@@ -6670,10 +6686,7 @@ function viewMe() {
     <div class="panel pad"><div class="me-hd">${av(me.id, 'av-xl')}<div><div class="nm">${esc(me.name)}</div><div class="sb">${d ? esc(d.name) + ' &middot; ' : ''}${esc(accessLabel(S.me.access))}</div>${photoNote ? `<div class="ph-note">${photoNote}</div>` : ''}</div></div></div>
     <div class="panel pad"><div class="lbl" style="margin-bottom:6px">Look and feel</div>
       ${row('Theme', festDark() ? 'BOARD has gone dark for ' + esc(FEST[festThemeSt.id].name) + '. Choose Light to switch it back.' : 'Light, dark, or follow your device.', seg('metheme', tp, [['light', 'Light', 'ti-sun'], ['dark', 'Dark', 'ti-moon'], ['auto', 'Match my device', 'ti-device-desktop']]))}
-      ${row('Festive modes', fDesc, fCtl)}
-      <div class="me-d" style="margin-top:6px">What shows when, next up first. It is the same for everyone on the same day. You can switch it off while one is showing, but not pick between them.</div>
-      <table class="me-fest"><tbody>${fRows}</tbody></table></div>
-    ${rfxPanel()}
+      ${row('Festive modes', fDesc, fCtl)}</div>
     ${saCard}
     <div class="panel pad"><div class="lbl" style="margin-bottom:6px">When BOARD opens</div>
       ${row('Start page', 'The page you land on when you sign in or open BOARD without a link to a particular page.', `<select class="sel" data-chg="mepref" data-k="start">${startOpts}</select>`)}</div>
@@ -6684,7 +6697,7 @@ function viewMe() {
       ${row('BOARD ' + LAUNCH, 'The out of beta celebration: the sound, the numbers and everything new since 1.0.', '<button class="btn btn-ghost" data-act="launch"><i class="ti ti-confetti"></i>Play it again</button>')}
       ${row('Release notes', 'What changed in this version.', '<button class="btn btn-ghost" data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button>')}
       ${row('Feedback', 'Something broken, annoying or missing? Tell us.', '<button class="btn btn-ghost" data-act="feedback"><i class="ti ti-message-circle"></i>Send feedback</button>')}
-      ${row('Reset my settings', 'Puts the theme, start page, Reduce effects and festive choices back to how they came. Nothing about projects changes.', '<button class="btn btn-ghost" data-act="mereset"><i class="ti ti-restore"></i>Reset</button>')}
+      ${row('Reset my settings', 'Puts the theme, start page and festive choices back to how they came. Nothing about projects changes.', '<button class="btn btn-ghost" data-act="mereset"><i class="ti ti-restore"></i>Reset</button>')}
       <div class="me-d" style="margin-top:10px">These settings are saved in this browser only. Another browser or device starts with the defaults. BOARD ${esc(APP_VERSION)}${pgTag()}</div></div>
   </div>`;
 }
@@ -6698,10 +6711,28 @@ INP.mepref = el => {
 INP.mefest = el => { if (!festPreviewKey() && !(S.me && S.me.rank >= 3)) return; if (el.value) sstore.set('fest_preview', el.value); else sstore.del('fest_preview'); applyFest(); renderView(); };
 ACT.mereset = async () => {
   if (!await confirmBox('Put your theme, start page and festive choices back to the defaults? This only affects this browser.', 'Reset', false, 'Reset my settings')) return;
-  store.del(prefKey()); store.del('board_theme'); store.del('board_rfx'); sstore.del('fest_hide'); sstore.del('fest_preview');
+  store.del(prefKey()); store.del('board_theme'); sstore.del('fest_hide'); sstore.del('fest_preview');
   applyTheme(false); applyRfx(); festChipPaint(); renderView(); toast('Settings reset');
 };
 
+/* ================= festive schedule (Admin settings, System; any admin) ================= */
+function festScheduleRows() {
+  const y = new Date().getFullYear();
+  const R = festRanges(y), fd = x => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const real = festWindow(new Date()), today0 = dayOnly(new Date());
+  const fNote = { halloween: '. The day itself and the 2 working days before. A dusky page, bats and ghosts', bonfire: '. The day itself and the 2 working days before', christmas: '. Lights and a countdown all month, snow from week 1, settled snow and the deer in week 2, Santa and the tree from week 3', newyear: '. Fireworks and champagne', pancake: '. Shrove Tuesday only. Just the pan in the corner', summer: '. The longest day is in the middle. A big sun behind everything', easter: '' };
+  const nextR = id => { let r = R[id]; if (r[1] < today0) r = festRanges(y + 1)[id]; return r; };
+  return ['easter', 'summer', 'halloween', 'bonfire', 'christmas', 'newyear', 'pancake'].map(id => ({ id, r: nextR(id) })).sort((a, b) => a.r[0] - b.r[0]).map(({ id, r }) => {
+    const on = !!real && real.id === id, yr = r[0].getFullYear() !== y ? ' ' + r[0].getFullYear() : '', one = r[0].getTime() === r[1].getTime();
+    return `<tr class="${on ? 'now' : ''}"><td>${FEST[id].icon} ${esc(FEST[id].name)}</td><td>${one ? fd(r[0]) : fd(r[0]) + ' to ' + fd(r[1])}${yr}${fNote[id] || ''}${on ? ' (on now)' : ''}</td></tr>`;
+  }).join('');
+}
+function festScheduleCard() {
+  if (!S.me || S.me.rank < 2) return '';
+  return `<div class="panel pad"><div class="lbl" style="margin-bottom:6px">Festive schedule</div>
+    <div class="muted" style="margin-bottom:10px">What shows when, next up first. It is the same for everyone on the same day. Everyone's own Festive modes switch is in My settings.</div>
+    <table class="me-fest"><tbody>${festScheduleRows()}</tbody></table></div>`;
+}
 /* ================= the festive lock (super admin, Settings > System) ================= */
 function festLockPanel() {
   if (!S.me || S.me.rank < 3) return '';
