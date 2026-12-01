@@ -1258,22 +1258,185 @@ button.cv-tiny:hover { color: var(--stp); }
 .me-fest td:first-child { white-space: nowrap; font-weight: 600; }
 .me-fest tr.now td { color: var(--stp); font-weight: 700; }
 @media (max-width: 560px) { .me-row { flex-direction: column; align-items: flex-start; gap: 8px; } .me-hd .av { --s: 48px; } }
-.fest-badge { position: fixed; right: 16px; bottom: calc(16px + var(--safe-b)); z-index: 36; display: flex; align-items: center; border-radius: 999px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); box-shadow: 0 4px 18px rgba(0,0,0,.16); overflow: hidden; }
-.fest-badge::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(var(--fa), var(--fb)); }
-.fest-badge .fb-main { border: 0; background: transparent; display: flex; gap: 8px; align-items: center; padding: 8px 6px 8px 17px; font: inherit; font-weight: 700; font-size: 12px; color: var(--color-text-primary); cursor: pointer; }
-.fest-badge .fb-ic { font-size: 16px; line-height: 1; }
-.fest-badge .fb-x { border: 0; background: transparent; color: var(--color-text-secondary); padding: 8px 11px 8px 4px; cursor: pointer; font-size: 12px; }
-.fest-badge .fb-x:hover { color: var(--color-text-primary); }
-html[data-env="playground"] .fest-badge { bottom: calc(96px + var(--safe-b)); }   /* clear of the Playground corner ribbon */
-@media (max-width: 860px) { .fest-badge, html[data-env="playground"] .fest-badge { right: 12px; bottom: calc(76px + var(--safe-b)); } html[data-env="playground"] .fest-badge { right: auto; left: 12px; } }
-html[data-fest] .topbar { background-image: linear-gradient(90deg, var(--fa), var(--fb), var(--fa)); background-size: 100% 3px; background-repeat: no-repeat; background-position: top; }
-#festCv { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
 /* 1.8.2 */
-.fest-badge .fb-pv { font-size: 9.5px; letter-spacing: .08em; color: var(--stp); }
 .me-state { font-size: 12px; font-weight: 700; margin-right: 8px; }
 .me-state.off { color: var(--color-text-danger, #D03F4B); }
 .me-state.on { color: var(--color-text-secondary); }
 input.toggle:disabled { opacity: .45; cursor: not-allowed; }
+/* ---------------- 1.9.0: festive scenes, Reduce effects, loading ticks, arrival, welcome tour ---------------- */
+/* the countdown chip, in the top bar beside the page name */
+.fest-chip { display: inline-flex; align-items: center; margin-left: 12px; border-radius: 999px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); overflow: hidden; flex: none; }
+.fest-chip[hidden] { display: none; }
+.fest-chip::before { content: ''; align-self: stretch; width: 4px; background: linear-gradient(var(--fa, #FF50BE), var(--fb, #7B4FD0)); }
+.fest-chip .fc-main { border: 0; background: transparent; display: flex; gap: 7px; align-items: center; padding: 5px 4px 5px 10px; font: inherit; font-weight: 700; font-size: 12px; color: var(--color-text-primary); cursor: pointer; white-space: nowrap; }
+.fest-chip .fc-ic { font-size: 15px; line-height: 1; }
+.fest-chip .fc-x { border: 0; background: transparent; color: var(--color-text-secondary); padding: 5px 9px 5px 3px; cursor: pointer; font-size: 14px; line-height: 1; }
+.fest-chip .fc-x:hover { color: var(--color-text-primary); }
+.fest-chip .fc-pv { font-size: 9.5px; letter-spacing: .08em; color: var(--stp); }
+@media (max-width: 560px) { .fest-chip { margin-left: 8px; } .fest-chip .fc-t { display: none; } .fest-chip .fc-main { padding-right: 2px; } }
+/* the corner scene: fixed bottom right, where the Playground ribbon sits. It takes the ribbon's place while a celebration is on. */
+#festCorner { position: fixed; right: 12px; bottom: 8px; width: 200px; height: 150px; pointer-events: none; z-index: 30; }
+#festCorner svg { display: block; overflow: visible; }
+:root[data-env="playground"][data-fest] #pgRibbon, html[data-fest] #pgRibbon { display: none; }
+@media (max-width: 860px) { #festCorner { right: 6px; bottom: calc(64px + var(--safe-b)); width: 132px; height: 99px; } }
+html[data-fest] .topbar { background-image: linear-gradient(90deg, var(--fa), var(--fb), var(--fa)); background-size: 100% 3px; background-repeat: no-repeat; background-position: top; }
+/* moving pieces */
+#festFx { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+#festFx > * { position: absolute; }
+#festFx .fx-fly { left: 0; animation: fxfly linear infinite; will-change: transform; }
+#festFx .fx-fly svg { display: block; animation: fxbob ease-in-out infinite; animation-duration: var(--bd, 3s); }
+#festFx .fx-flake { top: 0; animation: fxfall linear infinite; }
+#festFx .fx-flake svg { display: block; width: 100%; height: 100%; }
+#festFx .fx-rise { bottom: 0; border-radius: 50%; animation: fxrise linear infinite; }
+#festFx .fx-burst { width: 120px; height: 120px; opacity: 0; animation: fxburst 4.8s ease-out infinite; }
+#festFx .fx-burst svg { display: block; width: 100%; height: 100%; }
+#festFx .fx-sleigh { left: 0; transform: translateX(-260px); animation: fxsleigh 7s linear forwards; }
+#festFx .peek { animation: fxpeek 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.fest-slap { position: fixed; left: 50%; top: 42%; width: 300px; height: 138px; margin: -69px 0 0 -150px; z-index: 31; pointer-events: none; opacity: 0; transform-origin: 50% 40%; animation: fxslap 9s ease-in forwards; }
+.fest-slap svg { display: block; width: 100%; height: 100%; }
+.fest-trail { position: fixed; left: 0; right: 0; top: 42%; height: 150vh; z-index: 30; pointer-events: none; background: linear-gradient(#C98F43 0%, rgba(201,143,67,.28) 100%); transform-origin: 50% 0; opacity: 0; transform: scaleY(0); animation: fxtrail 9s ease-in forwards; }
+@keyframes fxfly { from { transform: translateX(-90px); } to { transform: translateX(calc(100vw + 90px)); } }
+@keyframes fxbob { 50% { transform: translateY(-14px) rotate(6deg); } }
+@keyframes fxfall { from { transform: translateY(-30px) translateX(0) rotate(0); } 50% { transform: translateY(50vh) translateX(18px) rotate(120deg); } to { transform: translateY(calc(100vh + 30px)) translateX(-6px) rotate(240deg); } }
+@keyframes fxrise { from { transform: translateY(20px); opacity: 0; } 20% { opacity: .9; } to { transform: translateY(-70vh); opacity: 0; } }
+@keyframes fxburst { 0% { transform: scale(.1); opacity: 0; } 10% { opacity: 1; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes fxsleigh { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes fxpeek { 0%, 40% { transform: scale(0); } 55%, 85% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes fxslap {
+  0% { transform: translateY(0) scale(.04) rotate(-40deg); opacity: 0; }
+  6% { opacity: 1; }
+  12% { transform: translateY(0) scale(calc(var(--ps) * .35)) rotate(200deg); }
+  17% { transform: translateY(0) scale(var(--ps), calc(var(--ps) * .94)) rotate(360deg); }
+  19% { transform: translateY(0) scale(calc(var(--ps) * .97), calc(var(--ps) * .82)) rotate(360deg); }
+  22%, 40% { transform: translateY(0) scale(var(--ps), calc(var(--ps) * .9)) rotate(360deg); }
+  85% { transform: translateY(var(--pd)) scale(calc(var(--ps) * .97), calc(var(--ps) * 1.1)) rotate(360deg); opacity: 1; }
+  100% { transform: translateY(var(--pd)) scale(calc(var(--ps) * .97), calc(var(--ps) * 1.1)) rotate(360deg); opacity: 0; }
+}
+@keyframes fxtrail { 0%, 39% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(.05); opacity: .5; } 85% { transform: scaleY(1); opacity: .42; } 100% { transform: scaleY(1); opacity: 0; } }
+/* corner scene movement. Reduce effects turns every one of these off. */
+#festCorner .look { animation: fxlook 7s ease-in-out infinite; }
+#festCorner .hop { animation: fxhop 1.8s ease-in-out infinite; }
+#festCorner .wig { animation: fxwig .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+#festCorner .sun { animation: fxsunrise 9s ease-in-out infinite alternate; }
+#festCorner .graze { animation: fxgraze 7s ease-in-out infinite; transform-origin: 124px 96px; }
+#festCorner .tw { animation: fxtwinkle 1.6s ease-in-out infinite; }
+#festCorner .spk { animation: fxspk .5s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+#festCorner .flick { animation: fxflick .7s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+#festCorner .spark { animation: fxspark 1.6s linear infinite; }
+#festCorner .flipc { animation: fxflipc 2.6s ease-in-out infinite; transform-origin: 90px 104px; }
+#festCorner .clinkL { animation: fxclinkL 2.4s ease-in-out infinite; }
+#festCorner .clinkR { animation: fxclinkR 2.4s ease-in-out infinite; }
+#festCorner .bub { animation: fxbub 2s linear infinite; }
+@keyframes fxlook { 0%, 12% { transform: translate(0, 0); } 20%, 34% { transform: translate(-3.5px, 0); } 42%, 56% { transform: translate(3.5px, 1.5px); } 64%, 76% { transform: translate(-2px, 2.5px); } 88%, 100% { transform: translate(0, 0); } }
+@keyframes fxhop { 0%, 55%, 100% { transform: translateY(0); } 28% { transform: translateY(-22px); } }
+@keyframes fxwig { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes fxsunrise { from { transform: translateY(36px); } to { transform: translateY(-14px); } }
+@keyframes fxgraze { 0%, 10%, 90%, 100% { transform: rotate(0); } 35%, 65% { transform: rotate(80deg); } }
+@keyframes fxtwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes fxflick { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.94, 1.14); } }
+@keyframes fxspk { 0% { transform: scale(.7) rotate(0); opacity: 1; } 50% { transform: scale(1.25) rotate(22deg); opacity: .75; } 100% { transform: scale(.8) rotate(45deg); opacity: 1; } }
+@keyframes fxspark { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-70px); opacity: 0; } }
+@keyframes fxflipc { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-50px) rotate(180deg); } 70% { transform: translateY(-8px) rotate(360deg); } }
+@keyframes fxclinkL { 0%, 100% { transform: translate(78px, 96px) rotate(-4deg); } 50% { transform: translate(78px, 96px) rotate(10deg); } }
+@keyframes fxclinkR { 0%, 100% { transform: translate(122px, 96px) rotate(4deg); } 50% { transform: translate(122px, 96px) rotate(-10deg); } }
+@keyframes fxbub { from { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+#festCorner .clinkL { transform: translate(78px, 96px); } #festCorner .clinkR { transform: translate(122px, 96px); }
+/* settled snow on the logo and the bars: week 2 onwards, and it stays until 31 December */
+html[data-fest="christmas"][data-fw="2"] { --snh: 9px; }
+html[data-fest="christmas"][data-fw="3"], html[data-fest="christmas"][data-fw="4"] { --snh: 14px; }
+html[data-fest="christmas"][data-fw="2"] .side .brand-logo, html[data-fest="christmas"][data-fw="3"] .side .brand-logo, html[data-fest="christmas"][data-fw="4"] .side .brand-logo,
+html[data-fest="christmas"][data-fw="2"] .topbar, html[data-fest="christmas"][data-fw="3"] .topbar, html[data-fest="christmas"][data-fw="4"] .topbar { position: relative; }
+html[data-fest="christmas"][data-fw="2"] .side .brand-logo::after, html[data-fest="christmas"][data-fw="3"] .side .brand-logo::after, html[data-fest="christmas"][data-fw="4"] .side .brand-logo::after,
+html[data-fest="christmas"][data-fw="2"] .topbar::after, html[data-fest="christmas"][data-fw="3"] .topbar::after, html[data-fest="christmas"][data-fw="4"] .topbar::after {
+  content: ''; position: absolute; left: 0; right: 0; top: -3px; height: var(--snh, 9px); pointer-events: none; z-index: 2;
+  background: radial-gradient(circle at 9px var(--snh, 9px), #fff 0 7px, transparent 7.6px) 0 0 / 19px 100% repeat-x, linear-gradient(#fff, #fff) 0 0 / 100% 55% no-repeat;
+  filter: drop-shadow(0 1px 0 #BCD8F5); border-radius: 5px 5px 0 0;
+}
+html[data-fest="christmas"][data-fw="2"] .topbar::after, html[data-fest="christmas"][data-fw="3"] .topbar::after, html[data-fest="christmas"][data-fw="4"] .topbar::after { top: 0; left: 8px; right: 8px; opacity: .9; }
+/* Reduce effects. Anything that is only there for show stops. Quick interface changes stay. */
+html[data-rfx] #festFx, html[data-rfx] .fest-slap, html[data-rfx] .fest-trail, html[data-rfx] #arrival, html[data-rfx] .confetti { display: none !important; }
+html[data-rfx] #festCorner *, html[data-rfx] .ld *, html[data-rfx] .cv-tk *, html[data-rfx] .tr-win * { animation: none !important; }
+html[data-rfx] .ld .ldc, html[data-rfx] .ld .ldc path, html[data-rfx] .ld-ring .fg, html[data-rfx] .tki .tkc, html[data-rfx] .tki .tkc path, html[data-rfx] .tkb { transition: none !important; }
+.rfx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 14px; border-top: 0.5px solid var(--color-border-tertiary); margin-top: 6px; }
+@media (max-width: 700px) { .rfx-cols { grid-template-columns: 1fr; } }
+.rfx-h { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
+.rfx-h.rm { color: var(--color-text-danger); } .rfx-h.st { color: var(--color-text-success); }
+.rfx-ul { margin: 0; padding: 0 0 0 16px; font-size: 12.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.rfx-ul li { margin-bottom: 6px; } .rfx-ul b { color: var(--color-text-primary); font-weight: 700; }
+/* the sign-in loading screen */
+.skeleton.ld { gap: 18px; }
+.ld-ring { width: 56px; height: 56px; }
+.ld-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ld-ring circle { fill: none; stroke-width: 5; }
+.ld-ring .bg { stroke: var(--color-background-tertiary); }
+.ld-ring .fg { stroke: var(--stp); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .45s ease; }
+.ld-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; text-align: left; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+.ld-steps li { display: flex; align-items: center; gap: 10px; color: var(--color-text-secondary); opacity: .55; transition: opacity .25s ease, color .25s ease; }
+.ld-steps li[data-st="busy"] { opacity: 1; color: var(--color-text-primary); }
+.ld-steps li[data-st="done"] { opacity: 1; color: var(--color-text-primary); }
+.ldc { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--color-border-tertiary); display: grid; place-items: center; flex: none; transition: background .25s ease, border-color .25s ease; }
+.ldc svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ldc path { stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .3s ease .08s; }
+.ld-steps li[data-st="busy"] .ldc { border-color: var(--stp); border-top-color: transparent; animation: cv-spin .8s linear infinite; }
+.ld-steps li[data-st="done"] .ldc { background: var(--stp); border-color: var(--stp); }
+.ld-steps li[data-st="done"] .ldc path { stroke-dashoffset: 0; }
+/* project canvas loading: a tick for each part */
+.cv-tk { display: grid; grid-template-columns: 200px 1fr; gap: 14px; flex: 1; padding: 12px 18px 18px; }
+@media (max-width: 700px) { .cv-tk { grid-template-columns: 1fr; } .cv-tk .tk-pane { display: none; } }
+.tk-rail { display: flex; flex-direction: column; gap: 8px; }
+.tki { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-md); background: var(--color-background-secondary); border-left: 4px solid transparent; color: var(--color-text-secondary); font-size: 13px; font-weight: 700; transition: background .25s ease, border-color .25s ease, color .25s ease; }
+.tki[data-st="busy"], .tki[data-st="done"] { background: var(--sb); border-left-color: var(--sc); color: var(--st); }
+.tkc { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--color-border-tertiary); display: grid; place-items: center; flex: none; transition: background .25s ease, border-color .25s ease; }
+.tkc svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.tkc path { stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .3s ease .08s; }
+.tki[data-st="busy"] .tkc { border-color: var(--sc); border-top-color: transparent; animation: cv-spin .8s linear infinite; }
+.tki[data-st="done"] .tkc { background: var(--sc); border-color: var(--sc); }
+.tki[data-st="done"] .tkc path { stroke-dashoffset: 0; }
+.tk-pane { display: flex; flex-direction: column; gap: 10px; }
+.tkb { border-radius: var(--r-md); height: 54px; padding: 11px 14px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(100deg, var(--color-background-tertiary) 20%, var(--color-background-secondary) 40%, var(--color-background-tertiary) 60%) 0 0 / 300% 100%; animation: cv-shimmer 1.4s linear infinite; transition: background-color .3s ease; }
+.tkb i { height: 8px; border-radius: 4px; background: rgba(255,255,255,.5); width: 62%; } .tkb i + i { width: 38%; }
+.tkb[data-st="done"] { animation: none; background: var(--sb); box-shadow: inset 4px 0 0 var(--sc); }
+.tkb[data-st="done"] i { background: var(--sc); opacity: .28; }
+/* arriving in a new version */
+.arr { position: fixed; inset: 0; z-index: 450; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: #1A0A16; overflow: hidden; cursor: pointer; animation: arr-in .35s ease-out both; }
+.arr.out { animation: lk-out .45s ease-in forwards; }
+:root[data-env="playground"] .arr { background: #0F0A1E; }
+.arr-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; }
+.arr-brand { opacity: 0; animation: lk-up .6s ease-out 1.2s forwards; }
+.arr .brand-name { color: #fff; border-left-color: rgba(255,255,255,.3); height: 46px; font-size: 24px; }
+.arr-v { display: flex; gap: 2px; font-family: var(--font-head); font-weight: 800; font-size: clamp(64px, 16vw, 150px); line-height: 1; letter-spacing: -2px; text-shadow: 0 0 40px rgba(255,80,190,.7); }
+.arr-v i { font-style: normal; opacity: 0; transform: translateY(24px) scale(.6); animation: arr-pop .6s cubic-bezier(.2,.9,.3,1.3) calc(.9s + var(--i) * .12s) forwards; }
+.arr-s { font-size: clamp(16px, 3vw, 24px); font-weight: 700; letter-spacing: .3px; opacity: 0; animation: lk-up .6s ease-out 1.9s forwards; }
+.arr-x { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; opacity: 0; animation: lk-up .6s ease-out 2.6s forwards; margin-top: 10px; color: rgba(255,255,255,.7); }
+@keyframes arr-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arr-pop { to { opacity: 1; transform: none; } }
+/* the welcome tour */
+.modal.tour { width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; gap: 0; overflow: hidden; display: flex; flex-direction: column; animation: wl-pop .45s cubic-bezier(.2,.9,.3,1.15) both; }
+.tr-body { overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
+.tr-copy { padding: 18px 26px 4px; font-size: 14px; line-height: 1.6; }
+.tr-copy h3 { margin: 0 0 6px; font-size: 20px; } .tr-copy p { margin: 0 0 8px; }
+.tr-win { margin: 12px 26px 6px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-lg); overflow: hidden; background: var(--color-background-primary); box-shadow: 0 6px 22px rgba(0,0,0,.08); }
+.tr-bar { display: flex; align-items: center; gap: 5px; padding: 8px 12px; background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 11px; font-weight: 700; color: var(--color-text-secondary); }
+.tr-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border-tertiary); } .tr-bar span { margin-left: 8px; }
+.tr-in { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; }
+.tr-stage { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #fff; background: var(--c); border-radius: 6px; padding: 3px 9px; margin-top: 2px; }
+.tr-row { display: grid; grid-template-columns: 1.6fr 1fr auto auto; gap: 10px; align-items: center; padding: 7px 10px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-md); font-size: 12.5px; }
+.tr-row span { color: var(--color-text-secondary); }
+.tr-pill { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--p); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.tr-av { width: 24px; height: 24px; border-radius: 50%; background: var(--stp-alpha); color: var(--stp) !important; font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+.tr-cv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tr-sec { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: var(--r-md); background: var(--sb); border-left: 4px solid var(--sc); color: var(--st); font-size: 12.5px; } .tr-sec span { margin-left: auto; font-size: 11px; opacity: .8; }
+.tr-tick { width: 20px; height: 20px; border-radius: 50%; background: var(--sc); color: #fff; display: grid; place-items: center; font-size: 12px; flex: none; }
+.tr-set { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 4px; border-top: 0.5px solid var(--color-border-tertiary); font-size: 13px; font-weight: 700; } .tr-set:first-child { border-top: 0; }
+.tr-beta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 26px 0; }
+@media (max-width: 560px) { .tr-beta { grid-template-columns: 1fr; } .tr-row { grid-template-columns: 1.4fr auto auto; } .tr-row span:nth-child(2) { display: none; } }
+.tr-b { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-md); font-size: 12.5px; line-height: 1.35; }
+.tr-b i { font-size: 18px; color: var(--stp); flex: none; margin-top: 1px; } .tr-b b { display: block; } .tr-b span { color: var(--color-text-secondary); font-size: 11.5px; }
+.tr-ty { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .tr-ty b { margin-right: 4px; }
+.tr-chip { display: inline-flex; flex-direction: column; background: var(--stp-alpha); color: var(--stp); border-radius: 12px; padding: 3px 11px; font-size: 12.5px; font-weight: 800; line-height: 1.25; } .tr-chip small { font-size: 10.5px; font-weight: 600; opacity: .85; }
+.tr-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px 14px; border-top: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); flex: none; }
+.tr-dots { display: flex; gap: 7px; } .tr-dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--color-border-tertiary); cursor: pointer; } .tr-dot.on { background: var(--stp); width: 22px; border-radius: 6px; transition: width .2s ease; }
+.tr-btns { display: flex; gap: 8px; align-items: center; }
 </style>
 </head>
 <body>
@@ -1289,10 +1452,10 @@ input.toggle:disabled { opacity: .45; cursor: not-allowed; }
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '1.8.2';
+const APP_VERSION = '1.9.0';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
-const WELCOME_VER = '1.0.0';
+const WELCOME_VER = '1.9.0';
 const NEED_VER = '1.7.4';   /* the backend must be at least this version */
 const MIN_SCHEMA = 21;   /* the backend must report at least this, or BOARD warns that changes may not save */
 const LOVE = 'Built with love by Mr Flollop for the Sunday Treat team \u{1F9E1}';
@@ -1673,6 +1836,7 @@ const FLOPPY = ['\u{1F4BE}'];
 /* 1.2.0: for a failed pitch or a cancelled project */
 const SAD = ['\u{1F622}', '\u{1F62D}', '\u{1F61E}', '\u{1F494}', '\u{1F940}', '\u{1F327}\u{FE0F}', '\u{2601}\u{FE0F}', '\u{1F63F}', '\u{1F342}', '\u{1FAE0}', '\u{1F614}', '\u{2614}'];
 function celebrate(set = PARTY, mood) {
+  if (typeof rfxOn === 'function' && rfxOn()) return;   /* 1.9.0: Reduce effects */
   const box = document.createElement('div'); box.className = 'confetti' + (mood ? ' ' + mood : ''); box.setAttribute('aria-hidden', 'true');
   const n = Math.round((innerWidth < 600 ? 45 : 90) * (mood === 'sad' ? 1.6 : 1));
   let html = '';
@@ -1724,7 +1888,7 @@ function hyperspace(host, opts) {
 }
 /* 1.5.0: turns the dark backdrop behind a pop-up into the hyperspace jump. The backdrop already closes the pop-up when clicked, so that is the click-away. */
 function warpScrim() {
-  const sc = $('#modalScrim'); if (!sc) return;
+  const sc = $('#modalScrim'); if (!sc || rfxOn()) return;
   sc.classList.add('hs'); hyperspace(sc, { jump: true });
   /* 1.5.2: no instruction text any more. Clicking outside the box still closes it. */
 }
@@ -1970,12 +2134,12 @@ const NAV = [
   { id: 'timeline', label: 'Edit capacity', icon: 'ti-calendar-stats', group: 'Tools' },
   { id: 'pods', label: 'Pod capacity', icon: 'ti-users-group', group: 'Tools', team: 1, beta: 1 },
   { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers have no login, so they never see it. */
-  { id: 'finance', label: 'Finance', icon: 'ti-coin-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
+  { id: 'finance', label: 'Invoicing', icon: 'ti-receipt-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
   { id: 'settings', label: 'Admin settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
-const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Finance', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
-const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span><span class="brand-beta">BETA</span></span>`;
+const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
+const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span></span>`;   /* 1.9.0: out of beta, so the BETA label under the name is gone. Pod capacity and Budgets keep their own beta tags. */
 const brandRow = light => `<span class="brand-row">${logoHTML(light)}${brandName()}</span>`;
 const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney());
 const navItems = () => NAV.filter(navOk);
@@ -2002,18 +2166,19 @@ function renderShell() {
       </div>
     </nav>
     <div class="main">
-      <div class="topbar">${logoHTML()}${brandName()}<h1 class="page-title" id="pageTitle"></h1><span class="spacer"></span><span class="sync" id="sync"></span></div>
+      <div class="topbar">${logoHTML()}${brandName()}<h1 class="page-title" id="pageTitle"></h1><span class="fest-chip" id="festChip" hidden></span><span class="spacer"></span><span class="sync" id="sync"></span></div>
       <div class="healthbar" id="healthbar" hidden></div>
       <div class="lockbar" id="lockbar" hidden></div>
       <div class="content-wrap"><div class="content" id="content"></div></div>
     </div>
     <div class="tabbar">
-      ${(seesMoney() ? [['mine', 'Mine'], ['pipeline', 'Board'], ['closeout', 'Out'], ['finance', 'Finance']] : [['mine', 'Mine'], ['pipeline', 'Board'], ['timeline', 'Capacity']]).map(([id, l]) => { const n = NAV.find(x => x.id === id); return `<button data-act="go" data-v="${id}" data-nav="${id}"><i class="ti ${n.icon}"></i>${l}</button>`; }).join('')}
+      ${(seesMoney() ? [['mine', 'Mine'], ['pipeline', 'Board'], ['closeout', 'Out'], ['finance', 'Invoicing']] : [['mine', 'Mine'], ['pipeline', 'Board'], ['timeline', 'Capacity']]).map(([id, l]) => { const n = NAV.find(x => x.id === id); return `<button data-act="go" data-v="${id}" data-nav="${id}"><i class="ti ${n.icon}"></i>${l}</button>`; }).join('')}
       <button data-act="more" data-nav="more"><i class="ti ti-menu-2"></i>More</button>
     </div>`;
   setTitle('\u{1F7E2} BOARD');
   setSync(S.syncState === 'saving' ? 'saving' : 'saved');
   lockWas = null; renderLockUI(); lockWas = lockKey(); renderHealthBar();
+  festChipPaint();
 }
 
 /* ---------------- update lock (1.2.2: replaces the stand-up lock) ----------------
@@ -2236,15 +2401,21 @@ async function fetchLogin(user, pass) {
 }
 
 async function loadApp() {
-  $('#app').innerHTML = `<div class="skeleton">${brandRow()}<div>Loading</div></div>`;
+  const quiet = rfxOn();
+  $('#app').innerHTML = quiet ? `<div class="skeleton">${brandRow()}<div>Loading</div></div>` : ldHTML();
+  const ld = quiet ? null : ldRun();
   phRestore();
-  const d = await api('bootstrap'); applyBootstrap(d); store.del('board_upd_reloads');
+  let d; try { d = await api('bootstrap'); } catch (e) { if (ld) ld.stop(); throw e; }
+  applyBootstrap(d); store.del('board_upd_reloads');
+  if (ld) await ld.finish();   /* 1.9.0: the last ticks, then in */
   renderShell();
-  applyFest(); S._festReady = true;
+  applyRfx(); S._festReady = true;
   if (!location.hash || location.hash === '#') location.hash = '#/' + startView();
   route();
   seedDefaults();
-  if (!welcome()) whatsNew();
+  cvWarmMine();
+  const after = () => { if (!welcome()) whatsNew(); };
+  if (arrivalDue()) arrival(after); else after();
 }
 
 /* ---------------- update gate, "what is new" and release notes (0.8.0, 0.9.1) ----------------
@@ -2259,7 +2430,7 @@ function showUpdateScreen(newV) {
   const el = document.createElement('div'); el.id = 'updGate';
   el.innerHTML = `<div class="upd-card">${brandRow()}${pgBig()}<div class="upd-dot"><i class="ti ti-refresh"></i></div><h2>BOARD has been updated${v}</h2><p>You are on an older copy (${esc(APP_VERSION)}). Reload to carry on. Your saved changes are safe, and you stay signed in.</p><button class="btn btn-primary btn-lg" data-act="reload"><i class="ti ti-refresh"></i>Reload BOARD now</button><div class="muted" style="font-size:12.5px;margin-top:10px">Reloading by itself in <span id="updCount">30</span> seconds.</div></div>`;
   document.body.appendChild(el);
-  hyperspace(el, { jump: true });   /* 1.5.0 */
+  if (!rfxOn()) hyperspace(el, { jump: true });   /* 1.5.0. 1.9.0: not with Reduce effects on */
   /* 1.1.4: if BOARD has already reloaded itself twice in the last 10 minutes and is still being told to update, it stops and explains, instead of looping */
   let hist = []; try { hist = JSON.parse(store.get('board_upd_reloads') || '[]').filter(t => Date.now() - t < 600000); } catch (e) { hist = []; }
   if (hist.length >= 2) {
@@ -2303,6 +2474,15 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['1.9.0', [
+    ['ti-confetti', 'BOARD is out of beta', 'The BETA label under the logo is gone. Pod capacity and Budgets keep their own beta tags, because they are still being shaped.', ['everyone who tested']],
+    ['ti-gift', 'A bigger festive refresh', 'Countdowns in the top bar, a scene in the bottom right corner and moving pieces for Halloween, Bonfire Night, Christmas (three looks, week by week), New Year, Pancake Day, Easter and the summer solstice.', ['Oli']],
+    ['ti-player-pause', 'Reduce effects', 'My settings has a new switch that takes the movement out of BOARD and keeps everything else. It lists exactly what it removes and what stays. It follows your device\u2019s Reduce motion setting until you choose.', ['Oli']],
+    ['ti-checklist', 'Canvases tick as they load', 'Opening a project canvas now ticks off each section as it arrives, with grey placeholders until then. Quick opens are not slowed down.', ['Oli']],
+    ['ti-rocket', 'A better first login and a new version welcome', 'Signing in shows each step getting ticked off, and a new version now arrives with a hyperspace jump.', ['Gully', 'Oli']],
+    ['ti-map-2', 'A welcome tour', 'A short tour of BOARD with pictures of made-up projects, and a thank you to everyone who helped build it. Find it again in My settings.', ['Oli']],
+    ['ti-receipt', 'Finance is now Invoicing', 'The Finance page is renamed Invoicing. Saved start pages and links still work.', ['Oli']]
+  ]],
   ['1.8.2', [
     ['People now show their FUN photo from Drive, matched by first name or nickname. Anyone without a FUN photo keeps their initials.', ['Oli']],
     ['My settings is now just yours. Super admins get a separate Admin settings page, with the festive road test and lock in System.', ['Oli']],
@@ -2503,21 +2683,7 @@ function welcome() {
   if (store.get(k) || sstore.get(k)) return false;
   store.set(k, '1'); sstore.set(k, '1');
   store.set('board_seen', APP_VERSION); sstore.set('board_seen', APP_VERSION);
-  const first = String(S.me.name || '').trim().split(/\s+/)[0] || 'there';
-  openModal(`<div class="wl-hero"><div class="wl-glow"></div>${brandRow(true)}
-      <div class="wl-ver wl-in" style="--d:.15s">Version ${esc(APP_VERSION)}</div>
-      <div class="wl-hi wl-in" style="--d:.25s">Welcome, <em>${esc(first)}.</em></div>
-      <div class="wl-slogan wl-in" style="--d:.35s">${esc(SLOGAN)}</div></div>
-    <div class="wl-body">
-      <p class="wl-in" style="--d:.45s">This is BOARD ${esc(APP_VERSION)}. It has been through more than ten versions in the last couple of weeks, and it’s finally ready for all of us to use.</p>
-      <p class="wl-in" style="--d:.55s">Right now it’s a project board with a couple of extra tools. But I reckon, in time, it could be something really impressive. This is a tool for everyone, so we all get the chance to shape it and make it perfect for what we actually need.</p>
-      <div class="wl-fb wl-in" style="--d:.65s"><i class="ti ti-message-circle"></i><div><b>Your feedback is incredibly important.</b>If you spot a bug, hit a feature that’s annoying, or just wish it did something it doesn’t, press the Feedback button (bottom left, or under More on your phone). It sends an automated email straight to my inbox, and I’ll pull everyone’s feedback together. I’m so, so keen to hear it, even the grumpy stuff.</div></div>
-      <p class="wl-in" style="--d:.75s">Expect a lot of updates over the next few weeks whilst we get this going. The Release notes button will always tell you what’s changed. Thanks for helping me make it good \u{1F64C}\u{1F3FD}</p>
-      <div class="wl-sign wl-in" style="--d:.8s">Oli</div>
-      <div class="actions wl-in" style="--d:.85s"><button class="btn btn-plain" data-act="feedback"><i class="ti ti-message-circle"></i>Send feedback</button><button class="btn btn-primary btn-lg" data-act="closemodal">Let’s go</button></div>
-      <div class="tagline tagline-i">${LOVE}</div>
-    </div>`, 'welcome');
-  celebrate(PARTY);
+  tourOpen(0);
   return true;
 }
 /* 1.3.0: the Release notes button shows the same page as the pop-up: the current release line only. */
@@ -2525,6 +2691,7 @@ ACT.releasenotes = () => { closePop(); notesModal(null, 'Close'); };
 
 /* ---------------- boot ---------------- */
 async function boot() {
+  applyRfx();
   if (!await loadConfig()) return showLogin();   /* 1.6.2: no config.json, no backend. The sign-in screen says so. */
   const q = new URLSearchParams(location.search);
   if (q.get('view') === 'live' && q.get('k')) { return startReadonly(q.get('k')); }
@@ -3658,7 +3825,7 @@ function viewFinance() {
   /* the first time, Not set and N/A start folded away so the sections that need action are what you see */
   if (!S.ui.finInit) { S.ui.finInit = 1; ['finance:none', 'finance:N/A'].forEach(k => { if (!(k in S.ui.collapsed)) S.ui.collapsed[k] = true; }); saveUI(); }
   return `<div class="toolbar">
-    <div class="search"><i class="ti ti-search"></i><input class="inp" placeholder="Search finance" value="${esc(S.fin.q)}" data-inp="fin-q"></div>
+    <div class="search"><i class="ti ti-search"></i><input class="inp" placeholder="Search invoicing" value="${esc(S.fin.q)}" data-inp="fin-q"></div>
     <select class="sel sel-sm" data-chg="fin-inv" id="finSel">${finSelOpts()}</select>
     <span id="sortChip">${sortChip('finance')}</span><span class="spacer"></span>${collapseBtn('finance')}
   </div><div id="vb">${finBody()}</div>`;
@@ -3874,13 +4041,13 @@ document.addEventListener('mouseover', e => {
 async function openCanvas(id) {
   const p = projectById(id); if (!p) return;
   if (!S.canvasOk) { toast('Project canvases are not switched on for this BOARD yet.', 'err'); openDrawer(id); return; }
-  const c = S.canvas; c.id = id; c.data = null; c.q = ''; c.adding = null; c.noteNew = {}; c.loadErr = ''; c.detOpen = false; c.linkPop = null;
+  const c = S.canvas; c.id = id; c.data = null; c.q = ''; c.adding = null; c.noteNew = {}; c.loadErr = ''; c.detOpen = false; c.linkPop = null; c.tk = null;
   if (!c.rail || !CV_SECS.some(s => s[0] === c.rail)) c.rail = cvDefaultRail(p);
   openModal(`<div class="cv-head2"><div class="cv-eyebrow"><i class="ti ti-layout-list"></i>Project canvas</div><div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p.name)}</span></div><div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p.client)}</span></div></div>
     <div class="cv-cap" id="cvCap" role="status" aria-live="polite"><span class="dot"></span><span class="tx">${CV_MSGS[0]}</span><span class="sub"></span></div>
-    <div class="cv-sk" aria-label="Opening the canvas"><div class="hbar" style="width:46%"></div><div class="blk" style="height:46px"></div><div class="cols"><div class="railsk"><i></i><i></i><i></i><i></i><i></i></div><div style="display:flex;flex-direction:column;gap:10px"><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div></div></div></div>`, 'cv' + (c.full ? ' cv-full' : ''));
+    ${cvTkHTML()}`, 'cv' + (c.full ? ' cv-full' : ''));
   const hit = cvCache[id], mm = $('#modal.cv');
-  if (mm && !(hit && hit.data && Date.now() - hit.at < CV_FRESH)) { mm.classList.add('cv-busy'); cvCapStart(id); }
+  if (mm && !(hit && hit.data && Date.now() - hit.at < CV_FRESH)) { mm.classList.add('cv-busy'); cvCapStart(id); c.tk = cvTkRun(mm); }
   if (hit && hit.data && Date.now() - hit.at < CV_FRESH) {
     /* seen recently: show it straight away, then check for changes in the background */
     const d = hit.data; if (d.rows) d.rows.forEach(r => { r._base = r.value; r._pend = 0; });
@@ -3895,6 +4062,7 @@ async function cvLoad(first) {
   try {
     const d = await cvFetch(id);
     if (c.id !== id || !$('#modal.cv')) return;
+    if (first && c.tk) { const tk = c.tk; c.tk = null; await tk.finish(); if (c.id !== id || !$('#modal.cv')) return; }   /* 1.9.0: the last ticks, then the canvas */
     c.data = d; c.loadErr = '';
     const p = cvProject(); if (p) p.canvas = d.exists ? '1' : '';
     cvDraw(first);
@@ -3902,6 +4070,7 @@ async function cvLoad(first) {
     cvPollStart();
   } catch (e) {
     if (c.id !== id || !$('#modal.cv')) return;
+    if (c.tk) { c.tk.stop(); c.tk = null; }
     c.loadErr = e.message; if (first) { closeModal(); toast(e.message, 'err'); }
   }
 }
@@ -5393,10 +5562,13 @@ async function loadHeadshots(force) {
 
 /* ================= festive modes (1.8.1) ================= */
 const FEST = {
-  easter: { name: 'Easter', icon: '\u{1F423}', a: '#F7C948', b: '#B28DFF', glyphs: ['✿︎', '❀︎'], col: ['#F7C948', '#C9A7FF', '#8FD3A5', '#FF9ECF'], dir: 1, n: 18, fam: 'easter' },
-  summer: { name: 'Summer solstice', icon: '☀️', a: '#FFB703', b: '#FB8500', glyphs: ['✦︎', '✧︎'], col: ['#FFC83D', '#FFE08A', '#FF9F1C'], dir: -1, n: 16, fam: 'summer' },
-  halloween: { name: 'Halloween', icon: '\u{1F383}', a: '#FF7A1A', b: '#7B3FE4', glyphs: ['\u{1F987}'], col: null, dir: 0, n: 8, fam: 'halloween' },
-  christmas: { name: 'Christmas', icon: '\u{1F384}', a: '#D6283E', b: '#1F8A5B', glyphs: ['❄︎', '❅︎', '❆︎'], col: ['#8EC5FF', '#B9DCFF', '#FFFFFF'], dir: 1, n: 30, fam: 'christmas' }
+  easter: { name: 'Easter', icon: '\u{1F423}', a: '#F7C948', b: '#B28DFF', fam: 'easter' },
+  summer: { name: 'Summer solstice', icon: '☀️', a: '#FFB703', b: '#FB8500', fam: 'summer' },
+  halloween: { name: 'Halloween', icon: '\u{1F383}', a: '#FF7A1A', b: '#7B3FE4', fam: 'halloween' },
+  bonfire: { name: 'Bonfire Night', icon: '\u{1F525}', a: '#E5391B', b: '#FFB703', fam: 'bonfire' },
+  christmas: { name: 'Christmas', icon: '\u{1F384}', a: '#D6283E', b: '#1F8A5B', fam: 'christmas' },
+  newyear: { name: 'New Year', icon: '\u{1F942}', a: '#FFB703', b: '#7B4FD0', fam: 'newyear' },
+  pancake: { name: 'Pancake Day', icon: '\u{1F95E}', a: '#E9B76B', b: '#C98F43', fam: 'pancake' }
 };
 const dayOnly = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const dayShift = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -5414,39 +5586,50 @@ const solsticeDay = (y, winter) => {
   const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(solsticeAt(y, winter)).forEach(x => { p[x.type] = +x.value; });
   return new Date(p.year, p.month - 1, p.day);
 };
-/* what shows when. Each window is worked out from the calendar, so Easter and the solstices move by themselves. */
+/* 1.9.0: Halloween and Bonfire Night show on the day itself and the 2 working days before it. Nothing earlier, so there is no run-up. */
+const workdayBack = (d, n) => { let x = dayOnly(d), k = 0; while (k < n) { x = dayShift(x, -1); if (x.getDay() !== 0 && x.getDay() !== 6) k++; } return x; };
 function festRanges(y) {
-  const e = easterSunday(y), E = new Date(y, e.getUTCMonth(), e.getUTCDate()), ss = solsticeDay(y, false);
-  return { easter: [dayShift(E, -9), dayShift(E, 1)], summer: [dayShift(ss, -1), dayShift(ss, 1)], halloween: [new Date(y, 9, 26), new Date(y, 9, 31)], christmas: [new Date(y, 11, 1), new Date(y + 1, 0, 1)] };
+  const e = easterSunday(y), E = new Date(y, e.getUTCMonth(), e.getUTCDate()), ss = solsticeDay(y, false), hal = new Date(y, 9, 31), bon = new Date(y, 10, 5), shrove = dayShift(E, -47);
+  return {
+    easter: [dayShift(E, -9), dayShift(E, 1)], summer: [dayShift(ss, -1), dayShift(ss, 1)],
+    halloween: [workdayBack(hal, 2), hal], bonfire: [workdayBack(bon, 2), bon],
+    christmas: [new Date(y, 11, 1), new Date(y, 11, 31)], newyear: [new Date(y, 0, 1), new Date(y, 0, 10)], pancake: [shrove, shrove]
+  };
 }
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-/* the window a day falls in, with the words for the badge. occ is the year the celebration began, so "Christmas 2026" is one thing from 1 Dec to 1 Jan. */
+/* the window a day falls in, with the words for the chip. occ is the year the celebration began (New Year 2027 is 1 to 10 January 2027). wk is the week of Christmas: 1 is 1 to 7 December, 2 is 8 to 14, 3 is 15 to 25, 4 is 26 to 31. */
 function festWindow(d) {
-  d = dayOnly(d); const y = d.getFullYear();
+  d = dayOnly(d); const y = d.getFullYear(), R = festRanges(y);
   const inR = r => d >= r[0] && d <= r[1];
-  const R = festRanges(y), Rp = festRanges(y - 1);
-  if (inR(Rp.christmas)) return { id: 'christmas', text: 'Happy New Year', occ: y - 1 };   /* only 1 January falls here */
+  if (inR(R.newyear)) return { id: 'newyear', occ: y, text: 'Happy New Year' };
   if (inR(R.christmas)) {
-    const n = 25 - d.getDate();
-    return { id: 'christmas', occ: y, text: d.getDate() === 25 ? 'Merry Christmas' : d.getDate() > 25 ? 'Happy holidays' : d.getDate() === 24 ? 'Christmas Eve' : plural(n, 'sleep') + ' to Christmas' };
+    const dd = d.getDate(), n = 25 - dd, wk = dd <= 7 ? 1 : dd <= 14 ? 2 : dd <= 25 ? 3 : 4;
+    return { id: 'christmas', occ: y, wk, text: dd === 25 ? 'Merry Christmas' : dd > 25 ? 'Happy holidays' : dd === 24 ? 'Christmas Eve' : plural(n, 'sleep') + ' to Christmas' };
   }
-  if (inR(R.halloween)) { const n = 31 - d.getDate(); return { id: 'halloween', occ: y, text: n === 0 ? 'Happy Halloween' : plural(n, 'day') + ' to Halloween' }; }
+  if (inR(R.halloween)) { const n = dayDiff(R.halloween[1], d); return { id: 'halloween', occ: y, text: n === 0 ? 'Happy Halloween' : plural(n, 'day') + ' to Halloween' }; }
+  if (inR(R.bonfire)) { const n = dayDiff(R.bonfire[1], d); return { id: 'bonfire', occ: y, text: n === 0 ? 'Bonfire Night' : plural(n, 'day') + ' to Bonfire Night' }; }
+  if (inR(R.pancake)) return { id: 'pancake', occ: y, text: 'Pancake Day' };
   if (inR(R.easter)) { const e = easterSunday(y), diff = dayDiff(d, new Date(y, e.getUTCMonth(), e.getUTCDate())); return { id: 'easter', occ: y, text: diff >= -2 ? 'Happy Easter' : 'Easter in ' + plural(-diff, 'day') }; }
   if (inR(R.summer)) { const k = dayDiff(d, solsticeDay(y, false)); return { id: 'summer', occ: y, text: k < 0 ? 'Longest day tomorrow' : k > 0 ? 'Long, light evenings' : 'Summer solstice. The longest day' }; }
   return null;
 }
-/* every look a super admin can road test: key, label, mode, badge words */
+/* every look a super admin can road test: key, label, mode, chip words, Christmas week */
 const FEST_SCENES = [
+  ['halloween', 'Halloween, 2 days before', 'halloween', '2 days to Halloween'],
+  ['halloween-day', 'Halloween night', 'halloween', 'Happy Halloween'],
+  ['bonfire', 'Bonfire Night, 2 days before', 'bonfire', '2 days to Bonfire Night'],
+  ['bonfire-day', 'Bonfire Night', 'bonfire', 'Bonfire Night'],
+  ['christmas-1', 'Christmas, week 1 (1 to 7 Dec)', 'christmas', '22 sleeps to Christmas', 1],
+  ['christmas-2', 'Christmas, week 2 (8 to 14 Dec)', 'christmas', '15 sleeps to Christmas', 2],
+  ['christmas-3', 'Christmas, week 3 (15 to 25 Dec)', 'christmas', '8 sleeps to Christmas', 3],
+  ['christmas-eve', 'Christmas Eve', 'christmas', 'Christmas Eve', 3],
+  ['christmas-day', 'Christmas Day', 'christmas', 'Merry Christmas', 3],
+  ['holidays', 'Between Christmas and New Year', 'christmas', 'Happy holidays', 4],
+  ['newyear', 'New Year (1 to 10 Jan)', 'newyear', 'Happy New Year'],
+  ['pancake', 'Pancake Day (Shrove Tuesday)', 'pancake', 'Pancake Day'],
   ['easter', 'Easter, countdown', 'easter', 'Easter in 5 days'],
   ['easter-day', 'Easter weekend', 'easter', 'Happy Easter'],
-  ['summer', 'Summer solstice', 'summer', 'Summer solstice. The longest day'],
-  ['halloween', 'Halloween, countdown', 'halloween', '3 days to Halloween'],
-  ['halloween-day', 'Halloween night', 'halloween', 'Happy Halloween'],
-  ['christmas', 'Christmas, countdown', 'christmas', '12 sleeps to Christmas'],
-  ['christmas-eve', 'Christmas Eve', 'christmas', 'Christmas Eve'],
-  ['christmas-day', 'Christmas Day', 'christmas', 'Merry Christmas'],
-  ['holidays', 'Between Christmas and New Year', 'christmas', 'Happy holidays'],
-  ['newyear', 'New Year’s Day', 'christmas', 'Happy New Year']
+  ['summer', 'Summer solstice', 'summer', 'Summer solstice. The longest day']
 ];
 /* road testing: a super admin can see any mode, anywhere, whatever the lock or their own switch says. In the Playground a ?fest= link works for everyone. */
 const festPreviewKey = () => S.me && (S.me.rank >= 3 || isPG()) ? sstore.get('fest_preview') : null;
@@ -5454,7 +5637,7 @@ function festNow() {
   const pv = festPreviewKey();
   if (pv === 'none') return null;
   const sc = pv && FEST_SCENES.find(s => s[0] === pv);
-  if (sc) return { id: sc[2], text: sc[3], preview: true };
+  if (sc) return { id: sc[2], text: sc[3], wk: sc[4], preview: true };
   return festWindow(new Date());
 }
 /* the lock (super admin, Settings > System) beats everything. A person's own off switch is one switch, for the celebration that is on, and it lapses when the next one starts. */
@@ -5467,59 +5650,254 @@ function festNext() {
   for (let i = 1; i <= 400; i++) { const d = dayShift(t, i), w = festWindow(d); if (w) return { w, d }; }
   return null;
 }
-let festRaf = 0, festResize = null, festDay = '', festSig = '#';
+/* 1.9.0 festive artwork. One drawing per scene (the corner) and per flying piece. */
+const FEST_ART = {"halloween": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><defs><clipPath id=\"eyesclip\"><path d=\"M68 76L88 76L78 54Z M112 76L132 76L122 54Z\"/></clipPath></defs><ellipse cx=\"100\" cy=\"144\" rx=\"72\" ry=\"5\" fill=\"rgba(17,17,17,.12)\"/><path d=\"M98 32Q100 18 114 14\" stroke=\"#3E7B2A\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"62\" cy=\"88\" rx=\"38\" ry=\"52\" fill=\"#E8620C\"/><ellipse cx=\"138\" cy=\"88\" rx=\"38\" ry=\"52\" fill=\"#E8620C\"/><ellipse cx=\"100\" cy=\"88\" rx=\"40\" ry=\"56\" fill=\"#FF7A1A\"/><path d=\"M100 34Q86 88 100 142M72 40Q52 88 72 138M128 40Q148 88 128 138\" stroke=\"#D95A05\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M68 76L88 76L78 54Z M112 76L132 76L122 54Z\" fill=\"#FFD34D\"/><g clip-path=\"url(#eyesclip)\"><g class=\"look\"><circle cx=\"78\" cy=\"68\" r=\"4.5\" fill=\"#1B1230\"/><circle cx=\"122\" cy=\"68\" r=\"4.5\" fill=\"#1B1230\"/></g></g><path d=\"M70 104L80 113L90 104L100 114L110 104L120 113L130 104L126 122Q100 134 74 122Z\" fill=\"#FFD34D\"/><path d=\"M26 115Q27 108 31 106\" stroke=\"#3E7B2A\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"17\" cy=\"128\" rx=\"11\" ry=\"14\" fill=\"#E8620C\"/><ellipse cx=\"35\" cy=\"128\" rx=\"11\" ry=\"14\" fill=\"#E8620C\"/><ellipse cx=\"26\" cy=\"128\" rx=\"12\" ry=\"15\" fill=\"#FF7A1A\"/><path d=\"M26 114Q23 128 26 142\" stroke=\"#D95A05\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M177 120Q178 113 182 111\" stroke=\"#3E7B2A\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"170\" cy=\"131\" rx=\"9\" ry=\"12\" fill=\"#E8620C\"/><ellipse cx=\"184\" cy=\"131\" rx=\"9\" ry=\"12\" fill=\"#E8620C\"/><ellipse cx=\"177\" cy=\"131\" rx=\"10\" ry=\"13\" fill=\"#FF7A1A\"/><path d=\"M177 119Q174 131 177 143\" stroke=\"#D95A05\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M150 131Q151 124 155 122\" stroke=\"#3E7B2A\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"145\" cy=\"138\" rx=\"6\" ry=\"8\" fill=\"#EE6F14\"/><ellipse cx=\"155\" cy=\"138\" rx=\"6\" ry=\"8\" fill=\"#EE6F14\"/><ellipse cx=\"150\" cy=\"138\" rx=\"7\" ry=\"9\" fill=\"#FF8A2E\"/><path d=\"M150 130Q147 138 150 146\" stroke=\"#D95A05\" stroke-width=\"1.6\" fill=\"none\"/><rect x=\"50\" y=\"118\" width=\"9\" height=\"24\" rx=\"2\" fill=\"#FFF4DC\" stroke=\"#E6D3A8\" stroke-width=\"1\"/><path d=\"M51.5 121Q52 127 53.5 125\" stroke=\"#E6D3A8\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"54.5\" cy=\"111\" r=\"9\" fill=\"#FFD34D\" opacity=\".28\"/><g class=\"flick\" style=\"animation-delay:0s\"><path d=\"M54.5 104Q59.5 112 54.5 117Q49.5 112 54.5 104Z\" fill=\"#FF9A1F\"/><path d=\"M54.5 108Q57.0 113 54.5 116Q52.0 113 54.5 108Z\" fill=\"#FFE98A\"/></g><rect x=\"146\" y=\"124\" width=\"8\" height=\"18\" rx=\"2\" fill=\"#FFF4DC\" stroke=\"#E6D3A8\" stroke-width=\"1\"/><path d=\"M147.5 127Q148 133 149.5 131\" stroke=\"#E6D3A8\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"150.0\" cy=\"117\" r=\"9\" fill=\"#FFD34D\" opacity=\".28\"/><g class=\"flick\" style=\"animation-delay:0.35s\"><path d=\"M150.0 110Q155.0 118 150.0 123Q145.0 118 150.0 110Z\" fill=\"#FF9A1F\"/><path d=\"M150.0 114Q152.5 119 150.0 122Q147.5 119 150.0 114Z\" fill=\"#FFE98A\"/></g><rect x=\"12\" y=\"136\" width=\"7\" height=\"10\" rx=\"2\" fill=\"#FFF4DC\" stroke=\"#E6D3A8\" stroke-width=\"1\"/><path d=\"M13.5 139Q14 145 15.5 143\" stroke=\"#E6D3A8\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"15.5\" cy=\"129\" r=\"9\" fill=\"#FFD34D\" opacity=\".28\"/><g class=\"flick\" style=\"animation-delay:0.2s\"><path d=\"M15.5 122Q20.5 130 15.5 135Q10.5 130 15.5 122Z\" fill=\"#FF9A1F\"/><path d=\"M15.5 126Q18.0 131 15.5 134Q13.0 131 15.5 126Z\" fill=\"#FFE98A\"/></g></svg>", "easter": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><ellipse cx=\"100\" cy=\"142\" rx=\"92\" ry=\"8\" fill=\"#BFE3B4\"/><ellipse cx=\"34\" cy=\"126\" rx=\"11\" ry=\"15\" fill=\"#FF9ECF\"/><path d=\"M24 126L29 130L34 126L39 130L44 126\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"58\" cy=\"130\" rx=\"10\" ry=\"13\" fill=\"#C9A7FF\"/><path d=\"M49 130L54 133L58 130L62 133L67 130\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"176\" cy=\"128\" rx=\"10\" ry=\"13\" fill=\"#F7C948\"/><path d=\"M167 128L172 131L176 128L180 131L185 128\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><g class=\"hop\"><circle cx=\"140\" cy=\"114\" r=\"7\" fill=\"#fff\" stroke=\"#B9A4D6\" stroke-width=\"1.6\"/><ellipse cx=\"116\" cy=\"112\" rx=\"24\" ry=\"22\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"2\"/><ellipse cx=\"110\" cy=\"54\" rx=\"5.5\" ry=\"17\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"2\"/><ellipse class=\"wig\" cx=\"128\" cy=\"52\" rx=\"5.5\" ry=\"17\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"2\"/><ellipse cx=\"110\" cy=\"56\" rx=\"2.2\" ry=\"11\" fill=\"#FFB3D9\"/><circle cx=\"118\" cy=\"82\" r=\"18\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"79\" r=\"2.4\" fill=\"#1B1230\"/><circle cx=\"126\" cy=\"79\" r=\"2.4\" fill=\"#1B1230\"/><ellipse cx=\"119\" cy=\"87\" rx=\"3\" ry=\"2.2\" fill=\"#FF7FB8\"/></g></svg>", "summer": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><defs><radialGradient id=\"glowg\"><stop offset=\"0\" stop-color=\"#FFE08A\" stop-opacity=\".95\"/><stop offset=\".45\" stop-color=\"#FFB703\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#FF8FB8\" stop-opacity=\"0\"/></radialGradient></defs><g class=\"sun\"><circle cx=\"100\" cy=\"112\" r=\"52\" fill=\"url(#glowg)\"/><circle cx=\"100\" cy=\"112\" r=\"22\" fill=\"#FFF3B0\"/></g><g fill=\"#3A3744\"><rect x=\"50\" y=\"84\" width=\"12\" height=\"46\"/><rect x=\"78\" y=\"84\" width=\"12\" height=\"46\"/><rect x=\"47\" y=\"77\" width=\"46\" height=\"9\"/><rect x=\"112\" y=\"92\" width=\"10\" height=\"38\"/><rect x=\"134\" y=\"92\" width=\"10\" height=\"38\"/><rect x=\"109\" y=\"86\" width=\"38\" height=\"8\"/><rect x=\"26\" y=\"100\" width=\"9\" height=\"30\"/><rect x=\"162\" y=\"102\" width=\"9\" height=\"28\"/></g><ellipse cx=\"100\" cy=\"152\" rx=\"98\" ry=\"32\" fill=\"#6FA35E\"/><ellipse cx=\"100\" cy=\"156\" rx=\"92\" ry=\"26\" fill=\"#4C7A3E\"/></svg>", "x1": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><ellipse cx=\"100\" cy=\"142\" rx=\"88\" ry=\"9\" fill=\"#EAF3FF\" stroke=\"#BCD8F5\" stroke-width=\"1.5\"/><path d=\"M78 80L56 66M122 80L144 66\" stroke=\"#8A5C32\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"112\" r=\"27\" fill=\"#fff\" stroke=\"#9CC8F5\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"76\" r=\"19\" fill=\"#fff\" stroke=\"#9CC8F5\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"48\" r=\"14\" fill=\"#fff\" stroke=\"#9CC8F5\" stroke-width=\"2\"/><path d=\"M86 61Q100 70 114 61L114 68Q100 77 86 68Z\" fill=\"#FF50BE\"/><path d=\"M108 66L112 84L106 83Z\" fill=\"#FF50BE\"/><path d=\"M99 49L116 53L99 55Z\" fill=\"#FF8A1F\"/><circle cx=\"94\" cy=\"44\" r=\"1.8\" fill=\"#1B1230\"/><circle cx=\"105\" cy=\"44\" r=\"1.8\" fill=\"#1B1230\"/><circle cx=\"100\" cy=\"90\" r=\"2.2\" fill=\"#1B1230\"/><circle cx=\"100\" cy=\"100\" r=\"2.2\" fill=\"#1B1230\"/></svg>", "x2": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><ellipse cx=\"100\" cy=\"142\" rx=\"90\" ry=\"9\" fill=\"#EAF3FF\" stroke=\"#BCD8F5\" stroke-width=\"1.5\"/><path d=\"M164 138L168 124M174 138L172 126M158 138L160 128\" stroke=\"#4C7A3E\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g fill=\"#8A5C32\"><rect x=\"70\" y=\"112\" width=\"6\" height=\"26\" rx=\"2\"/><rect x=\"82\" y=\"114\" width=\"6\" height=\"24\" rx=\"2\"/><rect x=\"112\" y=\"114\" width=\"6\" height=\"24\" rx=\"2\"/><rect x=\"124\" y=\"112\" width=\"6\" height=\"26\" rx=\"2\"/></g><ellipse cx=\"100\" cy=\"104\" rx=\"36\" ry=\"20\" fill=\"#B07A45\"/><circle cx=\"66\" cy=\"98\" r=\"5\" fill=\"#fff\"/><g fill=\"#fff\" opacity=\".7\"><circle cx=\"90\" cy=\"98\" r=\"2\"/><circle cx=\"106\" cy=\"94\" r=\"2\"/><circle cx=\"116\" cy=\"102\" r=\"2\"/></g><g class=\"graze\"><path d=\"M124 96L150 52\" stroke=\"#B07A45\" stroke-width=\"14\" stroke-linecap=\"round\"/><ellipse cx=\"156\" cy=\"46\" rx=\"13\" ry=\"9\" fill=\"#B07A45\" transform=\"rotate(-25 156 46)\"/><circle cx=\"166\" cy=\"49\" r=\"3.4\" fill=\"#1B1230\"/><circle cx=\"154\" cy=\"42\" r=\"2\" fill=\"#1B1230\"/><path d=\"M146 38L142 22M142 22L135 17M142 22L148 15M152 36L158 20M158 20L165 16\" stroke=\"#6B4423\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/></g></svg>", "x3": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><ellipse cx=\"100\" cy=\"144\" rx=\"90\" ry=\"7\" fill=\"#EAF3FF\" stroke=\"#BCD8F5\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"116\" width=\"12\" height=\"20\" fill=\"#7A4F2A\"/><path d=\"M100 30L128 70H72Z\" fill=\"#1F8A5B\"/><path d=\"M100 52L136 100H64Z\" fill=\"#187048\"/><path d=\"M100 78L144 124H56Z\" fill=\"#1F8A5B\"/><path d=\"M100 8L104 18L115 19L107 26L109 37L100 31L91 37L93 26L85 19L96 18Z\" class=\"tw\" fill=\"#FFD34D\"/><g class=\"tw\"><circle cx=\"92\" cy=\"58\" r=\"3.2\" fill=\"#FF50BE\"/><circle cx=\"112\" cy=\"84\" r=\"3.2\" fill=\"#FFD34D\"/><circle cx=\"84\" cy=\"96\" r=\"3.2\" fill=\"#8EC5FF\"/><circle cx=\"118\" cy=\"110\" r=\"3.2\" fill=\"#FF50BE\"/></g><g class=\"tw\" style=\"animation-delay:.8s\"><circle cx=\"108\" cy=\"52\" r=\"3.2\" fill=\"#FFD34D\"/><circle cx=\"90\" cy=\"82\" r=\"3.2\" fill=\"#FF6B6B\"/><circle cx=\"76\" cy=\"114\" r=\"3.2\" fill=\"#FFD34D\"/><circle cx=\"104\" cy=\"104\" r=\"3.2\" fill=\"#8EC5FF\"/></g><rect x=\"14\" y=\"110\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#FF50BE\"/><rect x=\"28\" y=\"110\" width=\"6\" height=\"26\" fill=\"#FFD34D\"/><path d=\"M31 110Q22 98 20 106Q28 108 31 110Q40 98 42 106Q34 108 31 110Z\" fill=\"#FFD34D\"/><rect x=\"150\" y=\"118\" width=\"28\" height=\"18\" rx=\"3\" fill=\"#2F8FE0\"/><rect x=\"161\" y=\"118\" width=\"6\" height=\"18\" fill=\"#fff\"/><rect x=\"176\" y=\"106\" width=\"20\" height=\"30\" rx=\"3\" fill=\"#7B4FD0\"/><rect x=\"183\" y=\"106\" width=\"6\" height=\"30\" fill=\"#FFD34D\"/></svg>", "ny": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><g class=\"clinkL\"><path d=\"M-8 -50L8 -50L7 -2Q0 8 -7 -2Z\" fill=\"#fff\" stroke=\"#8A8AA0\" stroke-width=\"2\"/><path d=\"M-7 -34L7 -34L6.5 -2Q0 6 -6.5 -2Z\" fill=\"#FFD34D\"/><path d=\"M0 6V40M-11 42H11\" stroke=\"#8A8AA0\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle class=\"bub\" cx=\"-2\" cy=\"-4\" r=\"1.8\" fill=\"#fff\"/><circle class=\"bub\" style=\"animation-delay:.7s\" cx=\"3\" cy=\"-8\" r=\"1.5\" fill=\"#fff\"/></g><g class=\"clinkR\"><path d=\"M-8 -50L8 -50L7 -2Q0 8 -7 -2Z\" fill=\"#fff\" stroke=\"#8A8AA0\" stroke-width=\"2\"/><path d=\"M-7 -34L7 -34L6.5 -2Q0 6 -6.5 -2Z\" fill=\"#FFD34D\"/><path d=\"M0 6V40M-11 42H11\" stroke=\"#8A8AA0\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle class=\"bub\" style=\"animation-delay:.3s\" cx=\"2\" cy=\"-4\" r=\"1.8\" fill=\"#fff\"/><circle class=\"bub\" style=\"animation-delay:1.1s\" cx=\"-3\" cy=\"-8\" r=\"1.5\" fill=\"#fff\"/></g><path class=\"tw\" d=\"M100 36L103 44L111 47L103 50L100 58L97 50L89 47L97 44Z\" fill=\"#FFB703\"/><path class=\"tw\" style=\"animation-delay:.5s\" d=\"M126 22L128 27L133 29L128 31L126 36L124 31L119 29L124 27Z\" fill=\"#FF50BE\"/><path class=\"tw\" style=\"animation-delay:1s\" d=\"M72 24L74 29L79 31L74 33L72 38L70 33L65 31L70 29Z\" fill=\"#2F8FE0\"/></svg>", "pancake": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><path d=\"M18 128Q30 112 52 118Q44 134 18 128Z\" fill=\"#FFE066\" stroke=\"#E0B800\" stroke-width=\"1.5\"/><rect x=\"134\" y=\"114\" width=\"58\" height=\"10\" rx=\"5\" fill=\"#2D2A33\"/><ellipse cx=\"90\" cy=\"120\" rx=\"54\" ry=\"13\" fill=\"#2D2A33\"/><ellipse cx=\"90\" cy=\"117\" rx=\"46\" ry=\"9\" fill=\"#4A4652\"/><g class=\"flipc\"><ellipse cx=\"90\" cy=\"107\" rx=\"34\" ry=\"9\" fill=\"#C98F43\"/><ellipse cx=\"90\" cy=\"103\" rx=\"34\" ry=\"9\" fill=\"#E9B76B\"/><ellipse cx=\"90\" cy=\"102\" rx=\"26\" ry=\"6\" fill=\"#F2C984\"/><rect x=\"84\" y=\"98\" width=\"12\" height=\"7\" rx=\"2\" fill=\"#FFE9A0\"/></g></svg>", "bonfire": "<svg viewBox=\"0 0 200 150\" width=\"100%\" height=\"100%\"><ellipse cx=\"100\" cy=\"142\" rx=\"80\" ry=\"7\" fill=\"rgba(17,17,17,.16)\"/><g class=\"flick\"><path d=\"M100 22Q126 62 112 96Q100 108 88 96Q74 62 100 22Z\" fill=\"#E5391B\"/></g><g class=\"flick\" style=\"animation-duration:.9s\"><path d=\"M78 60Q92 84 86 104Q78 112 70 104Q64 84 78 60Z\" fill=\"#FF7A1A\"/></g><g class=\"flick\" style=\"animation-duration:.55s\"><path d=\"M124 56Q140 82 132 104Q124 112 116 104Q108 82 124 56Z\" fill=\"#FF7A1A\"/></g><g class=\"flick\" style=\"animation-duration:.8s\"><path d=\"M100 52Q114 82 106 104Q100 110 94 104Q88 82 100 52Z\" fill=\"#FFD34D\"/></g><rect x=\"52\" y=\"108\" width=\"96\" height=\"14\" rx=\"7\" fill=\"#6B4423\" transform=\"rotate(-8 100 115)\"/><rect x=\"52\" y=\"108\" width=\"96\" height=\"14\" rx=\"7\" fill=\"#8A5C32\" transform=\"rotate(8 100 115)\"/><circle class=\"spark\" cx=\"86\" cy=\"62\" r=\"2.2\" fill=\"#FFD34D\"/><circle class=\"spark\" style=\"animation-delay:.5s\" cx=\"116\" cy=\"54\" r=\"2\" fill=\"#FF7A1A\"/><circle class=\"spark\" style=\"animation-delay:1s\" cx=\"100\" cy=\"44\" r=\"2.4\" fill=\"#FFD34D\"/><path d=\"M18 140L36 92\" stroke=\"#8A8494\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M18 140L22.5 128.0\" stroke=\"#2D2A33\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><g transform=\"translate(36 92)\"><g class=\"spk\" style=\"animation-delay:0s\"><path d=\"M0 -10V-4M0 4V10M-10 0H-4M4 0H10M-7 -7L-3 -3M3 3L7 7M-7 7L-3 3M3 -3L7 -7\" stroke=\"#FFD34D\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/><circle r=\"2.4\" fill=\"#fff\"/></g></g><circle class=\"spark\" style=\"animation-delay:0s\" cx=\"36\" cy=\"88\" r=\"1.8\" fill=\"#FFD34D\"/><circle class=\"spark\" style=\"animation-delay:0.7s\" cx=\"42\" cy=\"92\" r=\"1.5\" fill=\"#fff\"/><path d=\"M182 140L164 90\" stroke=\"#8A8494\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M182 140L177.5 127.5\" stroke=\"#2D2A33\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><g transform=\"translate(164 90)\"><g class=\"spk\" style=\"animation-delay:0.25s\"><path d=\"M0 -10V-4M0 4V10M-10 0H-4M4 0H10M-7 -7L-3 -3M3 3L7 7M-7 7L-3 3M3 -3L7 -7\" stroke=\"#FFD34D\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/><circle r=\"2.4\" fill=\"#fff\"/></g></g><circle class=\"spark\" style=\"animation-delay:0.25s\" cx=\"164\" cy=\"86\" r=\"1.8\" fill=\"#FFD34D\"/><circle class=\"spark\" style=\"animation-delay:0.95s\" cx=\"170\" cy=\"90\" r=\"1.5\" fill=\"#fff\"/></svg>"};
+const FEST_PC = {"pumpkin": "<svg width=\"34\" height=\"32\" viewBox=\"0 0 34 32\" aria-hidden=\"true\"><path d=\"M17 6Q18 2 22 1\" stroke=\"#3E7B2A\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"17\" cy=\"18\" rx=\"16\" ry=\"13\" fill=\"#FF7A1A\"/><path d=\"M8 15L14 15L11 9Z M20 15L26 15L23 9Z M9 21L13 25L17 21L21 25L25 21L24 27L10 27Z\" fill=\"#FFD34D\"/></svg>", "ghost": "<svg width=\"30\" height=\"36\" viewBox=\"0 0 30 36\" aria-hidden=\"true\"><path d=\"M3 34V15A12 13 0 0 1 27 15V34L23 30L19 34L15 30L11 34L7 30Z\" fill=\"#fff\" stroke=\"#B9A4D6\" stroke-width=\"1.6\"/><circle cx=\"11\" cy=\"15\" r=\"2.2\" fill=\"#1B1230\"/><circle cx=\"19\" cy=\"15\" r=\"2.2\" fill=\"#1B1230\"/><ellipse cx=\"15\" cy=\"21\" rx=\"2.4\" ry=\"3\" fill=\"#1B1230\"/></svg>", "rabbit": "<svg width=\"32\" height=\"42\" viewBox=\"0 0 32 42\" aria-hidden=\"true\"><ellipse cx=\"10\" cy=\"10\" rx=\"3.8\" ry=\"9.5\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"1.4\"/><ellipse cx=\"22\" cy=\"10\" rx=\"3.8\" ry=\"9.5\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"1.4\"/><ellipse cx=\"10\" cy=\"11\" rx=\"1.6\" ry=\"6\" fill=\"#FFB3D9\"/><ellipse cx=\"22\" cy=\"11\" rx=\"1.6\" ry=\"6\" fill=\"#FFB3D9\"/><circle cx=\"16\" cy=\"28\" r=\"11\" fill=\"#F2EBFA\" stroke=\"#B9A4D6\" stroke-width=\"1.4\"/><circle cx=\"12.5\" cy=\"26\" r=\"1.6\" fill=\"#1B1230\"/><circle cx=\"19.5\" cy=\"26\" r=\"1.6\" fill=\"#1B1230\"/><ellipse cx=\"16\" cy=\"30.5\" rx=\"2\" ry=\"1.5\" fill=\"#FF7FB8\"/></svg>", "egg": "<svg width=\"30\" height=\"40\" viewBox=\"0 0 30 40\" aria-hidden=\"true\"><circle class=\"peek\" cx=\"15\" cy=\"9\" r=\"6\" fill=\"#F7C948\"/><path d=\"M19 8L25 10L19 12Z\" fill=\"#FF8A1F\"/><ellipse cx=\"15\" cy=\"24\" rx=\"11\" ry=\"14\" fill=\"__C__\"/><path d=\"M5 24L10 28L15 24L20 28L25 24\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\"/></svg>", "sleigh": "<svg width=\"190\" height=\"64\" viewBox=\"0 0 190 64\" aria-hidden=\"true\"><path d=\"M2 40Q8 36 14 38\" stroke=\"#8A5C32\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#9A6A3A\"><ellipse cx=\"30\" cy=\"30\" rx=\"13\" ry=\"7\"/><ellipse cx=\"62\" cy=\"30\" rx=\"13\" ry=\"7\"/><rect x=\"22\" y=\"34\" width=\"3\" height=\"14\"/><rect x=\"36\" y=\"34\" width=\"3\" height=\"14\"/><rect x=\"54\" y=\"34\" width=\"3\" height=\"14\"/><rect x=\"68\" y=\"34\" width=\"3\" height=\"14\"/><path d=\"M40 28L48 18L50 20L44 30Z\"/><path d=\"M72 28L80 18L82 20L76 30Z\"/></g><circle cx=\"78\" cy=\"26\" r=\"2.6\" fill=\"#E5391B\"/><path d=\"M82 28L120 28\" stroke=\"#C99A2E\" stroke-width=\"1.5\"/><path d=\"M118 44Q120 26 138 24L186 24L178 44Z\" fill=\"#D6283E\"/><path d=\"M114 52Q148 54 184 50\" stroke=\"#C99A2E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"148\" cy=\"14\" r=\"6\" fill=\"#F5C9A0\"/><path d=\"M142 12Q148 -2 156 10Z\" fill=\"#D6283E\"/><rect x=\"141\" y=\"16\" width=\"14\" height=\"9\" rx=\"4\" fill=\"#fff\"/></svg>", "burst": "<svg viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><g stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M0 -14V-42M0 14V42M-14 0H-42M14 0H42M10 -10L30 -30M-10 -10L-30 -30M10 10L30 30M-10 10L-30 30\"/></g><g fill=\"currentColor\"><circle cx=\"0\" cy=\"-47\" r=\"2.5\"/><circle cx=\"0\" cy=\"47\" r=\"2.5\"/><circle cx=\"-47\" cy=\"0\" r=\"2.5\"/><circle cx=\"47\" cy=\"0\" r=\"2.5\"/></g></svg>", "slap": "<svg width=\"300\" height=\"138\" viewBox=\"0 0 74 34\" aria-hidden=\"true\"><ellipse cx=\"37\" cy=\"20\" rx=\"34\" ry=\"11\" fill=\"#C98F43\"/><ellipse cx=\"37\" cy=\"15\" rx=\"34\" ry=\"11\" fill=\"#E9B76B\"/><ellipse cx=\"37\" cy=\"14\" rx=\"26\" ry=\"7\" fill=\"#F2C984\"/><rect x=\"31\" y=\"9\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#FFE9A0\"/><path d=\"M52 18Q56 28 54 32M22 19Q24 27 21 31\" stroke=\"#B5651D\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/></svg>", "flake": "<svg viewBox=\"-10 -10 20 20\" aria-hidden=\"true\"><path d=\"M0 -8V8M-7 -4L7 4M-7 4L7 -4\" stroke=\"#8EC5FF\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/></svg>"};
+
+let festSig = '#', festDay = '', festCur = null, festTimers = [];
 const todayKey = () => ymd(new Date(Date.now() - new Date().getTimezoneOffset() * 60000));
+const FEST_EGGS = ['#FF9ECF', '#C9A7FF', '#F7C948', '#8FD3A5', '#8EC5FF'];
+const FEST_BURST = ['#FF50BE', '#FFB703', '#2F8FE0', '#7B4FD0', '#E5391B', '#1F9D5C'];
+/* which corner drawing goes with which look. Christmas has three: week 1 the snowman, week 2 the deer, week 3 on the tree and presents (which stay until 31 December). */
+const festArtKey = st => st.id === 'christmas' ? (st.wk === 1 ? 'x1' : st.wk === 2 ? 'x2' : 'x3') : st.id === 'newyear' ? 'ny' : st.id;
 function festStop() {
-  cancelAnimationFrame(festRaf); festRaf = 0;
-  if (festResize) { removeEventListener('resize', festResize); festResize = null; }
-  const c = $('#festCv'); if (c) c.remove();
+  festTimers.forEach(t => { clearInterval(t); clearTimeout(t); }); festTimers = [];
+  ['festFx', 'festCorner', 'festSlap', 'festTrail'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
 }
-function festStart(f) {
-  const c = document.createElement('canvas'); c.id = 'festCv'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
-  const ctx = c.getContext('2d'); if (!ctx) return;
-  let W = 0, H = 0; const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const size = () => { W = innerWidth; H = innerHeight; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  size(); festResize = debounce(size, 150); addEventListener('resize', festResize);
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  const mk = init => {
-    const s = 10 + Math.random() * 14;
-    return { x: Math.random() * W, y: f.dir === 0 ? 40 + Math.random() * (H * 0.6) : init ? Math.random() * H : (f.dir < 0 ? H + s : -s), s, g: pick(f.glyphs), c: f.col ? pick(f.col) : null,
-      vy: (0.25 + Math.random() * 0.55) * f.dir, vx: f.dir === 0 ? (0.3 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1) : 0, ph: Math.random() * 6.28, sp: 0.006 + Math.random() * 0.01 };
-  };
-  const ps = Array.from({ length: innerWidth < 700 ? Math.ceil(f.n / 2) : f.n }, () => mk(true));
-  const tick = () => {
-    ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 0.6; ctx.textBaseline = 'middle';
-    ps.forEach((p, i) => {
-      p.ph += p.sp * 6; p.y += p.vy; p.x += f.dir === 0 ? p.vx : Math.sin(p.ph) * 0.45;
-      if (f.dir === 0) { p.y += Math.sin(p.ph) * 0.5; if (p.x < -40) p.x = W + 40; else if (p.x > W + 40) p.x = -40; }
-      else if (p.y > H + 30 || p.y < -30) ps[i] = mk(false);
-      ctx.font = p.s + 'px system-ui, sans-serif'; if (p.c) ctx.fillStyle = p.c; ctx.fillText(p.g, p.x, p.y);
-    });
-    festRaf = requestAnimationFrame(tick);
-  };
-  tick();
+/* The corner drawing always shows (it holds still when Reduce effects is on). The moving pieces only start when it is off. */
+function festStart(st) {
+  const art = FEST_ART[festArtKey(st)];
+  if (art) { const c = document.createElement('div'); c.id = 'festCorner'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = art; document.body.appendChild(c); }
+  if (rfxOn()) return;
+  const L = document.createElement('div'); L.id = 'festFx'; L.setAttribute('aria-hidden', 'true'); document.body.appendChild(L);
+  const r = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)], k = innerWidth < 700 ? .5 : 1, f1 = x => x.toFixed(1);
+  const put = (html, cls, css) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; d.innerHTML = html; L.appendChild(d); return d; };
+  const fly = (html, n) => { for (let i = 0; i < Math.ceil(n * k); i++) put(typeof html === 'function' ? html() : html, 'fx-fly', `top:${f1(r(6, 78))}%;animation-duration:${f1(r(16, 34))}s;animation-delay:-${f1(r(0, 30))}s;--bd:${f1(r(2.6, 4.4))}s`); };
+  const snow = n => { for (let i = 0; i < Math.ceil(n * k); i++) { const s = f1(r(11, 21)); put(FEST_PC.flake, 'fx-flake', `left:${f1(r(0, 100))}%;width:${s}px;height:${s}px;animation-duration:${f1(r(9, 18))}s;animation-delay:-${f1(r(0, 18))}s;opacity:${r(.5, .95).toFixed(2)}`); } };
+  const rise = (n, cols) => { for (let i = 0; i < Math.ceil(n * k); i++) { const s = f1(r(3, 7)); put('', 'fx-rise', `left:${f1(r(0, 100))}%;width:${s}px;height:${s}px;background:${pick(cols)};animation-duration:${f1(r(5, 11))}s;animation-delay:-${f1(r(0, 11))}s`); } };
+  const bursts = n => { for (let i = 0; i < Math.ceil(n * k); i++) put(FEST_PC.burst, 'fx-burst', `left:${f1(r(4, 88))}%;top:${f1(r(6, 52))}%;color:${pick(FEST_BURST)};animation-delay:-${f1(r(0, 5))}s;animation-duration:${f1(r(3.8, 5.6))}s`); };
+  switch (st.id) {
+    case 'halloween': fly(FEST_PC.pumpkin, 7); fly(FEST_PC.ghost, 6); break;
+    case 'easter': fly(FEST_PC.rabbit, 5); fly(() => FEST_PC.egg.replace('__C__', pick(FEST_EGGS)), 6); break;
+    case 'summer': rise(18, ['#FFC83D', '#FFE08A', '#FF9F1C']); break;
+    case 'newyear': bursts(6); break;
+    case 'bonfire': bursts(5); rise(16, ['#FFD34D', '#FF7A1A', '#E5391B']); break;
+    case 'christmas': {
+      snow(st.wk === 1 ? 14 : st.wk === 2 ? 22 : st.wk === 3 ? 30 : 14);
+      if (st.wk === 3) {
+        let slot = 0; const SLOTS = [14, 34, 56];
+        const go = () => { const el = put(FEST_PC.sleigh, 'fx-sleigh', `top:${SLOTS[slot++ % 3]}%`); setTimeout(() => el.remove(), 7300); };
+        festTimers.push(setTimeout(go, 2500), setInterval(go, 8000));
+      }
+      break;
+    }
+    case 'pancake': {
+      /* a pancake is flipped at the screen, slaps on it and slides down. Roughly once a minute. */
+      const slap = () => {
+        if (document.hidden || $('#festSlap')) return;
+        const ps = Math.max(innerWidth * 1.1 / 300, innerHeight * .95 / 138), pd = innerHeight * 1.25;
+        const tr = document.createElement('div'); tr.id = 'festTrail'; tr.className = 'fest-trail'; tr.style.setProperty('--pd', Math.round(pd) + 'px');
+        const sl = document.createElement('div'); sl.id = 'festSlap'; sl.className = 'fest-slap'; sl.innerHTML = FEST_PC.slap; sl.style.setProperty('--ps', ps.toFixed(2)); sl.style.setProperty('--pd', Math.round(pd) + 'px');
+        document.body.appendChild(tr); document.body.appendChild(sl);
+        setTimeout(() => { tr.remove(); sl.remove(); }, 9300);
+      };
+      festTimers.push(setTimeout(slap, 4000), setInterval(slap, 60000));
+      break;
+    }
+  }
+}
+/* the countdown chip lives in the top bar, next to the page name */
+function festChipPaint() {
+  const c = $('#festChip'); if (!c) return;
+  const st = festCur;
+  if (!st || sstore.get('fest_hide') === todayKey()) { c.hidden = true; c.innerHTML = ''; return; }
+  c.hidden = false;
+  c.innerHTML = `<button type="button" class="fc-main" data-act="go" data-v="me" title="Festive mode. Change it in My settings"><span class="fc-ic">${FEST[st.id].icon}</span><span class="fc-t">${st.preview ? '<b class="fc-pv">PREVIEW</b> ' : ''}${esc(st.text)}</span></button><button type="button" class="fc-x" data-act="festhide" title="Hide this for today" aria-label="Hide this for today">&times;</button>`;
 }
 function applyFest() {
   const root = document.documentElement;
   const st = S.me && S.me.id && !S.readonly ? festNow() : null, show = !!st && !festHidden(st);
-  const sig = (show ? st.id + '|' + st.text + '|' + (st.preview ? 'p' : '') : '-') + '|' + (sstore.get('fest_hide') === todayKey() ? 'h' : '');
-  if (sig === festSig) return;   /* nothing changed, so the snow is not restarted */
-  festSig = sig;
-  const old = $('#festBadge'); if (old) old.remove();
-  festStop();
-  if (!show) { root.removeAttribute('data-fest'); root.style.removeProperty('--fa'); root.style.removeProperty('--fb'); return; }
+  const sig = (show ? st.id + '|' + st.text + '|' + (st.wk || '') + '|' + (st.preview ? 'p' : '') : '-') + '|' + (rfxOn() ? 'r' : '');
+  if (sig === festSig) return;   /* nothing changed, so the scene is not restarted */
+  festSig = sig; festStop(); festCur = show ? st : null;
+  if (!show) { root.removeAttribute('data-fest'); root.removeAttribute('data-fw'); root.style.removeProperty('--fa'); root.style.removeProperty('--fb'); festChipPaint(); return; }
   const f = FEST[st.id]; festDay = todayKey();
-  root.setAttribute('data-fest', st.id); root.style.setProperty('--fa', f.a); root.style.setProperty('--fb', f.b);
-  if (sstore.get('fest_hide') !== festDay) {
-    const b = document.createElement('div'); b.id = 'festBadge'; b.className = 'fest-badge';
-    b.innerHTML = `<button type="button" class="fb-main" data-act="go" data-v="me" title="Festive mode. Change it in My settings"><span class="fb-ic">${f.icon}</span><span>${st.preview ? '<b class="fb-pv">PREVIEW</b> ' : ''}${esc(st.text)}</span></button><button type="button" class="fb-x" data-act="festhide" title="Hide this until you next open BOARD" aria-label="Hide"><i class="ti ti-x"></i></button>`;
-    document.body.appendChild(b);
-  }
-  festStart(f);
+  root.setAttribute('data-fest', st.id); if (st.wk) root.setAttribute('data-fw', String(st.wk)); else root.removeAttribute('data-fw');
+  root.style.setProperty('--fa', f.a); root.style.setProperty('--fb', f.b);
+  festChipPaint(); festStart(st);
 }
-ACT.festhide = () => { sstore.set('fest_hide', todayKey()); const b = $('#festBadge'); if (b) b.remove(); festSig = '#'; };
+ACT.festhide = () => { sstore.set('fest_hide', todayKey()); festChipPaint(); };
 /* the day can roll over while BOARD stays open */
 setInterval(() => { if (S.me && festDay !== todayKey()) applyFest(); }, 600000);
+
+/* ================= Reduce effects (1.9.0) =================
+   One switch for every bit of movement that is only there for show. It follows the device's Reduce motion setting until the person chooses, and their choice wins.
+   The choice is saved per person in this browser (prefs.rfx), and mirrored in board_rfx so the sign-in screen can see it before anyone has signed in. */
+const rfxDevice = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const rfxChoice = () => { const p = S.me && S.me.id ? prefs().rfx : store.get('board_rfx'); return p === '1' || p === '0' ? p : ''; };
+const rfxOn = () => { const c = rfxChoice(); return c === '1' ? true : c === '0' ? false : rfxDevice(); };
+function applyRfx() { document.documentElement.toggleAttribute('data-rfx', rfxOn()); try { applyFest(); } catch (e) {} }
+try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applyRfx); } catch (e) {}
+const RFX_REMOVES = [
+  ['Falling and flying festive pieces:', 'snow, jack-o’-lanterns, ghosts, rabbits, eggs, fireworks, pancakes and Santa’s sleigh.'],
+  ['Movement in the corner graphic:', 'it becomes a still picture. The jack-o’-lantern stops looking around, the deer stop grazing and flames stop flickering.'],
+  ['Confetti bursts.', ''],
+  ['The new version arrival animation:', 'you get a plain fade into the release notes.'],
+  ['The first login animation:', 'a still welcome screen instead.'],
+  ['Canvas loading movement:', 'the tick marks do not draw themselves and the grey placeholders stop shimmering. Each section still shows its tick once it has loaded.']
+];
+const RFX_STAYS = [
+  ['The countdown chip and festive wording', 'in the top bar.'],
+  ['Still festive pictures:', 'the corner graphic and snow resting on the logo. Switch Festive modes off to remove those too.'],
+  ['Colours, themes and layout.', ''],
+  ['Progress feedback:', 'loading still shows plain progress, and saving still says Saving and Saved.'],
+  ['Quick interface changes', 'such as menus opening and switches sliding, which take under a fifth of a second.']
+];
+function rfxPanel() {
+  const c = rfxChoice(), dev = rfxDevice();
+  const state = c === '1' ? 'On, because you switched it on.' : c === '0' ? 'Off, because you switched it off' + (dev ? '. Your device is set to Reduce motion, and your choice here overrides it.' : '.') : dev ? 'On, because your device is set to Reduce motion.' : 'Off. Your device is not set to Reduce motion.';
+  const li = a => `<li><b>${esc(a[0])}</b>${a[1] ? ' ' + esc(a[1]) : ''}</li>`;
+  const seg = `<div class="seg">${[['auto', 'Follow my device', 'ti-device-desktop'], ['on', 'On', 'ti-check'], ['off', 'Off', 'ti-x']].map(([v, l, ic]) => `<button class="${(c === '1' ? 'on' : c === '0' ? 'off' : 'auto') === v ? 'on' : ''}" data-act="merfx" data-v="${v}"><i class="ti ${ic}"></i>${l}</button>`).join('')}</div>`;
+  return `<div class="panel pad"><div class="lbl" style="margin-bottom:6px">Reduce effects</div>
+    <div class="me-row"><div><div class="me-t">Reduce effects</div><div class="me-d">Takes the movement out of BOARD and keeps everything else. It switches on by itself if your device is set to Reduce motion, and your choice here overrides that. Saved in this browser only, like your other settings.</div><div class="me-d" style="margin-top:6px"><b>Right now:</b> ${esc(state)}</div></div><div class="me-c">${seg}</div></div>
+    <div class="rfx-cols"><div><div class="rfx-h rm">What it removes</div><ul class="rfx-ul">${RFX_REMOVES.map(li).join('')}</ul></div>
+    <div><div class="rfx-h st">What stays</div><ul class="rfx-ul">${RFX_STAYS.map(li).join('')}</ul></div></div></div>`;
+}
+ACT.merfx = el => {
+  const v = el.dataset.v;
+  if (v === 'auto') { prefSet('rfx', ''); store.del('board_rfx'); } else { prefSet('rfx', v === 'on' ? '1' : '0'); store.set('board_rfx', v === 'on' ? '1' : '0'); }
+  applyRfx(); if (S.view === 'me') renderView();
+  toast(rfxOn() ? 'Reduce effects is on' : 'Reduce effects is off');
+};
+
+/* ================= the sign-in loading screen (1.9.0) =================
+   Each step gets a tick when it is done. Signed in is already true by the time this shows. The middle steps are paced by the page, and the last one waits for BOARD's real data.
+   With Reduce effects on, the plain "Loading" screen is used instead. */
+const tkSleep = ms => new Promise(r => setTimeout(r, ms));
+const LD_STEPS = ['Signed in', 'Fetching your projects', 'Meeting the team', 'Getting everything ready'];
+const ldHTML = () => `<div class="skeleton ld">${brandRow()}<div class="ld-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" pathLength="100"/></svg></div><ul class="ld-steps" aria-live="polite">${LD_STEPS.map(l => `<li data-st="wait"><span class="ldc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span>${l}</li>`).join('')}</ul></div>`;
+function ldRun() {
+  const root = $('#app .ld'); if (!root) return { async finish() {}, stop() {} };
+  const items = $$('.ld-steps li', root), ring = $('.ld-ring .fg', root), t0 = Date.now();
+  const mark = (i, st) => { const it = items[i]; if (!it || it.dataset.st === st) return; it.dataset.st = st; if (ring) ring.style.strokeDashoffset = String(100 - Math.round(items.filter(x => x.dataset.st === 'done').length / items.length * 100)); };
+  let n = 0; mark(0, 'done'); n = 1; mark(1, 'busy');
+  const timer = setInterval(() => { if (!root.isConnected) { clearInterval(timer); return; } if (n >= items.length - 1) return; mark(n, 'done'); n++; mark(n, 'busy'); }, 520);
+  return {
+    async finish() {
+      clearInterval(timer); if (!root.isConnected) return;
+      if (Date.now() - t0 < 500) return;   /* a quick load is not held up for the sake of a tick */
+      for (; n < items.length; n++) { mark(n, 'busy'); await tkSleep(90); mark(n, 'done'); await tkSleep(90); }
+      await tkSleep(160);
+    },
+    stop() { clearInterval(timer); }
+  };
+}
+
+/* ================= project canvas loading ticks (1.9.0) =================
+   While a canvas opens, each part of it gets a tick in turn. The first parts are paced by the page. The last part waits for the real data (BOARD gets the whole canvas in one go), then everything left ticks off at once.
+   A quick open is never slowed down for the sake of the ticks. With Reduce effects on, the parts simply tick when the canvas arrives. */
+const CV_TK = [['details', 'Project details'], ...CV_SECS.map(s => [s[0], s[1]])];
+const cvTkHTML = () => `<div class="cv-sk cv-tk" aria-label="Opening the canvas"><div class="tk-rail">${CV_TK.map(([k, l]) => `<div class="tki cv-sec-${k}" data-st="wait"><span class="tkc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span><span class="tkl">${l}</span></div>`).join('')}</div><div class="tk-pane">${CV_TK.map(([k]) => `<div class="tkb cv-sec-${k}" data-st="wait"><i></i><i></i></div>`).join('')}</div></div>`;
+function cvTkRun(modal) {
+  const rail = $$('.tki', modal), blks = $$('.tkb', modal), quiet = rfxOn(), t0 = Date.now();
+  const mark = (i, st) => { const a = rail[i], b = blks[i]; if (!a || a.dataset.st === st) return; a.dataset.st = st; if (b) b.dataset.st = st; };
+  let n = 0; if (!quiet) mark(0, 'busy');
+  const timer = quiet ? 0 : setInterval(() => { if (!modal.isConnected) { clearInterval(timer); return; } if (n >= rail.length - 2) return; mark(n, 'done'); n++; mark(n, 'busy'); }, 560);
+  return {
+    async finish() {
+      clearInterval(timer); if (!modal.isConnected) return;
+      if (quiet) { rail.forEach((x, i) => mark(i, 'done')); await tkSleep(120); return; }
+      if (Date.now() - t0 < 400) return;
+      for (; n < rail.length; n++) { mark(n, 'busy'); await tkSleep(80); mark(n, 'done'); await tkSleep(70); }
+      await tkSleep(180);
+    },
+    stop() { clearInterval(timer); }
+  };
+}
+/* open a canvas sooner: start the fetch the moment a finger or mouse goes down, and quietly warm the first few of your own while BOARD is idle */
+document.addEventListener('pointerdown', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-canvas]') : null; if (!t || !t.dataset.id || !S.canvasOk || !canEditBase()) return;
+  const id = t.dataset.id, hit = cvCache[id]; if (cvFly[id] || (hit && Date.now() - hit.at < 60000)) return;
+  cvFetch(id).catch(() => {});
+}, true);
+function cvWarmMine() {
+  if (!S.canvasOk || !canEditBase() || !S.me) return;
+  const ids = S.projects.filter(p => p.canvas && teamOf(p).includes(S.me.id) && !cvCache[p.id]).slice(0, 3).map(p => p.id);
+  let i = 0;
+  const next = () => { if (i >= ids.length) return; if (document.hidden || Object.keys(cvFly).length) { setTimeout(next, 3000); return; } cvFetch(ids[i++]).catch(() => {}).then(() => setTimeout(next, 1500)); };
+  setTimeout(next, 4000);
+}
+
+/* ================= arriving in a new version (1.9.0) =================
+   The hyperspace jump, full screen, the first time a version opens in this browser. Any key or a click skips it. It hands over to the welcome tour or the release notes. */
+const arrivalDue = () => !rfxOn() && !!S.me && !S.readonly && store.get('board_arrived') !== APP_VERSION;
+function arrival(next) {
+  store.set('board_arrived', APP_VERSION);
+  const a = document.createElement('div'); a.className = 'arr'; a.id = 'arrival'; a.setAttribute('role', 'status'); a.setAttribute('aria-label', 'BOARD ' + APP_VERSION);
+  a.innerHTML = `<div class="arr-in"><div class="arr-brand">${brandRow(true)}</div><div class="arr-v">${[...APP_VERSION].map((c, i) => `<i style="--i:${i}">${esc(c)}</i>`).join('')}</div><div class="arr-s">BOARD is out of beta</div><div class="arr-x">Click or press any key to carry on</div></div>`;
+  document.body.appendChild(a); hyperspace(a, { jump: true });
+  let done = false, t = 0;
+  const end = () => { if (done) return; done = true; clearTimeout(t); removeEventListener('keydown', end); a.classList.add('out'); setTimeout(() => { a.remove(); if (next) next(); }, 450); };
+  addEventListener('keydown', end); a.addEventListener('click', end); t = setTimeout(end, 4200);
+}
+
+/* ================= the welcome tour (1.9.0) =================
+   Replaces the 1.0.0 launch welcome. Shown once per person per browser, and any time from My settings, Help.
+   The pictures are small drawings of BOARD with made-up projects, so they match the person's theme and never go out of date. */
+const TOUR_N = 6;
+let tourI = 0;
+const TOUR_BETA = [
+  ['ti-layout-list', 'Project canvases and project codes', 'Oli'],
+  ['ti-users', 'Creative Development', 'Oli and Amy'],
+  ['ti-rocket', 'Hyperspace updates', 'Gully and Oli'],
+  ['ti-notes', 'Out processing: tidier, no invoicing lock and the music', 'Oli, Monika and Michael'],
+  ['ti-moon', 'Dark mode', 'Jasmin'],
+  ['ti-calendar-stats', 'Edit from My projects, and clear deadlines for feedback and edits', 'Amy and Oli'],
+  ['ti-plane', 'Annual leave cover', 'Kurt'],
+  ['ti-copy', 'A tidier board, the new pink and copying a project code', 'Gully'],
+  ['ti-camera', 'Real headshots and FUN photos', 'Liza and Oli'],
+  ['ti-settings', 'My settings, festive modes and no freelancer logins', 'Oli']
+];
+const TOUR_THANKS = [['Oli', 'built it'], ['Gully', 'the look and the hyperspace'], ['Amy', 'editing and Creative Development'], ['Monika', 'a freer Out processing'], ['Michael', 'the Out processing music'], ['Kurt', 'annual leave cover'], ['Jasmin', 'dark mode'], ['Liza', 'the headshots']];
+const trWin = (label, inner) => `<div class="tr-win"><div class="tr-bar"><i></i><i></i><i></i><span>${esc(label)}</span></div><div class="tr-in">${inner}</div></div>`;
+function tourStep(i) {
+  const first = String((S.me && S.me.name) || '').trim().split(/\s+/)[0] || 'there';
+  if (i === 0) return `<div class="wl-hero"><div class="wl-glow"></div>${brandRow(true)}
+      <div class="wl-ver wl-in" style="--d:.15s">Version ${esc(APP_VERSION)}</div>
+      <div class="wl-hi wl-in" style="--d:.25s">Welcome, <em>${esc(first)}.</em></div>
+      <div class="wl-slogan wl-in" style="--d:.35s">${esc(SLOGAN)}</div></div>
+    <div class="tr-copy"><p class="wl-in" style="--d:.45s"><b>BOARD is out of beta.</b> It has been shaped by all of us over a lot of versions, and this is the one we are taking to launch. Here is a quick look round, then a thank you to everyone who helped get it here.</p>
+      <p class="wl-in" style="--d:.55s">Everything in the pictures uses made-up projects. Nothing here is real.</p></div>`;
+  if (i === 1) return `<div class="tr-copy"><h3>Your board</h3><p>Every live project sits on one page, grouped by stage. Click a project name to open it, or use <b>My projects</b> to see only the ones you are on.</p></div>` + trWin('Project board', `<div class="tr-stage" style="--c:#7B4FD0">Pre Production</div>
+      <div class="tr-row"><b>Harbour cafe film</b><span>Northline</span><em class="tr-pill" style="--p:#2F8FE0">Scripting</em><span class="tr-av">AB</span></div>
+      <div class="tr-row"><b>Spring product launch</b><span>Fernbank</span><em class="tr-pill" style="--p:#CC8400">Casting</em><span class="tr-av">CD</span></div>
+      <div class="tr-stage" style="--c:#1F9D5C">In Production</div>
+      <div class="tr-row"><b>Studio explainer</b><span>Oakfield</span><em class="tr-pill" style="--p:#1F9D5C">Shooting</em><span class="tr-av">EF</span></div>`);
+  if (i === 2) return `<div class="tr-copy"><h3>Project canvases</h3><p>Open a project to get its canvas: a checklist for each part of the job, with notes, links and the project code. Each part ticks as it loads.</p></div>` + trWin('Project canvas', `<div class="tr-cv">${[['client', 'Client services', 'Account Lead'], ['creative', 'Creative', 'Creative Lead'], ['production', 'Production', 'Producer'], ['post', 'Post production', 'Editor']].map(([k, l, r]) => `<div class="tr-sec cv-sec-${k}"><span class="tr-tick"><i class="ti ti-check"></i></span><b>${l}</b><span>${r}</span></div>`).join('')}</div>`);
+  if (i === 3) return `<div class="tr-copy"><h3>Out processing and Invoicing</h3><p>When a project wraps, it moves to <b>Out processing</b> to be wrapped up. <b>Invoicing</b> (called Finance until 1.9.0) shows every invoicing stage on one page, from Estimate pending to Paid.</p></div>` + trWin('Invoicing', `<div class="tr-row"><b>Harbour cafe film</b><span>Northline</span><em class="tr-pill" style="--p:#CC8400">Estimate pending</em><span>£8,400</span></div>
+      <div class="tr-row"><b>Spring product launch</b><span>Fernbank</span><em class="tr-pill" style="--p:#2F8FE0">Invoice sent</em><span>£12,000</span></div>
+      <div class="tr-row"><b>Studio explainer</b><span>Oakfield</span><em class="tr-pill" style="--p:#1F9D5C">Paid</em><span>£6,250</span></div>`);
+  if (i === 4) return `<div class="tr-copy"><h3>Make it yours</h3><p>Click your name, bottom left, for <b>My settings</b>: light, dark or match your device, your start page, and a <b>Reduce effects</b> switch that takes the movement out if you would rather not have it. Festive modes can be switched off there too.</p></div>` + trWin('My settings', `<div class="tr-set"><span>Theme</span><div class="seg"><button class="on"><i class="ti ti-sun"></i>Light</button><button><i class="ti ti-moon"></i>Dark</button></div></div>
+      <div class="tr-set"><span>Festive modes</span><input type="checkbox" class="toggle" checked disabled></div>
+      <div class="tr-set"><span>Reduce effects</span><input type="checkbox" class="toggle" disabled></div>`);
+  return `<div class="tr-copy"><h3>Built in the beta</h3><p>None of this was planned in one go. Each of these came from someone using BOARD and saying what it needed.</p></div>
+    <div class="tr-beta">${TOUR_BETA.map(([ic, t, by]) => `<div class="tr-b"><i class="ti ${ic}"></i><div><b>${esc(t)}</b><span>Thanks, ${esc(by)}</span></div></div>`).join('')}</div>
+    <div class="tr-copy"><div class="tr-ty"><b>Thank you</b>${TOUR_THANKS.map(([n, w]) => `<span class="tr-chip">${esc(n)}<small>${esc(w)}</small></span>`).join('')}</div>
+      <p style="margin-top:12px">And everyone who has sent feedback, spotted a bug or just told us what annoyed them. Keep it coming: it is how BOARD got here.</p></div>`;
+}
+function tourHTML() {
+  const dots = Array.from({ length: TOUR_N }, (_, k) => `<button class="tr-dot${k === tourI ? ' on' : ''}" data-act="tourgo" data-v="${k}" aria-label="Step ${k + 1} of ${TOUR_N}"></button>`).join('');
+  const last = tourI === TOUR_N - 1;
+  return `<div class="tr-body">${tourStep(tourI)}</div>
+    <div class="tr-foot"><div class="tr-dots">${dots}</div><div class="tr-btns">${tourI === 0 ? '<button class="btn btn-plain" data-act="closemodal">Skip</button>' : '<button class="btn btn-plain" data-act="tourgo" data-v="' + (tourI - 1) + '"><i class="ti ti-arrow-left"></i>Back</button>'}${last ? '<button class="btn btn-primary btn-lg" data-act="closemodal">Let’s go</button>' : '<button class="btn btn-primary" data-act="tourgo" data-v="' + (tourI + 1) + '">Next<i class="ti ti-arrow-right"></i></button>'}</div></div>`;
+}
+function tourOpen(i) { tourI = i || 0; openModal(tourHTML(), 'tour'); if (tourI === 0) celebrate(PARTY); }
+ACT.tourgo = el => {
+  tourI = Math.max(0, Math.min(TOUR_N - 1, Number(el.dataset.v) || 0));
+  const m = $('#modal.tour'); if (!m) return;
+  m.innerHTML = tourHTML(); m.classList.toggle('tr-first', tourI === 0); const b = $('.tr-body', m); if (b) b.scrollTop = 0;
+};
+ACT.tour = () => { closePop(); tourOpen(0); };
 
 /* ================= My settings ================= */
 function viewMe() {
@@ -5529,9 +5907,11 @@ function viewMe() {
   const row = (t, dsc, ctl) => `<div class="me-row"><div><div class="me-t">${t}</div><div class="me-d">${dsc}</div></div><div class="me-c">${ctl}</div></div>`;
   const R = festRanges(y), fd = x => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const real = festWindow(new Date()), locked = festLocked();
-  const fRows = ['easter', 'summer', 'halloween', 'christmas'].map(id => {
-    const r = R[id], on = !!real && real.id === id;
-    return `<tr class="${on ? 'now' : ''}"><td>${FEST[id].icon} ${esc(FEST[id].name)}</td><td>${fd(r[0])} to ${fd(r[1])}${id === 'christmas' ? '. A countdown runs until the 25th' : id === 'summer' ? '. The longest day is in the middle' : ''}${on ? ' (on now)' : ''}</td></tr>`;
+  const today0 = dayOnly(new Date()), fNote = { halloween: '. The day itself and the 2 working days before', bonfire: '. The day itself and the 2 working days before', christmas: '. Snow from week 1, settled snow and deer in week 2, Santa and the tree in week 3', newyear: '. Fireworks and champagne', pancake: '. Shrove Tuesday only', summer: '. The longest day is in the middle', easter: '' };
+  const nextR = id => { let r = R[id]; if (r[1] < today0) r = festRanges(y + 1)[id]; return r; };
+  const fRows = ['easter', 'summer', 'halloween', 'bonfire', 'christmas', 'newyear', 'pancake'].map(id => ({ id, r: nextR(id) })).sort((a, b) => a.r[0] - b.r[0]).map(({ id, r }) => {
+    const on = !!real && real.id === id, yr = r[0].getFullYear() !== y ? ' ' + r[0].getFullYear() : '', one = r[0].getTime() === r[1].getTime();
+    return `<tr class="${on ? 'now' : ''}"><td>${FEST[id].icon} ${esc(FEST[id].name)}</td><td>${one ? fd(r[0]) : fd(r[0]) + ' to ' + fd(r[1])}${yr}${fNote[id] || ''}${on ? ' (on now)' : ''}</td></tr>`;
   }).join('');
   let fDesc, fCtl;
   if (locked) { fDesc = 'The admin team has switched festive modes off for everyone, so BOARD stays plain until they switch them back on.'; fCtl = tog('fest', false, true); }
@@ -5545,8 +5925,9 @@ function viewMe() {
     <div class="panel pad"><div class="lbl" style="margin-bottom:6px">Look and feel</div>
       ${row('Theme', 'Light, dark, or follow your device.', seg('metheme', tp, [['light', 'Light', 'ti-sun'], ['dark', 'Dark', 'ti-moon'], ['auto', 'Match my device', 'ti-device-desktop']]))}
       ${row('Festive modes', fDesc, fCtl)}
-      <div class="me-d" style="margin-top:6px">What shows when, this year. It is the same for everyone on the same day. You can switch it off while one is showing, but not pick between them.</div>
+      <div class="me-d" style="margin-top:6px">What shows when, next up first. It is the same for everyone on the same day. You can switch it off while one is showing, but not pick between them.</div>
       <table class="me-fest"><tbody>${fRows}</tbody></table></div>
+    ${rfxPanel()}
     ${saCard}
     <div class="panel pad"><div class="lbl" style="margin-bottom:6px">When BOARD opens</div>
       ${row('Start page', 'The page you land on when you sign in or open BOARD without a link to a particular page.', `<select class="sel" data-chg="mepref" data-k="start">${startOpts}</select>`)}</div>
@@ -5554,9 +5935,10 @@ function viewMe() {
       ${row('Passcode', 'At least 12 characters. A few words strung together works well.', '<button class="btn btn-ghost" data-act="mypass"><i class="ti ti-key"></i>Change passcode</button>')}
       ${row('Sign out', 'Signs you out of BOARD on this browser.', '<button class="btn btn-ghost" data-act="signout"><i class="ti ti-logout"></i>Sign out</button>')}</div>
     <div class="panel pad"><div class="lbl" style="margin-bottom:6px">Help</div>
+      ${row('Welcome tour', 'A quick look round BOARD, and a thank you to everyone who helped build it.', '<button class="btn btn-ghost" data-act="tour"><i class="ti ti-map-2"></i>Take the tour</button>')}
       ${row('Release notes', 'What changed in this version.', '<button class="btn btn-ghost" data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button>')}
       ${row('Feedback', 'Something broken, annoying or missing? Tell us.', '<button class="btn btn-ghost" data-act="feedback"><i class="ti ti-message-circle"></i>Send feedback</button>')}
-      ${row('Reset my settings', 'Puts the theme, start page and festive choices back to how they came. Nothing about projects changes.', '<button class="btn btn-ghost" data-act="mereset"><i class="ti ti-restore"></i>Reset</button>')}
+      ${row('Reset my settings', 'Puts the theme, start page, Reduce effects and festive choices back to how they came. Nothing about projects changes.', '<button class="btn btn-ghost" data-act="mereset"><i class="ti ti-restore"></i>Reset</button>')}
       <div class="me-d" style="margin-top:10px">These settings are saved in this browser only. Another browser or device starts with the defaults. BOARD ${esc(APP_VERSION)}${pgTag()}</div></div>
   </div>`;
 }
@@ -5570,8 +5952,8 @@ INP.mepref = el => {
 INP.mefest = el => { if (!festPreviewKey() && !(S.me && S.me.rank >= 3)) return; if (el.value) sstore.set('fest_preview', el.value); else sstore.del('fest_preview'); applyFest(); renderView(); };
 ACT.mereset = async () => {
   if (!await confirmBox('Put your theme, start page and festive choices back to the defaults? This only affects this browser.', 'Reset', false, 'Reset my settings')) return;
-  store.del(prefKey()); store.del('board_theme'); sstore.del('fest_hide'); sstore.del('fest_preview');
-  applyTheme(false); applyFest(); renderView(); toast('Settings reset');
+  store.del(prefKey()); store.del('board_theme'); store.del('board_rfx'); sstore.del('fest_hide'); sstore.del('fest_preview');
+  applyTheme(false); applyRfx(); festChipPaint(); renderView(); toast('Settings reset');
 };
 
 /* ================= the festive lock (super admin, Settings > System) ================= */
