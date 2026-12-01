@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light dark">
-<script>try{var ns=localStorage.getItem("board_ns@"+location.pathname)||"";if(localStorage.getItem(ns+"board_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').setAttribute("content","#151518");}}catch(e){}</script>
+<script>try{var ns=localStorage.getItem("board_ns@"+location.pathname)||"";var tp=localStorage.getItem(ns+"board_theme");if(tp==="dark"||(tp==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').setAttribute("content","#151518");}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BOARD">
@@ -1237,6 +1237,45 @@ button.cv-tiny:hover { color: var(--stp); }
   .cv-pop { left: 12px; right: 12px; width: auto; }
 }
 
+
+/* ---------------- 1.8.0: headshots, My settings, festive modes, calm mode ---------------- */
+.av.has-ph { color: transparent; background-size: cover; background-position: center 20%; background-repeat: no-repeat; }
+html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+html[data-calm] .confetti, html[data-calm] #festCv { display: none !important; }
+.userchip[data-act] { cursor: pointer; }
+.userchip[data-act]:hover { background: var(--color-background-secondary); }
+.me-wrap { max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
+.me-hd { display: flex; align-items: center; gap: 16px; }
+.me-hd .av { --s: 60px; }
+.me-hd .nm { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.me-hd .sb { color: var(--color-text-secondary); font-size: 12.5px; margin-top: 2px; }
+.me-hd .ph-note { color: var(--color-text-secondary); font-size: 12px; margin-top: 6px; max-width: 460px; }
+.me-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; border-top: 0.5px solid var(--color-border-tertiary); }
+.me-row:first-of-type { border-top: 0; padding-top: 4px; }
+.me-row .me-t { font-weight: 700; font-size: 13px; }
+.me-row .me-d { color: var(--color-text-secondary); font-size: 12px; max-width: 430px; margin-top: 2px; line-height: 1.5; }
+.me-row .me-c { flex: none; }
+.me-fest { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+.me-fest td { padding: 5px 8px 5px 0; border-top: 0.5px solid var(--color-border-tertiary); vertical-align: top; }
+.me-fest td:first-child { white-space: nowrap; font-weight: 600; }
+.me-fest tr.now td { color: var(--stp); font-weight: 700; }
+@media (max-width: 560px) { .me-row { flex-direction: column; align-items: flex-start; gap: 8px; } .me-hd .av { --s: 48px; } }
+.fest-badge { position: fixed; right: 16px; bottom: calc(16px + var(--safe-b)); z-index: 36; display: flex; align-items: center; border-radius: 999px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); box-shadow: 0 4px 18px rgba(0,0,0,.16); overflow: hidden; }
+.fest-badge::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(var(--fa), var(--fb)); }
+.fest-badge .fb-main { border: 0; background: transparent; display: flex; gap: 8px; align-items: center; padding: 8px 6px 8px 17px; font: inherit; font-weight: 700; font-size: 12px; color: var(--color-text-primary); cursor: pointer; }
+.fest-badge .fb-ic { font-size: 16px; line-height: 1; }
+.fest-badge .fb-x { border: 0; background: transparent; color: var(--color-text-secondary); padding: 8px 11px 8px 4px; cursor: pointer; font-size: 12px; }
+.fest-badge .fb-x:hover { color: var(--color-text-primary); }
+html[data-env="playground"] .fest-badge { bottom: calc(96px + var(--safe-b)); }   /* clear of the Playground corner ribbon */
+@media (max-width: 860px) { .fest-badge, html[data-env="playground"] .fest-badge { right: 12px; bottom: calc(76px + var(--safe-b)); } html[data-env="playground"] .fest-badge { right: auto; left: 12px; } }
+html[data-fest] .topbar { background-image: linear-gradient(90deg, var(--fa), var(--fb), var(--fa)); background-size: 100% 3px; background-repeat: no-repeat; background-position: top; }
+#festCv { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
+/* 1.8.1 */
+.fest-badge .fb-pv { font-size: 9.5px; letter-spacing: .08em; color: var(--stp); }
+.me-state { font-size: 12px; font-weight: 700; margin-right: 8px; }
+.me-state.off { color: var(--color-text-danger, #D03F4B); }
+.me-state.on { color: var(--color-text-secondary); }
+input.toggle:disabled { opacity: .45; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -1252,12 +1291,12 @@ button.cv-tiny:hover { color: var(--stp); }
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '1.7.4';
+const APP_VERSION = '1.8.1';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.0.0';
 const NEED_VER = '1.7.4';   /* the backend must be at least this version */
-const MIN_SCHEMA = 18;   /* the backend must report at least this, or BOARD warns that changes may not save */
+const MIN_SCHEMA = 20;   /* the backend must report at least this, or BOARD warns that changes may not save */
 const LOVE = 'Built with love by Mr Flollop for the Sunday Treat team \u{1F9E1}';
 const SLOGAN = 'If it’s not on the board, it doesn’t exist.';
 /* Sunday Treat logo files, kept in the repo next to index.html. If a file will not load, BOARD tries once more, then shows a text wordmark. */
@@ -1444,7 +1483,8 @@ const activePeople = () => S.people.filter(p => p.active !== false).sort(byName)
 function av(id, size = '') {
   const p = personById(id);
   if (!p) return `<span class="av av-empty ${size}" title="Unknown">?</span>`;
-  return `<span class="av ${size}" style="background:${deptColour(p.department)}" title="${esc(p.name)}">${esc(p.initials)}</span>`;
+  const ph = S.photos && S.photos[id] ? ' has-ph ' + phCls(id) : '';
+  return `<span class="av ${size}${ph}" data-pid="${esc(id)}" style="background-color:${deptColour(p.department)}" title="${esc(p.name)}">${esc(p.initials)}</span>`;
 }
 function avStack(ids, size = 'av-sm', max = 4) {
   ids = uniq(ids.filter(Boolean)); if (!ids.length) return '';
@@ -1525,7 +1565,6 @@ const isAdmin = () => !S.readonly && S.me && S.me.rank >= 2;
 const isSuper = () => !S.readonly && !!S.me && S.me.rank >= 3;
 const canDelete = () => isAdmin();
 const seesMoney = () => !S.readonly && !!S.me && S.me.rank >= 1;
-const isViewer = () => !S.readonly && !!S.me && S.me.rank < 1;
 const isOutStage = s => /out[\s-]?proc|closeout|handover/i.test(s || '');
 const isCoreStage = s => /out[\s-]?proc/i.test(s || '') || isPreStage(s);
 const closeoutStages = () => { const o = S.cfg.stages.filter(isOutStage); return o.length ? o : S.cfg.stages.slice(-1); };
@@ -1539,7 +1578,6 @@ const isDark = () => document.documentElement.getAttribute('data-theme') === 'da
 const themeBtn = () => (isDark() ? '<i class="ti ti-sun"></i>Light mode' : '<i class="ti ti-moon"></i>Dark mode');
 function applyTheme(dark) {
   if (dark) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
-  store.set('board_theme', dark ? 'dark' : 'light');
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#151518' : '#FFFFFF');
   $$('.brand-logo img[data-auto]').forEach(i => { const f = dark ? LOGO_LIGHT : LOGO_DARK; i.dataset.f = f; i.dataset.r = ''; i.src = f + '?v=' + APP_VERSION; });
   $$('[data-act="theme"]').forEach(b => { b.innerHTML = themeBtn(); });
@@ -1637,7 +1675,7 @@ const FLOPPY = ['\u{1F4BE}'];
 /* 1.2.0: for a failed pitch or a cancelled project */
 const SAD = ['\u{1F622}', '\u{1F62D}', '\u{1F61E}', '\u{1F494}', '\u{1F940}', '\u{1F327}\u{FE0F}', '\u{2601}\u{FE0F}', '\u{1F63F}', '\u{1F342}', '\u{1FAE0}', '\u{1F614}', '\u{2614}'];
 function celebrate(set = PARTY, mood) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (calmOn()) return;
   const box = document.createElement('div'); box.className = 'confetti' + (mood ? ' ' + mood : ''); box.setAttribute('aria-hidden', 'true');
   const n = Math.round((innerWidth < 600 ? 45 : 90) * (mood === 'sad' ? 1.6 : 1));
   let html = '';
@@ -1674,7 +1712,7 @@ function hyperspace(host, opts) {
       ctx.beginPath(); ctx.moveTo(cx + cos * r0, cy + sin * r0); ctx.lineTo(cx + cos * r1, cy + sin * r1); ctx.stroke();
     }
   };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(0, 0, true); return; }
+  if (calmOn()) { draw(0, 0, true); return; }
   const t0 = performance.now(); let last = t0;
   const onResize = () => { if (cv.isConnected) size(); else removeEventListener('resize', onResize); };
   addEventListener('resize', onResize);
@@ -1724,7 +1762,7 @@ function initEnv() {
   try { if (NS) localStorage.setItem('board_ns@' + location.pathname, NS); else localStorage.removeItem('board_ns@' + location.pathname); } catch (e) {}
   S.ui = Object.assign({ widths: {}, sort: {}, collapsed: {} }, jparse(store.get('board_ui'), {}));
   ['board_fx', 'board_ep', 'board_lock'].forEach(k => store.del(k));
-  const dark = store.get('board_theme') === 'dark';
+  const dark = wantDark();
   if (dark !== isDark()) applyTheme(dark);   /* the head script may have guessed from another environment's key on a very first visit */
   applyEnv();
 }
@@ -1839,7 +1877,6 @@ function blockedEditToast() {
   if (Date.now() - blockedAt < 4000) return; blockedAt = Date.now();
   const li = lockInfo();
   if (li) toast(`BOARD is locked for an update until ${hhmm(li.until)}, so that change was not saved.`, 'err');
-  else if (isViewer()) toast('You have view-only access, so that change was not saved.', 'err');
   else toast('That change was not saved.', 'err');
 }
 
@@ -1850,7 +1887,11 @@ function applyBootstrap(d) {
   applyLabels(S.cfg);
   S.projects = cleanList(d.projects, 'project').map(cleanProject); S.version = d.version; S.canvasOk = !!d.canvas_ok;
   if (d.readonly_key !== undefined) S.adminKey = d.readonly_key;
+  S.photosOn = !!d.photos_ok;
+  if (S._festReady) { try { applyFest(); } catch (e) {} }
+  if (!S.photosOn && Object.keys(S.photos).length) { S.photos = {}; S.phV = {}; phPaint(); phApply(); }
   if (S.clients) refreshClients();
+  setTimeout(() => loadHeadshots(), 0);
   S.health0 = { schema: Number(d.schema_version || 0), ok: d.schema_ok !== false && Number(d.schema_version || 0) >= MIN_SCHEMA, server: d.server_version || 'unknown', problems: (d.schema && d.schema.problems) || [] };
   renderHealthBar();
 }
@@ -1932,12 +1973,12 @@ const NAV = [
   { id: 'archive', label: 'Archive', icon: 'ti-archive', team: 1, group: 'Projects' },
   { id: 'timeline', label: 'Edit capacity', icon: 'ti-calendar-stats', group: 'Tools' },
   { id: 'pods', label: 'Pod capacity', icon: 'ti-users-group', group: 'Tools', team: 1, beta: 1 },
-  { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers (viewers) never see it, and the backend refuses them too. */
+  { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers have no login, so they never see it. */
   { id: 'finance', label: 'Finance', icon: 'ti-coin-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
   { id: 'settings', label: 'Settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
-const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Finance', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', settings: 'Settings', board: 'Live projects' };
+const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Finance', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', settings: 'Settings', board: 'Live projects', me: 'My settings' };
 const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span><span class="brand-beta">BETA</span></span>`;
 const brandRow = light => `<span class="brand-row">${logoHTML(light)}${brandName()}</span>`;
 const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney());
@@ -1957,15 +1998,15 @@ function renderShell() {
         <button class="nav-item" data-act="theme">${themeBtn()}</button>
         <button class="nav-item" data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button>
         <button class="nav-item" data-act="feedback"><i class="ti ti-message-circle"></i>Feedback</button>
-        <div class="userchip">${av(S.me.id, 'av-lg')}<div><div class="nm">${esc(S.me.name)}</div><div class="rl">${esc(S.me.access)}</div></div>
-          <button class="icon-btn" style="margin-left:auto" data-act="mypass" title="Change my passcode"><i class="ti ti-key"></i></button>
+        <div class="userchip" data-act="go" data-v="me" data-nav="me" title="My settings">${av(S.me.id, 'av-lg')}<div><div class="nm">${esc(S.me.name)}</div><div class="rl">${esc(accessLabel(S.me.access))}</div></div>
+          <button class="icon-btn" style="margin-left:auto" data-act="go" data-v="me" title="My settings"><i class="ti ti-settings"></i></button>
           <button class="icon-btn" data-act="signout" title="Sign out"><i class="ti ti-logout"></i></button></div>
         <div class="ver">v${APP_VERSION}${pgTag()}</div>
         <div class="tagline tagline-i">${LOVE}</div>
       </div>
     </nav>
     <div class="main">
-      <div class="topbar">${logoHTML()}${brandName()}<h1 class="page-title" id="pageTitle"></h1>${isViewer() ? '<span class="pill pill-ro">View only</span>' : ''}<span class="spacer"></span><span class="sync" id="sync"></span></div>
+      <div class="topbar">${logoHTML()}${brandName()}<h1 class="page-title" id="pageTitle"></h1><span class="spacer"></span><span class="sync" id="sync"></span></div>
       <div class="healthbar" id="healthbar" hidden></div>
       <div class="lockbar" id="lockbar" hidden></div>
       <div class="content-wrap"><div class="content" id="content"></div></div>
@@ -2075,7 +2116,7 @@ const FIXED = { codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archiv
 function renderView() {
   const c = $('#content'); if (!c) return;
   const old = $('#vb'), sx = old ? old.scrollLeft : c.scrollLeft, sy = old ? old.scrollTop : c.scrollTop, same = S._lastView === S.view; S._lastView = S.view;
-  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, settings: viewSettings, board: viewPipeline }[S.view];
+  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
   c.className = 'content' + (FIXED[S.view] ? ' fixed' : '');
   c.innerHTML = fn ? fn() : '';
   musicSync();
@@ -2144,16 +2185,16 @@ function enhanceSearch() {
 })();
 ACT.signout = () => signOut();
 ACT.reload = () => hardReload();
-ACT.theme = () => { closePop(); applyTheme(!isDark()); };
+ACT.theme = () => { closePop(); setThemePref(isDark() ? 'light' : 'dark'); };
 ACT.more = el => {
   const items = NAV.filter(n => (seesMoney() ? ['timeline', 'pods', 'budgets', 'archive', 'codes', 'settings'] : []).includes(n.id) && navOk(n));
   openPop(el, items.map(n => `<button data-act="go" data-v="${n.id}"><i class="ti ${n.icon}"></i>${n.label}${n.beta ? ' (beta)' : ''}</button>`).join('') +
-    `<div class="sep"></div><button data-act="theme">${themeBtn()}</button><button data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button><button data-act="feedback"><i class="ti ti-message-circle"></i>Feedback</button><button data-act="mypass"><i class="ti ti-key"></i>Change my passcode</button><button data-act="signout"><i class="ti ti-logout"></i>Sign out</button><div class="sep"></div><div class="tagline tagline-i" style="padding:6px 10px">${LOVE}</div>`);
+    `<div class="sep"></div><button data-act="theme">${themeBtn()}</button><button data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button><button data-act="feedback"><i class="ti ti-message-circle"></i>Feedback</button><button data-act="go" data-v="me"><i class="ti ti-settings"></i>My settings</button><button data-act="signout"><i class="ti ti-logout"></i>Sign out</button><div class="sep"></div><div class="tagline tagline-i" style="padding:6px 10px">${LOVE}</div>`);
 };
 
 /* ---------------- auth ---------------- */
-function onAuthLost() { if (!S.token) return; S.token = null; S.me = null; tokenDel(); closeModal(true); showLogin('You have been signed out. Your sign-in expired or was reset, so nothing was lost. Sign in again to carry on.', 'notice'); }
-function signOut() { musicStop(true); S.token = null; S.me = null; tokenDel(); S._tlScrolled = false; seeded = false; S.wt = { on: false, ids: [], i: 0 }; closeDrawer(true); showLogin('You have signed out.', 'info'); }
+function onAuthLost() { if (!S.token) return; S.token = null; S.me = null; tokenDel(); try { applyFest(); } catch (e) {} closeModal(true); showLogin('You have been signed out. Your sign-in expired or was reset, so nothing was lost. Sign in again to carry on.', 'notice'); }
+function signOut() { musicStop(true); S.token = null; S.me = null; tokenDel(); S._tlScrolled = false; seeded = false; S.wt = { on: false, ids: [], i: 0 }; closeDrawer(true); try { applyFest(); applyCalm(); } catch (e) {} showLogin('You have signed out.', 'info'); }
 
 async function showLogin(msg, kind) {
   closeModal(); closePop();
@@ -2199,9 +2240,12 @@ async function fetchLogin(user, pass) {
 
 async function loadApp() {
   $('#app').innerHTML = `<div class="skeleton">${brandRow()}<div>Loading</div></div>`;
+  phRestore();
   const d = await api('bootstrap'); applyBootstrap(d); store.del('board_upd_reloads');
+  applyCalm();
   renderShell();
-  if (!location.hash || location.hash === '#') location.hash = '#/pipeline';
+  applyFest(); S._festReady = true;
+  if (!location.hash || location.hash === '#') location.hash = '#/' + startView();
   route();
   seedDefaults();
   if (!welcome()) whatsNew();
@@ -2263,6 +2307,17 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['1.8.1', [
+    ['ti-sun', 'Solstices', 'BOARD now marks the longest day (summer solstice) and the shortest day (winter solstice), alongside Valentine\u2019s Day, Easter, Halloween (from 26 October) and Christmas.', ['Oli']],
+    ['ti-toggle-right', 'One switch, and it comes back', 'In My settings you can switch festive modes off while one is showing. It is one switch, not one per celebration, and it switches itself back on when the next one starts.', ['Oli']],
+    ['ti-lock', 'Admin lock for festive modes', 'Super admins can switch festive modes off for everyone from Settings, System, and can road test any mode from My settings.', ['Oli']]
+  ]],
+  ['1.8.0', [
+    ['ti-settings', 'My settings', 'A page of your own. Click your name, bottom left. Change your passcode, pick light, dark or match your device, choose the page BOARD opens on, and calm the animations. Saved in this browser.', ['Oli']],
+    ['ti-camera', 'Real headshots', 'People now show their photo instead of initials, taken from the Team photos folder in Drive. Name each file with the person\u2019s full name, for example Liza Sinkevich.jpg. Anyone without a photo keeps their initials.', ['Liza']],
+    ['ti-gift', 'Festive modes', 'BOARD dresses up for Christmas (with a countdown), Halloween, Easter and Valentine\u2019s Day, then goes back to normal. My settings shows what appears when, and has an off switch.', ['Oli']],
+    ['ti-user-off', 'Freelancers no longer sign in', 'Freelancers stay on BOARD as people, so they can be on projects and in Edit capacity, but they have no login. Old freelancer sign-ins stop working.', ['Oli']]
+  ]],
   ['1.7.4', [
     ['ti-layout-list', 'Project canvas, tidied up', 'Tendering is gone and Client services is regrouped, with contacts and a shared deliverables list. Every question can be Yes, No or Outstanding, anything unanswered shows Missing, text boxes take bold and italic, and each line holds as many notes as you need. Building a canvas now shows each part being made, and the busy stages open faster.', ['Oli']]
   ]],
@@ -2470,6 +2525,7 @@ async function boot() {
   const q = new URLSearchParams(location.search);
   if (q.get('view') === 'live' && q.get('k')) { return startReadonly(q.get('k')); }
   if (q.get('v')) { q.delete('v'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) {} }
+  if (isPG() && q.get('fest')) sstore.set('fest_preview', q.get('fest'));   /* 1.8.0: preview a festive mode from a link. Playground only. */
   checkForNewPage(true);
   S.token = tokenGet();
   if (S.token && API) {
@@ -2965,7 +3021,7 @@ INP['f-status'] = el => { S.f.status = el.value; rerenderBody(); };
 ACT.open = el => {
   if (S.dragging || S._noOpen || (el.tagName === 'INPUT' && !el.readOnly)) return;
   /* 1.7.0: a project's title opens its canvas (editors and above). The side-panel icon and every other click still open the details drawer. */
-  if (el.dataset.canvas && canEditBase() && !isViewer()) { openCanvas(el.dataset.id); return; }
+  if (el.dataset.canvas && canEditBase()) { openCanvas(el.dataset.id); return; }
   openDrawer(el.dataset.id, el.dataset.from);
 };
 
@@ -3805,7 +3861,7 @@ function cvFetch(id) {
 let cvHoverT = 0;
 document.addEventListener('mouseover', e => {
   const t = e.target && e.target.closest ? e.target.closest('[data-canvas]') : null; if (!t || !t.dataset.id) return;
-  if (!S.canvasOk || !canEditBase() || isViewer() || document.hidden || Object.keys(cvFly).length) return;
+  if (!S.canvasOk || !canEditBase() || document.hidden || Object.keys(cvFly).length) return;
   const id = t.dataset.id, hit = cvCache[id];
   if (hit && Date.now() - hit.at < 60000) return;
   clearTimeout(cvHoverT);
@@ -4963,7 +5019,7 @@ async function loadHealth() { try { S.health = await api('health'); } catch (e) 
 
 /* ---- people ---- */
 const ACCESS = ['viewer', 'editor', 'admin', 'superadmin'];
-const ACCESS_HELP = 'Viewer: sees the board without money, notes or out processing (freelancers). Editor: edits projects. Admin: also Settings, people and departments, and deleting whole projects. Super admin: everything an admin can do, plus managing other admins and super admins.';
+const ACCESS_HELP = 'No login: freelancers. They stay on BOARD as people, so they can be on projects and in Edit capacity, but they cannot sign in. Editor: edits projects. Admin: also Settings, people and departments, and deleting whole projects. Super admin: everything an admin can do, plus managing other admins and super admins.';
 /* 1.2.2: three sections, Internal, Freelance (anyone in the Freelance department) and Alumni (no longer active), each A to Z */
 const isFreelance = p => /freelanc/i.test((deptById(p.department) || {}).name || '');
 const ppHead = h => `<tr class="pp-head"><td colspan="8"><span class="lbl">${esc(h.head)}</span><span class="pp-count">${h.n}</span><span class="muted" style="margin-left:10px;font-size:12px">${esc(h.sub)}</span></td></tr>`;
@@ -4985,8 +5041,8 @@ function setPeople() {
       <td><input class="inp" style="min-width:160px" value="${esc(p.name)}" data-chg="pp" data-id="${p.id}" data-k="name" ${d}></td>
       <td><input class="inp" style="width:64px;text-transform:uppercase" maxlength="3" value="${esc(p.initials)}" data-chg="pp" data-id="${p.id}" data-k="initials" ${d}></td>
       <td><select class="sel" data-chg="pp" data-id="${p.id}" data-k="department" ${d}>${S.depts.map(x => `<option value="${x.id}"${x.id === p.department ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></td>
-      <td><select class="sel" data-chg="pp" data-id="${p.id}" data-k="access" ${d || (self && !superMe ? 'disabled' : '')}>${ACCESS.filter(a => a !== 'superadmin' || superMe || p.access === 'superadmin').map(a => `<option${a === p.access ? ' selected' : ''}>${a}</option>`).join('')}</select></td>
-      <td><button class="btn btn-ghost btn-sm" data-act="ppass" data-id="${p.id}" ${d}>${p.has_passcode ? 'Change' : 'Set'}</button> <span class="muted" style="font-size:11px">${p.has_passcode ? 'set' : 'none'}</span></td>
+      <td><select class="sel" data-chg="pp" data-id="${p.id}" data-k="access" ${d || (self && !superMe ? 'disabled' : '')}>${ACCESS.filter(a => a !== 'superadmin' || superMe || p.access === 'superadmin').map(a => `<option value="${a}"${a === p.access ? ' selected' : ''}>${accessLabel(a)}</option>`).join('')}</select></td>
+      <td>${p.access === 'viewer' ? '<span class="muted" style="font-size:12px">No login</span>' : `<button class="btn btn-ghost btn-sm" data-act="ppass" data-id="${p.id}" ${d}>${p.has_passcode ? 'Change' : 'Set'}</button> <span class="muted" style="font-size:11px">${p.has_passcode ? 'set' : 'none'}</span>`}</td>
       <td><input type="checkbox" class="toggle" data-chg="pp" data-id="${p.id}" data-k="active" ${p.active !== false ? 'checked' : ''} ${d || (self ? 'disabled' : '')}></td>
       <td>${!self && !locked ? `<button class="icon-btn" data-act="ppdel" data-id="${p.id}" title="Delete"><i class="ti ti-trash"></i></button>` : ''}</td></tr>`; }).join('')}
   </tbody></table></div>`;
@@ -5019,20 +5075,23 @@ ACT.ppass = el => {
 ACT.ppadd = () => {
   const superMe = S.me.rank >= 3, fl = S.depts.find(d => /freelanc/i.test(d.name));
   const m = openModal(`<h3>Add person</h3>
-    <div class="field"><span class="lbl">Full name (this is what they sign in with)</span><input class="inp" id="paName" maxlength="80"></div>
+    <div class="field"><span class="lbl">Full name (this is what they sign in with, and what their headshot file is called)</span><input class="inp" id="paName" maxlength="80"></div>
     <div class="grid2"><div class="field"><span class="lbl">Initials</span><input class="inp" id="paIni" maxlength="3" style="text-transform:uppercase"></div>
     <div class="field"><span class="lbl">Department</span><select class="sel" id="paDept">${S.depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div></div>
-    ${fl ? `<div class="muted" style="font-size:12px">Choose <b>${esc(fl.name)}</b> for freelancers, with Viewer access. They show up in Edit capacity alongside Post.</div>` : ''}
-    <div class="field"><span class="lbl">Access</span><select class="sel" id="paAcc">${ACCESS.filter(a => a !== 'superadmin' || superMe).map(a => `<option${a === 'viewer' ? ' selected' : ''}>${a}</option>`).join('')}</select></div>
-    <div class="field"><span class="lbl">Passcode (12+ characters). Without one they cannot sign in yet</span><div class="pass-row"><input class="inp" id="paPass" autocomplete="off" spellcheck="false"><button class="btn btn-ghost btn-sm" id="paGen" type="button"><i class="ti ti-dice-5"></i>Generate</button><button class="btn btn-ghost btn-sm" id="paCopy" type="button" title="Copy the passcode"><i class="ti ti-copy"></i>Copy</button></div></div>
+    ${fl ? `<div class="muted" style="font-size:12px">Choose <b>${esc(fl.name)}</b> for freelancers, with No login access. They show up in Edit capacity alongside Post, but they cannot sign in to BOARD.</div>` : ''}
+    <div class="field"><span class="lbl">Access</span><select class="sel" id="paAcc">${ACCESS.filter(a => a !== 'superadmin' || superMe).map(a => `<option value="${a}"${a === 'editor' ? ' selected' : ''}>${accessLabel(a)}</option>`).join('')}</select></div>
+    <div class="field" id="paPassF"><span class="lbl">Passcode (12+ characters). Without one they cannot sign in yet</span><div class="pass-row"><input class="inp" id="paPass" autocomplete="off" spellcheck="false"><button class="btn btn-ghost btn-sm" id="paGen" type="button"><i class="ti ti-dice-5"></i>Generate</button><button class="btn btn-ghost btn-sm" id="paCopy" type="button" title="Copy the passcode"><i class="ti ti-copy"></i>Copy</button></div></div>
     <div class="actions"><button class="btn btn-plain" data-act="closemodal">Cancel</button><button class="btn btn-primary" id="paGo">Add</button></div>`);
+  const paSync = () => { $('#paPassF', m).style.display = $('#paAcc', m).value === 'viewer' ? 'none' : ''; };
+  $('#paAcc', m).onchange = paSync;
+  $('#paDept', m).onchange = () => { const dd = deptById($('#paDept', m).value); if (dd && /freelanc/i.test(dd.name)) { $('#paAcc', m).value = 'viewer'; paSync(); } };
   $('#paGen', m).onclick = () => passSpin($('#paPass', m));
   $('#paCopy', m).onclick = () => { const v = $('#paPass', m).value; if (v) copyText(v, 'Passcode copied'); };
   $('#paGo', m).onclick = async () => {
     if (S._addingPerson || $('#paPass', m)._spin) return;
     const name = $('#paName', m).value.trim(); if (!name) { $('#paName', m).focus(); return; }
     const person = { name, initials: $('#paIni', m).value, department: $('#paDept', m).value, access: $('#paAcc', m).value };
-    if ($('#paPass', m).value) { if ($('#paPass', m).value.length < 12) { toast('Passcodes need at least 12 characters', 'err'); return; } person.passcode = $('#paPass', m).value; }
+    if (person.access !== 'viewer' && $('#paPass', m).value) { if ($('#paPass', m).value.length < 12) { toast('Passcodes need at least 12 characters', 'err'); return; } person.passcode = $('#paPass', m).value; }
     /* 1.1.0: lock the button, show who is being added, then highlight the new row */
     S._addingPerson = true; modalLock = true;
     const col = fixDept((deptById(person.department) || {}).colour || '#6F7787');
@@ -5167,6 +5226,7 @@ function setSystem() {
       <div class="row wrap"><button class="btn ${li ? 'btn-ghost' : 'btn-primary'}" data-act="updlock"><i class="ti ${li ? 'ti-lock-open' : 'ti-lock'}"></i>${li ? 'Unlock now' : `Lock BOARD for ${LOCK_MIN} minutes`}</button>${li ? `<span class="muted">Locked${li.by ? ' by ' + esc(li.by) : ''} until ${hhmm(li.until)} (<span id="lockT1">${mmss(li.until - nowMs())}</span> left)</span>` : ''}</div></div>` : '';
   return `<div style="max-width:720px;display:flex;flex-direction:column;gap:16px">
     ${lockPanel}
+    ${festLockPanel()}
     <div class="panel pad"><div class="lbl" style="margin-bottom:10px">Build</div><div class="kv">
       <span class="muted">Front end</span><span>BOARD ${APP_VERSION}</span>
       <span class="muted">Backend</span><span>${h ? esc(h.server_version || h.error || '') : 'Checking'}</span>
@@ -5203,7 +5263,7 @@ ACT.rorotate = async () => {
 function passSpin(inp, done) {
   if (!inp || inp._spin) return;
   const fin = makePass(), w = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.value = fin; if (done) done(fin); return; }
+  if (calmOn()) { inp.value = fin; if (done) done(fin); return; }
   let i = 0; inp._spin = true; inp.classList.remove('gen-done'); inp.classList.add('gen');
   const t = setInterval(() => {
     i++; const fixed = Math.min(fin.length, Math.floor(i / 2));
@@ -5260,6 +5320,289 @@ async function startReadonly(key) {
     route();
   } catch (e) { $('#content').innerHTML = `<div class="empty"><i class="ti ti-lock"></i>${esc(e.message || 'This link is not valid')}</div>`; }
 }
+
+/* ================================================================
+   1.8.0: my settings, headshots, festive modes, calm mode
+   ================================================================ */
+
+/* ---- per-person preferences, kept in this browser only. Theme is global (the sign-in page needs it before anyone is known). ---- */
+const prefKey = () => 'board_prefs_' + (S.me && S.me.id ? S.me.id : '');
+const prefs = () => jparse(store.get(prefKey()), {});
+function prefSet(k, v) {
+  if (!S.me || !S.me.id) return;
+  const p = prefs(); if (v == null || v === '') delete p[k]; else p[k] = String(v);
+  if (Object.keys(p).length) store.set(prefKey(), JSON.stringify(p)); else store.del(prefKey());
+}
+const ACCESS_LABEL = { viewer: 'No login (freelancer)', editor: 'Editor', admin: 'Admin', superadmin: 'Super admin' };
+const accessLabel = a => ACCESS_LABEL[a] || a;
+
+/* ---- theme: light, dark or match the device ---- */
+const themePref = () => { const v = store.get('board_theme'); return v === 'dark' || v === 'auto' ? v : 'light'; };
+const wantDark = () => { const p = themePref(); return p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); };
+function setThemePref(p) { store.set('board_theme', p); applyTheme(wantDark()); if (S.view === 'me') renderView(); }
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themePref() === 'auto') applyTheme(wantDark()); }); } catch (e) {}
+
+/* ---- calm mode (reduce motion). Follows the device setting until the person chooses. ---- */
+const osCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calmOn = () => { const v = prefs().calm; return v === '1' || (v !== '0' && osCalm()); };
+function applyCalm() { document.documentElement.toggleAttribute('data-calm', calmOn()); }
+
+/* ---- start page ---- */
+const startView = () => { const v = prefs().start; const n = v && NAV.find(x => x.id === v); return n && navOk(n) ? v : 'pipeline'; };
+
+/* ================= headshots ================= */
+const PH_OK = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+Object.assign(S, { photos: {}, phV: {}, photosOn: false, _phAt: 0, _phBusy: false });
+const phCls = id => 'ph-' + String(id).replace(/[^\w-]/g, '');
+function phPaint() {
+  let st = document.getElementById('phStyle');
+  if (!st) { st = document.createElement('style'); st.id = 'phStyle'; document.head.appendChild(st); }
+  st.textContent = Object.keys(S.photos).filter(id => okId(id) && PH_OK.test(S.photos[id])).map(id => `.${phCls(id)}{background-image:url("${S.photos[id]}")}`).join('\n');
+}
+/* avatars already on screen get (or lose) their photo class, so nothing has to re-render */
+function phApply() {
+  $$('.av[data-pid]').forEach(el => {
+    const id = el.dataset.pid, has = !!S.photos[id];
+    el.className = el.className.replace(/\s*\b(has-ph|ph-[\w-]+)\b/g, '');
+    if (has) el.classList.add('has-ph', phCls(id));
+  });
+}
+function phStore() { try { const j = JSON.stringify({ p: S.photos, v: S.phV }); if (j.length < 3000000) sstore.set('board_ph', j); } catch (e) {} }
+function phRestore() {
+  const j = jparse(sstore.get('board_ph'), null); if (!j || !j.p) return;
+  Object.keys(j.p).forEach(id => { if (okId(id) && PH_OK.test(j.p[id])) { S.photos[id] = j.p[id]; S.phV[id] = j.v && j.v[id]; } });
+  phPaint();
+}
+async function loadHeadshots(force) {
+  if (!S.photosOn || !S.me || S.readonly || S._phBusy) return;
+  if (!force && Date.now() - S._phAt < 600000) return;
+  S._phBusy = true; S._phAt = Date.now();
+  try {
+    const idx = await api('headshots'), shots = idx.on ? (idx.shots || []).filter(s => okId(s.id) && personById(s.id)) : [];
+    const have = new Set(shots.map(s => s.id)); let changed = false;
+    Object.keys(S.photos).forEach(k => { if (!have.has(k)) { delete S.photos[k]; delete S.phV[k]; changed = true; } });
+    const want = shots.filter(s => !S.photos[s.id] || S.phV[s.id] !== s.v);
+    for (let i = 0; i < want.length; i += 8) {
+      const grp = want.slice(i, i + 8), r = await api('headshot_get', { ids: grp.map(s => s.id) }, 60000);
+      grp.forEach(s => { const u = r.photos && r.photos[s.id]; if (PH_OK.test(u || '')) { S.photos[s.id] = u; S.phV[s.id] = s.v; changed = true; } });
+      phPaint(); phApply();
+    }
+    if (changed) { phPaint(); phApply(); phStore(); if (S.view === 'me') softRender(); }
+  } catch (e) { /* no photos is fine: initials stay */ } finally { S._phBusy = false; }
+}
+
+/* ================= festive modes (1.8.1) ================= */
+const FEST = {
+  valentine: { name: "Valentine's Day", icon: '\u{1F496}', a: '#FF4D8D', b: '#C2185B', glyphs: ['♥︎', '♡︎'], col: ['#FF5C93', '#FF8FB8', '#E91E63'], dir: -1, n: 20, fam: 'valentine' },
+  easter: { name: 'Easter', icon: '\u{1F423}', a: '#F7C948', b: '#B28DFF', glyphs: ['✿︎', '❀︎'], col: ['#F7C948', '#C9A7FF', '#8FD3A5', '#FF9ECF'], dir: 1, n: 18, fam: 'easter' },
+  summer: { name: 'Summer solstice', icon: '☀️', a: '#FFB703', b: '#FB8500', glyphs: ['✦︎', '✧︎'], col: ['#FFC83D', '#FFE08A', '#FF9F1C'], dir: -1, n: 16, fam: 'summer' },
+  halloween: { name: 'Halloween', icon: '\u{1F383}', a: '#FF7A1A', b: '#7B3FE4', glyphs: ['\u{1F987}'], col: null, dir: 0, n: 8, fam: 'halloween' },
+  christmas: { name: 'Christmas', icon: '\u{1F384}', a: '#D6283E', b: '#1F8A5B', glyphs: ['❄︎', '❅︎', '❆︎'], col: ['#8EC5FF', '#B9DCFF', '#FFFFFF'], dir: 1, n: 30, fam: 'christmas' },
+  winter: { name: 'Winter solstice', icon: '\u{1F319}', a: '#6C7BFF', b: '#1E2A78', glyphs: ['✦︎', '✧︎', '⋆︎'], col: ['#C7D2FF', '#FFFFFF', '#A5B4FC'], dir: 1, n: 26, fam: 'winter' }   /* its own mode: an opt-out of Christmas does not cover it, so it comes on by itself */
+};
+const dayOnly = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const dayShift = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dayDiff = (a, b) => Math.round((dayOnly(a) - dayOnly(b)) / MS_DAY);
+/* the day of the solstice in London. Meeus, Astronomical Algorithms ch. 27 (mean time plus the periodic terms), good to a few minutes. */
+const SOL_TERMS = [[485, 324.96, 1934.136], [203, 337.23, 32964.467], [199, 342.08, 20.186], [182, 27.85, 445267.112], [156, 73.14, 45036.886], [136, 171.52, 22518.443], [77, 222.54, 65928.934], [74, 296.72, 3034.906], [70, 243.58, 9037.513], [58, 119.81, 33718.147], [52, 297.17, 150.678], [50, 21.02, 2281.226], [45, 247.54, 29929.562], [44, 325.15, 31555.956], [29, 60.93, 4443.417], [18, 155.12, 67555.328], [17, 288.79, 4562.452], [16, 198.04, 62894.029], [14, 199.76, 31436.921], [12, 95.39, 14577.848], [12, 287.11, 31931.756], [12, 320.81, 34777.259], [9, 227.73, 1222.114], [8, 15.45, 16859.074]];
+const solsticeAt = (y, winter) => {
+  const t = (y - 2000) / 1000, rad = Math.PI / 180;
+  let jde = winter ? 2451900.05952 + 365242.74049 * t - 0.06223 * t * t - 0.00823 * t ** 3 + 0.00032 * t ** 4 : 2451716.56767 + 365241.62603 * t + 0.00325 * t * t + 0.00888 * t ** 3 - 0.00030 * t ** 4;
+  const T = (jde - 2451545) / 36525, W = (35999.373 * T - 2.47) * rad, dl = 1 + 0.0334 * Math.cos(W) + 0.0007 * Math.cos(2 * W);
+  jde += 0.00001 * SOL_TERMS.reduce((s, [A, B, C]) => s + A * Math.cos((B + C * T) * rad), 0) / dl;
+  return new Date((jde - 2440587.5) * 86400000);
+};
+const solsticeDay = (y, winter) => {
+  const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(solsticeAt(y, winter)).forEach(x => { p[x.type] = +x.value; });
+  return new Date(p.year, p.month - 1, p.day);
+};
+/* what shows when. Each window is worked out from the calendar, so Easter and the solstices move by themselves. */
+function festRanges(y) {
+  const e = easterSunday(y), E = new Date(y, e.getUTCMonth(), e.getUTCDate()), ss = solsticeDay(y, false), ws = solsticeDay(y, true);
+  return { valentine: [new Date(y, 1, 7), new Date(y, 1, 14)], easter: [dayShift(E, -9), dayShift(E, 1)], summer: [dayShift(ss, -1), dayShift(ss, 1)], halloween: [new Date(y, 9, 26), new Date(y, 9, 31)], christmas: [new Date(y, 11, 1), new Date(y + 1, 0, 1)], winter: [dayShift(ws, -1), dayShift(ws, 1)] };
+}
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+/* the window a day falls in, with the words for the badge. occ is the year the celebration began, so "Christmas 2026" is one thing from 1 Dec to 1 Jan. */
+function festWindow(d) {
+  d = dayOnly(d); const y = d.getFullYear();
+  const inR = r => d >= r[0] && d <= r[1];
+  const R = festRanges(y), Rp = festRanges(y - 1);
+  if (inR(Rp.christmas)) return { id: 'christmas', text: 'Happy New Year', occ: y - 1 };   /* only 1 January falls here */
+  if (inR(R.winter)) {
+    const k = dayDiff(d, solsticeDay(y, true)), n = 25 - d.getDate();
+    return { id: 'winter', occ: y, text: (k < 0 ? 'Shortest day tomorrow' : k > 0 ? 'Days are getting longer' : 'Winter solstice. The shortest day') + ' · ' + plural(n, 'sleep') + ' to Christmas' };
+  }
+  if (inR(R.christmas)) {
+    const n = 25 - d.getDate();
+    return { id: 'christmas', occ: y, text: d.getDate() === 25 ? 'Merry Christmas' : d.getDate() > 25 ? 'Happy holidays' : d.getDate() === 24 ? 'Christmas Eve' : plural(n, 'sleep') + ' to Christmas' };
+  }
+  if (inR(R.halloween)) { const n = 31 - d.getDate(); return { id: 'halloween', occ: y, text: n === 0 ? 'Happy Halloween' : plural(n, 'day') + ' to Halloween' }; }
+  if (inR(R.valentine)) { const n = 14 - d.getDate(); return { id: 'valentine', occ: y, text: n === 0 ? "Happy Valentine's Day" : plural(n, 'day') + " to Valentine's" }; }
+  if (inR(R.easter)) { const e = easterSunday(y), diff = dayDiff(d, new Date(y, e.getUTCMonth(), e.getUTCDate())); return { id: 'easter', occ: y, text: diff >= -2 ? 'Happy Easter' : 'Easter in ' + plural(-diff, 'day') }; }
+  if (inR(R.summer)) { const k = dayDiff(d, solsticeDay(y, false)); return { id: 'summer', occ: y, text: k < 0 ? 'Longest day tomorrow' : k > 0 ? 'Long, light evenings' : 'Summer solstice. The longest day' }; }
+  return null;
+}
+/* every look a super admin can road test: key, label, mode, badge words */
+const FEST_SCENES = [
+  ['valentine', "Valentine's Day, countdown", 'valentine', "3 days to Valentine's"],
+  ['valentine-day', "Valentine's Day, on the day", 'valentine', "Happy Valentine's Day"],
+  ['easter', 'Easter, countdown', 'easter', 'Easter in 5 days'],
+  ['easter-day', 'Easter weekend', 'easter', 'Happy Easter'],
+  ['summer', 'Summer solstice', 'summer', 'Summer solstice. The longest day'],
+  ['halloween', 'Halloween, countdown', 'halloween', '3 days to Halloween'],
+  ['halloween-day', 'Halloween night', 'halloween', 'Happy Halloween'],
+  ['christmas', 'Christmas, countdown', 'christmas', '12 sleeps to Christmas'],
+  ['christmas-eve', 'Christmas Eve', 'christmas', 'Christmas Eve'],
+  ['christmas-day', 'Christmas Day', 'christmas', 'Merry Christmas'],
+  ['holidays', 'Between Christmas and New Year', 'christmas', 'Happy holidays'],
+  ['newyear', 'New Year’s Day', 'christmas', 'Happy New Year'],
+  ['winter', 'Winter solstice', 'winter', 'Winter solstice. The shortest day · 4 sleeps to Christmas']
+];
+/* road testing: a super admin can see any mode, anywhere, whatever the lock or their own switch says. In the Playground a ?fest= link works for everyone. */
+const festPreviewKey = () => S.me && (S.me.rank >= 3 || isPG()) ? sstore.get('fest_preview') : null;
+function festNow() {
+  const pv = festPreviewKey();
+  if (pv === 'none') return null;
+  const sc = pv && FEST_SCENES.find(s => s[0] === pv);
+  if (sc) return { id: sc[2], text: sc[3], preview: true };
+  return festWindow(new Date());
+}
+/* the lock (super admin, Settings > System) beats everything. A person's own off switch is one switch, for the celebration that is on, and it lapses when the next one starts. */
+const festLocked = () => !!S.cfg && S.cfg.fest_lock === 'off';
+const festKey = st => FEST[st.id].fam + '-' + st.occ;
+const festOffList = () => String(prefs().festoff || '').split(',').filter(Boolean);
+const festHidden = st => !st.preview && (festLocked() || festOffList().includes(festKey(st)));
+function festNext() {
+  const t = dayOnly(new Date());
+  for (let i = 1; i <= 400; i++) { const d = dayShift(t, i), w = festWindow(d); if (w) return { w, d }; }
+  return null;
+}
+let festRaf = 0, festResize = null, festDay = '', festSig = '#';
+const todayKey = () => ymd(new Date(Date.now() - new Date().getTimezoneOffset() * 60000));
+function festStop() {
+  cancelAnimationFrame(festRaf); festRaf = 0;
+  if (festResize) { removeEventListener('resize', festResize); festResize = null; }
+  const c = $('#festCv'); if (c) c.remove();
+}
+function festStart(f) {
+  const c = document.createElement('canvas'); c.id = 'festCv'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+  const ctx = c.getContext('2d'); if (!ctx) return;
+  let W = 0, H = 0; const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = () => { W = innerWidth; H = innerHeight; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); festResize = debounce(size, 150); addEventListener('resize', festResize);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const mk = init => {
+    const s = 10 + Math.random() * 14;
+    return { x: Math.random() * W, y: f.dir === 0 ? 40 + Math.random() * (H * 0.6) : init ? Math.random() * H : (f.dir < 0 ? H + s : -s), s, g: pick(f.glyphs), c: f.col ? pick(f.col) : null,
+      vy: (0.25 + Math.random() * 0.55) * f.dir, vx: f.dir === 0 ? (0.3 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1) : 0, ph: Math.random() * 6.28, sp: 0.006 + Math.random() * 0.01 };
+  };
+  const ps = Array.from({ length: innerWidth < 700 ? Math.ceil(f.n / 2) : f.n }, () => mk(true));
+  const tick = () => {
+    ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 0.6; ctx.textBaseline = 'middle';
+    ps.forEach((p, i) => {
+      p.ph += p.sp * 6; p.y += p.vy; p.x += f.dir === 0 ? p.vx : Math.sin(p.ph) * 0.45;
+      if (f.dir === 0) { p.y += Math.sin(p.ph) * 0.5; if (p.x < -40) p.x = W + 40; else if (p.x > W + 40) p.x = -40; }
+      else if (p.y > H + 30 || p.y < -30) ps[i] = mk(false);
+      ctx.font = p.s + 'px system-ui, sans-serif'; if (p.c) ctx.fillStyle = p.c; ctx.fillText(p.g, p.x, p.y);
+    });
+    festRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function applyFest() {
+  const root = document.documentElement;
+  const st = S.me && S.me.id && !S.readonly ? festNow() : null, show = !!st && !festHidden(st);
+  const sig = (show ? st.id + '|' + st.text + '|' + (st.preview ? 'p' : '') : '-') + '|' + (calmOn() ? 'c' : '') + '|' + (sstore.get('fest_hide') === todayKey() ? 'h' : '');
+  if (sig === festSig) return;   /* nothing changed, so the snow is not restarted */
+  festSig = sig;
+  const old = $('#festBadge'); if (old) old.remove();
+  festStop();
+  if (!show) { root.removeAttribute('data-fest'); root.style.removeProperty('--fa'); root.style.removeProperty('--fb'); return; }
+  const f = FEST[st.id]; festDay = todayKey();
+  root.setAttribute('data-fest', st.id); root.style.setProperty('--fa', f.a); root.style.setProperty('--fb', f.b);
+  if (sstore.get('fest_hide') !== festDay) {
+    const b = document.createElement('div'); b.id = 'festBadge'; b.className = 'fest-badge';
+    b.innerHTML = `<button type="button" class="fb-main" data-act="go" data-v="me" title="Festive mode. Change it in My settings"><span class="fb-ic">${f.icon}</span><span>${st.preview ? '<b class="fb-pv">PREVIEW</b> ' : ''}${esc(st.text)}</span></button><button type="button" class="fb-x" data-act="festhide" title="Hide this until you next open BOARD" aria-label="Hide"><i class="ti ti-x"></i></button>`;
+    document.body.appendChild(b);
+  }
+  if (!calmOn()) festStart(f);
+}
+ACT.festhide = () => { sstore.set('fest_hide', todayKey()); const b = $('#festBadge'); if (b) b.remove(); festSig = '#'; };
+/* the day can roll over while BOARD stays open */
+setInterval(() => { if (S.me && festDay !== todayKey()) applyFest(); }, 600000);
+
+/* ================= My settings ================= */
+function viewMe() {
+  const me = personById(S.me.id) || S.me, pr = prefs(), tp = themePref(), d = deptById(me.department), y = new Date().getFullYear(), sa = S.me.rank >= 3;
+  const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l, ic]) => `<button class="${cur === v ? 'on' : ''}" data-act="${act}" data-v="${v}"><i class="ti ${ic}"></i>${l}</button>`).join('')}</div>`;
+  const tog = (k, on, dis) => `<input type="checkbox" class="toggle" data-chg="mepref" data-k="${k}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>`;
+  const row = (t, dsc, ctl) => `<div class="me-row"><div><div class="me-t">${t}</div><div class="me-d">${dsc}</div></div><div class="me-c">${ctl}</div></div>`;
+  const R = festRanges(y), fd = x => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const real = festWindow(new Date()), locked = festLocked();
+  const fRows = ['valentine', 'easter', 'summer', 'halloween', 'christmas', 'winter'].map(id => {
+    const r = R[id], on = !!real && real.id === id;
+    return `<tr class="${on ? 'now' : ''}"><td>${FEST[id].icon} ${esc(FEST[id].name)}</td><td>${fd(r[0])} to ${fd(r[1])}${id === 'christmas' ? '. A countdown runs until the 25th' : id === 'winter' ? '. The shortest day is in the middle' : id === 'summer' ? '. The longest day is in the middle' : ''}${on ? ' (on now)' : ''}</td></tr>`;
+  }).join('');
+  let fDesc, fCtl;
+  if (locked) { fDesc = 'The admin team has switched festive modes off for everyone, so BOARD stays plain until they switch them back on.'; fCtl = tog('fest', false, true); }
+  else if (real) { fDesc = `BOARD is dressed for ${esc(FEST[real.id].name)} right now. Switch it off if you would rather not see it. It comes back on by itself when the next celebration starts, so nobody misses one.`; fCtl = tog('fest', !String(pr.festoff || '').split(',').includes(festKey(real))); }
+  else { const nx = festNext(); fDesc = `Nothing festive is on today.${nx ? ` Next up: ${esc(FEST[nx.w.id].name)}, from ${fd(nx.d)}.` : ''} You can switch it off once something is showing.`; fCtl = tog('fest', true, true); }
+  const startOpts = navItems().map(n => `<option value="${n.id}"${n.id === startView() ? ' selected' : ''}>${esc(n.label)}</option>`).join('');
+  const pv = sstore.get('fest_preview') || '';
+  const saCard = sa ? `<div class="panel pad"><div class="lbl" style="margin-bottom:6px">Super admin: road test</div>
+      ${row('Preview a festive mode', 'Shows any mode on this tab only, out of season, even when festive modes are locked off for everyone. Nobody else sees it, and it clears when you close the tab.',
+        `<select class="sel" data-chg="mefest"><option value=""${pv === '' ? ' selected' : ''}>Use the real date</option><option value="none"${pv === 'none' ? ' selected' : ''}>Show nothing</option>${FEST_SCENES.map(s => `<option value="${s[0]}"${pv === s[0] ? ' selected' : ''}>${esc(s[1])}</option>`).join('')}</select>`)}
+      ${row('Lock for everyone', 'The lock overrides everyone, whatever their own switch says. It is in Settings, System.', `<span class="me-state ${locked ? 'off' : 'on'}">${locked ? 'Locked off' : 'Not locked'}</span> <button class="btn btn-ghost btn-sm" data-act="go" data-v="settings">Open Settings</button>`)}</div>` : '';
+  const photoNote = S.photosOn ? (S.photos[me.id] ? 'Your photo comes from the Team photos folder in Drive. To change it, replace the file called ' + esc(me.name) + '.' : 'No photo found yet. Add a picture called ' + esc(me.name) + ' (jpg or png) to the Team photos folder in Drive and it appears here.') : '';
+  return `<div class="me-wrap">
+    <div class="panel pad"><div class="me-hd">${av(me.id, 'av-xl')}<div><div class="nm">${esc(me.name)}</div><div class="sb">${d ? esc(d.name) + ' &middot; ' : ''}${esc(accessLabel(S.me.access))}</div>${photoNote ? `<div class="ph-note">${photoNote}</div>` : ''}</div></div></div>
+    <div class="panel pad"><div class="lbl" style="margin-bottom:6px">Look and feel</div>
+      ${row('Theme', 'Light, dark, or follow your device.', seg('metheme', tp, [['light', 'Light', 'ti-sun'], ['dark', 'Dark', 'ti-moon'], ['auto', 'Match my device', 'ti-device-desktop']]))}
+      ${row('Festive modes', fDesc, fCtl)}
+      ${row('Calm mode', 'Turns off confetti, falling snow and the pop-in animations. Until you choose, BOARD follows the motion setting on your device.', tog('calm', calmOn()))}
+      <div class="me-d" style="margin-top:6px">What shows when, this year. It is the same for everyone on the same day. You can switch it off while one is showing, but not pick between them.</div>
+      <table class="me-fest"><tbody>${fRows}</tbody></table></div>
+    ${saCard}
+    <div class="panel pad"><div class="lbl" style="margin-bottom:6px">When BOARD opens</div>
+      ${row('Start page', 'The page you land on when you sign in or open BOARD without a link to a particular page.', `<select class="sel" data-chg="mepref" data-k="start">${startOpts}</select>`)}</div>
+    <div class="panel pad"><div class="lbl" style="margin-bottom:6px">Sign in</div>
+      ${row('Passcode', 'At least 12 characters. A few words strung together works well.', '<button class="btn btn-ghost" data-act="mypass"><i class="ti ti-key"></i>Change passcode</button>')}
+      ${row('Sign out', 'Signs you out of BOARD on this browser.', '<button class="btn btn-ghost" data-act="signout"><i class="ti ti-logout"></i>Sign out</button>')}</div>
+    <div class="panel pad"><div class="lbl" style="margin-bottom:6px">Help</div>
+      ${row('Release notes', 'What changed in this version.', '<button class="btn btn-ghost" data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button>')}
+      ${row('Feedback', 'Something broken, annoying or missing? Tell us.', '<button class="btn btn-ghost" data-act="feedback"><i class="ti ti-message-circle"></i>Send feedback</button>')}
+      ${row('Reset my settings', 'Puts the theme, start page, festive and calm choices back to how they came. Nothing about projects changes.', '<button class="btn btn-ghost" data-act="mereset"><i class="ti ti-restore"></i>Reset</button>')}
+      <div class="me-d" style="margin-top:10px">These settings are saved in this browser only. Another browser or device starts with the defaults. BOARD ${esc(APP_VERSION)}${pgTag()}</div></div>
+  </div>`;
+}
+ACT.metheme = el => setThemePref(el.dataset.v);
+INP.mepref = el => {
+  const k = el.dataset.k;
+  if (k === 'fest') { const w = festWindow(new Date()); if (w && !festLocked()) { { const k2 = festKey(w), cur = festOffList().filter(x => x !== k2); if (!el.checked) cur.push(k2); prefSet('festoff', cur.slice(-6).join(',')); } applyFest(); } }
+  else if (k === 'calm') { prefSet('calm', el.checked ? '1' : '0'); applyCalm(); applyFest(); }
+  else if (k === 'start') { prefSet('start', el.value); toast('BOARD will open on ' + (NAV.find(n => n.id === el.value) || {}).label); }
+  if (S.view === 'me') renderView();
+};
+INP.mefest = el => { if (!festPreviewKey() && !(S.me && S.me.rank >= 3)) return; if (el.value) sstore.set('fest_preview', el.value); else sstore.del('fest_preview'); applyFest(); renderView(); };
+ACT.mereset = async () => {
+  if (!await confirmBox('Put your theme, start page, festive and calm choices back to the defaults? This only affects this browser.', 'Reset', false, 'Reset my settings')) return;
+  store.del(prefKey()); store.del('board_theme'); sstore.del('fest_hide'); sstore.del('fest_preview');
+  applyTheme(false); applyCalm(); applyFest(); renderView(); toast('Settings reset');
+};
+
+/* ================= the festive lock (super admin, Settings > System) ================= */
+function festLockPanel() {
+  if (!S.me || S.me.rank < 3) return '';
+  const on = festLocked(), w = festWindow(new Date());
+  return `<div class="panel pad"><div class="lbl" style="margin-bottom:6px">Festive modes</div>
+      <div class="muted" style="margin-bottom:10px">Valentine’s Day, Easter, the solstices, Halloween and Christmas. Anyone can switch festive modes off for themselves while one is showing, and it comes back on when the next celebration starts. This lock overrides everyone: switch festive modes off here and nobody sees them, whatever their own setting says. You can still road test any mode from My settings.</div>
+      <div class="row wrap"><button class="btn ${on ? 'btn-primary' : 'btn-ghost'}" data-act="festlock"><i class="ti ${on ? 'ti-lock-open' : 'ti-lock'}"></i>${on ? 'Switch festive modes back on' : 'Switch festive modes off for everyone'}</button><span class="muted">${on ? '<b>Locked off.</b> Nobody sees festive modes.' : w ? 'On. Showing today: ' + esc(FEST[w.id].name) + '.' : 'On. Nothing is scheduled today.'}</span></div></div>`;
+}
+ACT.festlock = async () => {
+  const to = festLocked() ? '' : 'off';
+  if (to && !await confirmBox('Nobody will see festive modes until you switch them back on, whatever their own setting is.', 'Switch off for everyone', false, 'Lock festive modes')) return;
+  try { const r = await write('fest_lock', { value: to }); S.cfg = Object.assign(S.cfg, r.config); applyFest(); rerenderBody(); toast(to ? 'Festive modes are off for everyone' : 'Festive modes are back on'); } catch (e) { /* write() shows why */ }
+};
 
 boot();
 })();
